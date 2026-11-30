@@ -2,11 +2,11 @@
 app/graphs/lightrag.py
 
 Mode 5 — LightRAG Knowledge Graph.
-Flow: Dual-level keyword/entity extraction via resilient LLM/Ollama
-(deepseek-v4.1-flash:cloud with automatic fallback to Groq/Gemini on 429 or
-quota exhaustion) -> 1-hop/2-hop NetworkX graph traversal + ChromaDB
-entity/relation lookup -> synthesis returning matched_entities, relationships,
-subgraph_nodes, subgraph_edges.
+Flow: Dual-level keyword/entity extraction via the resilient Groq-only LLM
+router (role="fast" — short, high-call-volume extraction) -> 1-hop/2-hop
+NetworkX graph traversal + ChromaDB entity/relation lookup -> synthesis
+(role="reasoning") returning matched_entities, relationships, subgraph_nodes,
+subgraph_edges.
 
 Data source: pre-built NetworkX Knowledge Graph + ChromaDB entity/relationship
 stores. This is the ONLY mode that queries the knowledge graph.
@@ -15,11 +15,11 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any, Dict, List, Optional, Tuple, TypedDict
+from typing import Any, Dict, List, Optional, TypedDict
 
 from app.config import get_settings
 from app.core.graph_store import get_graph_store_manager
-from app.core.resilient_llm import ResilientChatRouter, build_candidate_chain
+from app.core.resilient_llm import ResilientChatRouter
 from app.schemas.chat import ChatResponse, ExecutionStep, RagMode, RetrievalMethod, SourceMetadata
 
 KEYWORD_EXTRACTION_PROMPT = """Extract the key entities and concepts (dual-level: both
@@ -37,8 +37,6 @@ where relevant."""
 class LightRAGState(TypedDict):
     query: str
     graph_name: Optional[str]
-    prompt_top_k: Optional[int]
-    prompt_char_limit: Optional[int]
     keywords: List[str]
     matched_entities: List[str]
     subgraph_nodes: List[Dict[str, Any]]
@@ -47,15 +45,6 @@ class LightRAGState(TypedDict):
     trace: List[ExecutionStep]
     last_provider: Optional[str]
     last_model: Optional[str]
-
-
-def _ollama_first_chain() -> ResilientChatRouter:
-    """Build a router prioritizing Ollama :cloud (as per spec: LightRAG keyword
-    extraction prefers deepseek-v4.1-flash:cloud) with Groq/Gemini as fallback."""
-    full_chain = build_candidate_chain(role="reasoning")
-    ollama_first = [c for c in full_chain if c.provider == "ollama_cloud"]
-    others = [c for c in full_chain if c.provider != "ollama_cloud"]
-    return ResilientChatRouter(role="reasoning", candidates=ollama_first + others)
 
 
 def _extract_json_array(text: str) -> List[str]:
@@ -69,7 +58,7 @@ def _extract_json_array(text: str) -> List[str]:
 
 
 async def node_extract_keywords(state: LightRAGState) -> LightRAGState:
-    router = _ollama_first_chain()
+    router = ResilientChatRouter(role="fast")
     prompt = KEYWORD_EXTRACTION_PROMPT.format(question=state["query"])
     response = await router.ainvoke(prompt)
     text = getattr(response, "content", str(response))
@@ -103,39 +92,53 @@ async def node_graph_traversal(state: LightRAGState) -> LightRAGState:
     return state
 
 
-async def node_synthesize(state: LightRAGState) -> LightRAGState:
-    router = ResilientChatRouter(role="reasoning")
-    top_k = state.get("prompt_top_k")
-    char_limit = state.get("prompt_char_limit")
-
-    max_nodes = max(top_k * 3, 8) if top_k is not None else 30
-    max_edges = max(top_k * 4, 12) if top_k is not None else 40
-
-    entities_lines: List[str] = []
-    for n in state["subgraph_nodes"][:max_nodes]:
-        desc = str(n.get("description", "") or "")
-        if char_limit is not None and len(desc) > char_limit:
-            desc = desc[:char_limit] + "..."
-        entities_lines.append(f"- {n['id']}: {desc}")
-    entities_block = "\n".join(entities_lines)
-
-    seen_triples: set[Tuple[str, str, str]] = set()
-    relations_lines: List[str] = []
-    for e in state["subgraph_edges"]:
-        rel = e.get("relation", "related_to")
-        triple = (str(e["source"]), str(rel), str(e["target"]))
-        if triple in seen_triples:
+def _dedupe_edges(edges: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Drops exact (source, relation, target) duplicates — the same edge can
+    be re-discovered from multiple seed entities during traversal."""
+    seen = set()
+    deduped = []
+    for e in edges:
+        key = (e.get("source"), e.get("relation") or "related_to", e.get("target"))
+        if key in seen:
             continue
-        seen_triples.add(triple)
-        edge_desc = str(e.get("description", "") or "")
-        if char_limit is not None and len(edge_desc) > 120:
-            edge_desc = edge_desc[:120] + "..."
-        suffix = f": {edge_desc}" if edge_desc else ""
-        relations_lines.append(f"- {triple[0]} --[{triple[1]}]--> {triple[2]}{suffix}")
-        if len(relations_lines) >= max_edges:
-            break
-    relations_block = "\n".join(relations_lines)
+        seen.add(key)
+        deduped.append(e)
+    return deduped
 
+
+def _compact_entities_block(nodes: List[Dict[str, Any]], max_nodes: int) -> str:
+    lines = []
+    for n in nodes[:max_nodes]:
+        desc = (n.get("description") or "").strip()
+        lines.append(f"{n['id']}" + (f": {desc[:120]}" if desc else ""))
+    return "\n".join(lines)
+
+
+def _compact_relations_block(edges: List[Dict[str, Any]], max_edges: int) -> str:
+    """`EntityA --[RELATION]--> EntityB: short_desc` — compact triples rather
+    than a verbose per-edge JSON blob, keeping this prompt block small
+    regardless of how large the underlying subgraph is."""
+    lines = []
+    for e in _dedupe_edges(edges)[:max_edges]:
+        desc = (e.get("description") or "").strip()
+        relation = (e.get("relation") or "related_to").upper()
+        line = f"{e['source']} --[{relation}]--> {e['target']}"
+        if desc:
+            line += f": {desc[:80]}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+async def node_synthesize(state: LightRAGState) -> LightRAGState:
+    settings = get_settings()
+    router = ResilientChatRouter(role="reasoning")
+    # Compact serialization: deduped, capped to max_nodes/max_edges, compact
+    # "A --[REL]--> B: desc" triples instead of verbose per-node/edge text.
+    # NOTE: this only shrinks what the LLM sees — the full, uncapped
+    # subgraph_nodes/subgraph_edges are still returned in ChatResponse for
+    # the frontend's LightRagGraphView, untouched by this function.
+    entities_block = _compact_entities_block(state["subgraph_nodes"], settings.LIGHTRAG_MAX_NODES)
+    relations_block = _compact_relations_block(state["subgraph_edges"], settings.LIGHTRAG_MAX_EDGES)
     prompt = (
         f"{SYNTHESIS_SYSTEM_PROMPT}\n\nMatched entities:\n{entities_block}\n\n"
         f"Relationships:\n{relations_block}\n\nQuestion: {state['query']}"
@@ -151,17 +154,10 @@ async def node_synthesize(state: LightRAGState) -> LightRAGState:
     return state
 
 
-async def run_lightrag(
-    query: str,
-    graph_name: Optional[str] = None,
-    prompt_top_k: Optional[int] = None,
-    prompt_char_limit: Optional[int] = None,
-) -> ChatResponse:
+async def run_lightrag(query: str, graph_name: Optional[str] = None) -> ChatResponse:
     state: LightRAGState = {
         "query": query,
         "graph_name": graph_name,
-        "prompt_top_k": prompt_top_k,
-        "prompt_char_limit": prompt_char_limit,
         "keywords": [],
         "matched_entities": [],
         "subgraph_nodes": [],

@@ -67,7 +67,10 @@ class CheckpointManager:
         with open(self.meta_path, "r", encoding="utf-8") as f:
             return json.load(f)
 
-    def build_report(self, total: int, active_provider: Optional[str] = None) -> CheckpointReport:
+    def load_all_results(self) -> List[TestCaseResult]:
+        """Every row ever appended to results.jsonl for this run, in order,
+        including failed cases (error is not None). Used both for live
+        polling (build_report) and for the end-of-run summary export."""
         all_results: List[TestCaseResult] = []
         if os.path.exists(self.results_path):
             with open(self.results_path, "r", encoding="utf-8") as f:
@@ -78,6 +81,10 @@ class CheckpointManager:
                             all_results.append(TestCaseResult(**json.loads(line)))
                         except (json.JSONDecodeError, TypeError):
                             continue
+        return all_results
+
+    def build_report(self, total: int, active_provider: Optional[str] = None) -> CheckpointReport:
+        all_results = self.load_all_results()
 
         completed = sum(1 for r in all_results if r.error is None)
         failed = sum(1 for r in all_results if r.error is not None)

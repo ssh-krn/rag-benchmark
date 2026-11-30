@@ -1,42 +1,53 @@
 """
 app/core/resilient_llm.py
 
-Role-based, quota-aware multi-provider fallback router: Groq -> Mistral ->
-Gemini -> local Ollama (per-role chain order varies — see build_candidate_chain).
+RECONSTRUCTED: Groq-only LLM architecture, called directly through the
+official `groq` Python SDK (no langchain-groq, no Gemini, no Mistral, no
+Ollama:cloud). Exactly three models are ever used, in this fixed order —
+if one's tokens/quota are exhausted (or it fails for any other reason), the
+router falls through to the next:
+
+    1. openai/gpt-oss-20b
+    2. qwen/qwen3.8-27b
+    3. openai/gpt-oss-120b
+
+(see Settings.GROQ_MODEL_CHAIN in app/config.py)
+
+Three roles still exist — "fast" (alias "grader"), "synthesis" (alias
+"reasoning"), "eval_judge" — but they now only vary temperature/max_tokens;
+every role tries the exact same 3 models in the exact same order.
+
+Why this still works with LangGraph's ToolNode and the corrective/agentic
+graphs' `isinstance(msg, AIMessage)` checks: `_GroqSDKModel.invoke/ainvoke`
+call the raw `groq` SDK directly, then hand-construct a genuine
+`langchain_core.messages.AIMessage` from the raw response (content +
+parsed tool_calls). AIMessage is a `langchain-core` primitive, not something
+owned by the (now-removed) langchain-groq package, so every LangGraph node
+that inspects `.content`, `.tool_calls`, or does `isinstance(x, AIMessage)`
+keeps working exactly as before, completely unaware the HTTP transport
+underneath changed.
 
 Responsibilities:
-  * Three roles, each with its own provider chain and sampling defaults:
-      - "fast"       (alias: "grader")   — graders, routers, keyword extraction.
-                                            High call volume, short output.
-      - "synthesis"  (alias: "reasoning")— final grounded answer generation.
-      - "eval_judge"                      — DeepEval strict-JSON-schema scoring.
-  * Classify failures into three buckets, each with its own cooldown:
+  * Classify failures into four buckets, each with its own cooldown:
       - quota-exhausted 429 (session/hourly/weekly limit)  -> long cooldown
-        (OLLAMA_COOLDOWN_SECONDS), skip straight to next candidate.
+        (QUOTA_EXHAUSTED_COOLDOWN_SECONDS), skip straight to next model.
       - transient 429 (burst/concurrency throttle)          -> in-process
         retry with exponential backoff + jitter, no cooldown.
       - empty content (reasoning-token exhaustion)          -> short cooldown
-        (RATE_LIMIT_COOLDOWN_SECONDS), next candidate.
+        (RATE_LIMIT_COOLDOWN_SECONDS), next model.
       - anything else (404/deprecated model, timeout, 503,
-        "all connection attempts failed", crashed local daemon, ...)
-                                                              -> long cooldown
-        (HARD_FAILURE_COOLDOWN_SECONDS), next candidate. This is the fix for
-        a dead/crashed local Ollama model being silently re-tried on every
-        single subsequent call instead of being avoided for a while.
-  * SHA-256 disk cache (sqlite-backed): every candidate attempt is preceded by
-    a cache lookup keyed on sha256(role:model:system_prompt:user_prompt:
-    temperature), so an identical call against the same candidate model never
-    pays for a real completion twice — not even across process restarts.
-    Cache hits return in ~0ms and are logged as "0ms, 0 tokens". Disabled
-    automatically for tool-bound (bind_tools) calls, where caching raw text
-    content would silently discard structured tool_calls.
+        "all connection attempts failed", ...)              -> long cooldown
+        (HARD_FAILURE_COOLDOWN_SECONDS), next model.
+  * SHA-256 disk cache (sqlite-backed): every candidate attempt is preceded
+    by a cache lookup keyed on sha256(role:model:system_prompt:user_prompt:
+    temperature). Cache hits return in ~0ms, logged as "0ms, 0 tokens".
+    Disabled automatically for tool-bound (bind_tools) calls.
   * Expose `get_chat_model(role)` for LangGraph nodes needing a plain chat
     model with automatic failover baked in via `ResilientChatRouter`.
-  * Expose `ResilientDeepEvalJudge`, a `DeepEvalBaseLLM` implementation that
-    supports DeepEval's injected Pydantic `schema` argument for both sync and
-    async generation, with `.with_structured_output()`, a JSON-extraction
-    fallback for models lacking native structured output, and the same
-    disk cache applied to structured (schema) results.
+  * Expose `ResilientDeepEvalJudge`, a `DeepEvalBaseLLM` implementation
+    supporting DeepEval's schema-aware `generate`/`a_generate`, via a manual
+    JSON-extraction fallback (the raw Groq SDK adapter deliberately does not
+    implement `.with_structured_output()`, so this path is always used).
 """
 from __future__ import annotations
 
@@ -54,6 +65,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple, Type
 
+from langchain_core.messages import AIMessage
 from pydantic import BaseModel
 
 from app.config import get_settings
@@ -62,8 +74,8 @@ logger = logging.getLogger("resilient_llm")
 
 # ---------------------------------------------------------------------------
 # Role aliasing — "reasoning"/"grader" are the original role names used
-# throughout app/graphs/*.py; they keep working unchanged, now mapped onto
-# the new "synthesis"/"fast" role-chain machinery.
+# throughout app/graphs/*.py; they keep working unchanged. Roles now only
+# control temperature/max_tokens — every role uses the same Groq model chain.
 # ---------------------------------------------------------------------------
 
 _ROLE_ALIASES = {"reasoning": "synthesis", "grader": "fast"}
@@ -86,20 +98,15 @@ def _role_sampling_params(role: str) -> Tuple[float, Optional[int]]:
         return settings.EVAL_JUDGE_ROLE_TEMPERATURE, None  # judge needs full-length JSON, no cap
     return settings.SYNTHESIS_ROLE_TEMPERATURE, None
 
+
 # ---------------------------------------------------------------------------
-# 429 classification
+# 429 / failure classification
 # ---------------------------------------------------------------------------
 
 QUOTA_EXHAUSTION_PATTERNS = [
-    r"session usage limit",
-    r"hourly usage limit",
-    r"weekly usage limit",
-    r"quota exceeded",
-    r"insufficient_quota",
-    r"upgrade for higher limits",
-    r"billing",
-    r"exceeded your current quota",
-    r"daily limit",
+    r"session usage limit", r"hourly usage limit", r"weekly usage limit",
+    r"quota exceeded", r"insufficient_quota", r"upgrade for higher limits",
+    r"billing", r"exceeded your current quota", r"daily limit",
 ]
 _QUOTA_RE = re.compile("|".join(QUOTA_EXHAUSTION_PATTERNS), re.IGNORECASE)
 
@@ -119,8 +126,8 @@ def is_rate_limit_error(exc: Exception) -> bool:
 
 class EmptyContentError(RuntimeError):
     """Raised when a model returns a successful-but-empty response (common
-    with reasoning models like gpt-oss-*/deepseek-* when max_tokens is too
-    low and the whole budget is consumed by hidden reasoning tokens)."""
+    with reasoning models like gpt-oss-* when max_tokens is too low and the
+    whole budget is consumed by hidden reasoning tokens)."""
 
 
 def assert_non_empty_content(result: Any) -> None:
@@ -175,7 +182,7 @@ def _cache_key(role: str, model: str, system_prompt: str, user_prompt: str, temp
 
 @dataclass
 class _CachedResponse:
-    """Mimics the subset of a LangChain AIMessage that every call site reads
+    """Mimics the subset of AIMessage every call site reads
     (`getattr(response, "content", str(response))`), for a cache hit."""
     content: str
 
@@ -183,8 +190,8 @@ class _CachedResponse:
 class LLMCompletionCache:
     """SHA-256-keyed, sqlite-backed cache of LLM completions. One row per
     (role, model, system_prompt, user_prompt, temperature) combination —
-    deliberately per-candidate-model so a cache hit never silently credits a
-    different model's past answer to one that's actually being invoked now."""
+    deliberately per-model so a cache hit never silently credits a different
+    model's past answer to one that's actually being invoked now."""
 
     def __init__(self, path: str):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -221,8 +228,6 @@ _cache_lock = threading.Lock()
 
 
 def get_llm_cache() -> Optional[LLMCompletionCache]:
-    """Returns the process-wide LLM cache, or None if disabled via
-    settings.LLM_CACHE_ENABLED / disable_cache_globally()."""
     global _cache_instance
     settings = get_settings()
     if not settings.LLM_CACHE_ENABLED:
@@ -235,9 +240,7 @@ def get_llm_cache() -> Optional[LLMCompletionCache]:
 
 
 def disable_cache_globally() -> None:
-    """Used by the `--no-cache` CLI flag on the offline eval runner — flips
-    the (process-wide, lru_cache'd) Settings singleton so every subsequent
-    get_llm_cache() call returns None for the rest of this process."""
+    """Used by the `--no-cache` CLI flag on the offline eval runner."""
     get_settings().LLM_CACHE_ENABLED = False
     logger.info("LLM completion cache disabled for this process (--no-cache).")
 
@@ -259,8 +262,6 @@ class ModelCooldown:
 
 
 class CooldownRegistry:
-    """Tracks which (provider, model) pairs are temporarily disabled."""
-
     def __init__(self) -> None:
         self._cooldowns: Dict[Tuple[str, str], ModelCooldown] = {}
 
@@ -290,199 +291,195 @@ COOLDOWNS = CooldownRegistry()
 
 
 # ---------------------------------------------------------------------------
-# Provider candidate chain
+# Groq-SDK-direct model adapter
+#
+# Exposes .invoke()/.ainvoke()/.bind_tools() — the exact surface the rest of
+# this file (and LangGraph's ToolNode) expects from a chat model — backed
+# entirely by the official `groq` package (AsyncGroq/Groq), with zero
+# LangChain chat-model wrapper involved in the actual HTTP call.
 # ---------------------------------------------------------------------------
+
+
+def _convert_messages_for_groq(messages: Any) -> List[Dict[str, Any]]:
+    """Converts a plain string, a list of {"role","content"} dicts, or a list
+    of LangChain BaseMessage objects (including AIMessage with tool_calls and
+    ToolMessage tool results, as used by the agentic_rag/corrective_rag
+    LangGraph state) into the OpenAI-compatible message list the Groq chat
+    completions API expects."""
+    if isinstance(messages, str):
+        return [{"role": "user", "content": messages}]
+
+    out: List[Dict[str, Any]] = []
+    for m in messages:
+        if isinstance(m, dict):
+            out.append({"role": m.get("role", "user"), "content": m.get("content", "")})
+            continue
+
+        msg_type = getattr(m, "type", None)
+        content = getattr(m, "content", "") or ""
+
+        if msg_type == "system":
+            out.append({"role": "system", "content": content})
+        elif msg_type in ("human", "user"):
+            out.append({"role": "user", "content": content})
+        elif msg_type == "tool":
+            out.append({
+                "role": "tool",
+                "tool_call_id": getattr(m, "tool_call_id", "") or "",
+                "content": content,
+            })
+        elif msg_type == "ai":
+            entry: Dict[str, Any] = {"role": "assistant", "content": content}
+            tool_calls = getattr(m, "tool_calls", None) or []
+            if tool_calls:
+                entry["tool_calls"] = [
+                    {
+                        "id": tc.get("id") or f"call_{i}",
+                        "type": "function",
+                        "function": {
+                            "name": tc.get("name", ""),
+                            "arguments": json.dumps(tc.get("args", {})),
+                        },
+                    }
+                    for i, tc in enumerate(tool_calls)
+                ]
+            out.append(entry)
+        else:
+            out.append({"role": "user", "content": str(content)})
+    return out
+
+
+def _parse_groq_tool_calls(message: Any) -> List[Dict[str, Any]]:
+    """Converts a Groq SDK response message's `.tool_calls` into the dict
+    shape `langchain_core.messages.AIMessage.tool_calls` expects:
+    [{"name": ..., "args": {...}, "id": ...}]."""
+    raw_tool_calls = getattr(message, "tool_calls", None) or []
+    parsed = []
+    for tc in raw_tool_calls:
+        try:
+            args = json.loads(tc.function.arguments) if tc.function.arguments else {}
+        except (json.JSONDecodeError, AttributeError):
+            args = {}
+        parsed.append({"name": tc.function.name, "args": args, "id": tc.id})
+    return parsed
+
+
+class _GroqSDKModel:
+    """Thin, directly-testable adapter around the official `groq` SDK. Every
+    call site in this codebase that expects a LangChain-chat-model-shaped
+    object (`.invoke`, `.ainvoke`, `.bind_tools`) gets one, without any
+    LangChain chat-model wrapper actually making the HTTP call."""
+
+    def __init__(
+        self,
+        model: str,
+        api_key: str,
+        temperature: float,
+        max_tokens: Optional[int],
+        timeout: float,
+        tools: Optional[List[dict]] = None,
+        _sync_client: Optional[Any] = None,
+        _async_client: Optional[Any] = None,
+    ):
+        self.model = model
+        self.api_key = api_key
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+        self.timeout = timeout
+        self.tools = tools
+        # Test-only injection points — production code never sets these,
+        # letting real Groq/AsyncGroq clients be constructed lazily below.
+        self._sync_client = _sync_client
+        self._async_client = _async_client
+
+    def bind_tools(self, lc_tools: List[Any]) -> "_GroqSDKModel":
+        from langchain_core.utils.function_calling import convert_to_openai_tool
+
+        return _GroqSDKModel(
+            self.model, self.api_key, self.temperature, self.max_tokens, self.timeout,
+            tools=[convert_to_openai_tool(t) for t in lc_tools],
+            _sync_client=self._sync_client, _async_client=self._async_client,
+        )
+
+    def with_structured_output(self, schema: Type[BaseModel]):
+        # Deliberately unsupported: ResilientDeepEvalJudge's except
+        # NotImplementedError branch exists specifically for this, falling
+        # through to its manual JSON-extraction path (_extract_json_block),
+        # which works reliably with all three Groq models in the chain.
+        raise NotImplementedError("Raw Groq SDK adapter does not implement structured output")
+
+    def _get_sync_client(self):
+        if self._sync_client is not None:
+            return self._sync_client
+        from groq import Groq
+        return Groq(api_key=self.api_key, timeout=self.timeout)
+
+    def _get_async_client(self):
+        if self._async_client is not None:
+            return self._async_client
+        from groq import AsyncGroq
+        return AsyncGroq(api_key=self.api_key, timeout=self.timeout)
+
+    def _call_kwargs(self, oa_messages: List[Dict[str, Any]]) -> Dict[str, Any]:
+        kwargs: Dict[str, Any] = {
+            "model": self.model,
+            "messages": oa_messages,
+            "temperature": self.temperature,
+        }
+        if self.max_tokens is not None:
+            kwargs["max_tokens"] = self.max_tokens
+        if self.tools:
+            kwargs["tools"] = self.tools
+            kwargs["tool_choice"] = "auto"
+        return kwargs
+
+    def invoke(self, messages: Any, **_: Any) -> AIMessage:
+        client = self._get_sync_client()
+        oa_messages = _convert_messages_for_groq(messages)
+        response = client.chat.completions.create(**self._call_kwargs(oa_messages))
+        choice_message = response.choices[0].message
+        return AIMessage(content=choice_message.content or "", tool_calls=_parse_groq_tool_calls(choice_message))
+
+    async def ainvoke(self, messages: Any, **_: Any) -> AIMessage:
+        client = self._get_async_client()
+        oa_messages = _convert_messages_for_groq(messages)
+        response = await client.chat.completions.create(**self._call_kwargs(oa_messages))
+        choice_message = response.choices[0].message
+        return AIMessage(content=choice_message.content or "", tool_calls=_parse_groq_tool_calls(choice_message))
 
 
 @dataclass
 class ModelCandidate:
-    provider: str  # "groq" | "gemini" | "ollama_cloud"
+    provider: str  # always "groq" in this architecture
     model_name: str
     factory: Callable[[], Any]
 
 
-def _models_for_role(role: str, chains: Dict[str, List[str]], legacy: List[str]) -> List[str]:
-    """Picks the right per-role model chain, falling back to the pre-role-based
-    `legacy` list for any role name not in `chains` (keeps unknown/custom role
-    strings working rather than silently returning no candidates)."""
-    norm = _normalize_role(role)
-    return chains.get(norm, legacy)
-
-
-def _build_groq_candidates(role: str, temperature: float, max_tokens: Optional[int]) -> List[ModelCandidate]:
+def build_candidate_chain(role: str = "reasoning") -> List[ModelCandidate]:
+    """The ONE Groq chain, used identically by every role — only temperature/
+    max_tokens differ by role (see _role_sampling_params)."""
     settings = get_settings()
     if not settings.GROQ_API_KEY:
         return []
-    from langchain_groq import ChatGroq
-
-    models = _models_for_role(
-        role,
-        {
-            "fast": settings.GROQ_FAST_MODEL_CHAIN,
-            "synthesis": settings.GROQ_SYNTHESIS_MODEL_CHAIN,
-            "eval_judge": settings.GROQ_JUDGE_MODEL_CHAIN,
-        },
-        legacy=[settings.GROQ_REASONING_MODEL, *settings.GROQ_REASONING_MODEL_FALLBACKS],
-    )
-    candidates = []
-    for m in models:
-        candidates.append(
-            ModelCandidate(
-                provider="groq",
-                model_name=m,
-                factory=lambda m=m: ChatGroq(
-                    model=m,
-                    api_key=settings.GROQ_API_KEY,
-                    max_retries=0,  # we handle retries ourselves
-                    timeout=settings.LLM_TIMEOUT_SECONDS,
-                    temperature=temperature,
-                    max_tokens=max_tokens,
-                ),
-            )
-        )
-    return candidates
-
-
-def _build_mistral_candidates(role: str, temperature: float, max_tokens: Optional[int]) -> List[ModelCandidate]:
-    settings = get_settings()
-    if not settings.MISTRAL_API_KEY:
-        return []
-    from langchain_mistralai import ChatMistralAI
-
-    models = _models_for_role(
-        role,
-        {
-            "fast": settings.MISTRAL_FAST_MODEL_CHAIN,
-            "synthesis": settings.MISTRAL_SYNTHESIS_MODEL_CHAIN,
-            "eval_judge": settings.MISTRAL_JUDGE_MODEL_CHAIN,
-        },
-        legacy=settings.MISTRAL_SYNTHESIS_MODEL_CHAIN,
-    )
-    candidates = []
-    for m in models:
-        candidates.append(
-            ModelCandidate(
-                provider="mistral",
-                model_name=m,
-                factory=lambda m=m: ChatMistralAI(
-                    model=m,
-                    api_key=settings.MISTRAL_API_KEY,
-                    max_retries=0,
-                    timeout=settings.LLM_TIMEOUT_SECONDS,
-                    temperature=temperature,
-                    max_tokens=max_tokens,
-                ),
-            )
-        )
-    return candidates
-
-
-def _build_gemini_candidates(role: str, temperature: float, max_tokens: Optional[int]) -> List[ModelCandidate]:
-    settings = get_settings()
-    if not settings.GEMINI_API_KEY:
-        return []
-    from langchain_google_genai import ChatGoogleGenerativeAI
-
-    models = _models_for_role(
-        role,
-        {
-            "fast": settings.GEMINI_FAST_MODEL_CHAIN,
-            "synthesis": settings.GEMINI_SYNTHESIS_MODEL_CHAIN,
-            "eval_judge": settings.GEMINI_JUDGE_MODEL_CHAIN,
-        },
-        legacy=settings.GEMINI_FALLBACK_MODEL_CHAIN,
-    )
-    candidates = []
-    for m in models:
-        candidates.append(
-            ModelCandidate(
-                provider="gemini",
-                model_name=m,
-                factory=lambda m=m: ChatGoogleGenerativeAI(
-                    model=m,
-                    google_api_key=settings.GEMINI_API_KEY,
-                    max_retries=0,
-                    timeout=settings.LLM_TIMEOUT_SECONDS,
-                    temperature=temperature,
-                    max_output_tokens=max_tokens,  # Gemini's constructor kwarg name differs from Groq/Mistral
-                ),
-            )
-        )
-    return candidates
-
-
-def _build_ollama_cloud_candidates(role: str, temperature: float = 0.0, max_tokens: Optional[int] = None) -> List[ModelCandidate]:
-    settings = get_settings()
-    from langchain_ollama import ChatOllama
-
-    base_url = settings.OLLAMA_BASE_URL
-    headers = {}
-    if settings.OLLAMA_API_KEY:
-        base_url = "https://ollama.com"
-        headers["Authorization"] = f"Bearer {settings.OLLAMA_API_KEY}"
-
-    candidates = []
-    for m in settings.OLLAMA_CLOUD_MODEL_CHAIN:
-        candidates.append(
-            ModelCandidate(
-                provider="ollama_cloud",
-                model_name=m,
-                factory=lambda m=m: ChatOllama(
-                    model=m,
-                    base_url=base_url,
-                    client_kwargs={"headers": headers} if headers else None,
-                    timeout=settings.LLM_TIMEOUT_SECONDS,
-                    temperature=temperature,
-                    num_predict=max_tokens,  # Ollama's constructor kwarg name differs again
-                ),
-            )
-        )
-    return candidates
-
-
-def build_candidate_chain(role: str = "reasoning") -> List[ModelCandidate]:
-    """Ordered chain per role:
-      fast (alias "grader")        -> Groq -> Mistral -> Gemini -> local Ollama (small/fast model)
-      synthesis (alias "reasoning")-> Groq -> Gemini -> Mistral -> Ollama(:cloud)
-      eval_judge                   -> Gemini -> Mistral -> Groq -> Ollama(:cloud)
-    Gemini is primary for eval_judge: largest context window of the three
-    cloud providers, which matters for multi-chunk faithfulness verification
-    prompts that would otherwise truncate against a tighter TPM/context cap.
-    """
-    settings = get_settings()
-    norm = _normalize_role(role)
     temperature, max_tokens = _role_sampling_params(role)
-
-    if norm == "fast":
-        return (
-            _build_groq_candidates(role, temperature, max_tokens)
-            + _build_mistral_candidates(role, temperature, max_tokens)
-            + _build_gemini_candidates(role, temperature, max_tokens)
-            + _build_ollama_local_candidates([settings.OLLAMA_FAST_LOCAL_MODEL])
+    return [
+        ModelCandidate(
+            provider="groq",
+            model_name=m,
+            factory=lambda m=m: _GroqSDKModel(
+                model=m, api_key=settings.GROQ_API_KEY, temperature=temperature,
+                max_tokens=max_tokens, timeout=settings.LLM_TIMEOUT_SECONDS,
+            ),
         )
-    if norm == "eval_judge":
-        return (
-            _build_gemini_candidates(role, temperature, max_tokens)
-            + _build_mistral_candidates(role, temperature, max_tokens)
-            + _build_groq_candidates(role, temperature, max_tokens)
-            + _build_ollama_cloud_candidates(role, temperature, max_tokens)
-        + _build_ollama_local_candidates([settings.OLLAMA_LOCAL_MODEL], temperature=temperature, max_tokens=max_tokens)
-        )
-    # "synthesis" (and any unrecognized role string, for safety)
-    return (
-        _build_groq_candidates(role, temperature, max_tokens)
-        + _build_gemini_candidates(role, temperature, max_tokens)
-        + _build_mistral_candidates(role, temperature, max_tokens)
-        + _build_ollama_cloud_candidates(role, temperature, max_tokens)
-        + _build_ollama_local_candidates([settings.OLLAMA_LOCAL_MODEL], temperature=temperature, max_tokens=max_tokens)
-    )
+        for m in settings.GROQ_MODEL_CHAIN
+    ]
 
 
 def _build_ollama_local_candidates(models: List[str], base_url: Optional[str] = None,
                                     temperature: float = 0.0, max_tokens: Optional[int] = None) -> List[ModelCandidate]:
-    """Genuinely local Ollama models (no `:cloud` suffix) — always talks to
-    the local daemon directly, ignoring OLLAMA_API_KEY's cloud-routing
-    override entirely. Requires `ollama pull <model>` to have been run."""
+    """Genuinely local Ollama models — used ONLY by
+    scripts/offline_build_graph.py, entirely separate from the Groq-only
+    chat/eval architecture above. Requires `ollama pull <model>`."""
     from langchain_ollama import ChatOllama
 
     settings = get_settings()
@@ -507,11 +504,9 @@ def build_local_ollama_router(
     base_url: Optional[str] = None,
     role: str = "reasoning",
 ) -> "ResilientChatRouter":
-    """Router restricted to local Ollama model(s) ONLY — no Groq, no Gemini,
-    no Mistral, no Ollama :cloud fallback. For offline tooling (e.g.
-    scripts/offline_build_graph.py) that should never touch a rate-limited
-    or paywalled API at all. Pass multiple `models` to fail over between
-    several locally-pulled models (e.g. a 14B model then a smaller 7B one)."""
+    """Router restricted to local Ollama model(s) ONLY — for
+    scripts/offline_build_graph.py's fully-offline knowledge-graph building.
+    Completely separate from (and never mixed with) the Groq-only chain."""
     settings = get_settings()
     temperature, max_tokens = _role_sampling_params(role)
     model_list = models or [settings.OLLAMA_LOCAL_MODEL]
@@ -520,7 +515,10 @@ def build_local_ollama_router(
 
 
 # ---------------------------------------------------------------------------
-# Resilient router: handles retries + failover for plain chat invocations
+# ResilientChatRouter — provider-agnostic failover loop (works for the
+# Groq-SDK adapter above, or for the local-Ollama-only candidates used by
+# the offline graph builder; it only ever needs `.factory()` to return
+# something with `.invoke`/`.ainvoke`, and optionally `.bind_tools`).
 # ---------------------------------------------------------------------------
 
 
@@ -529,15 +527,6 @@ class AllProvidersExhaustedError(RuntimeError):
 
 
 class ResilientChatRouter:
-    """
-    Wraps an ordered chain of model candidates. `invoke`/`ainvoke` try the
-    current candidate with bounded retries for transient 429s; a quota-type
-    429, an empty-content response, or any other hard failure trips a
-    cooldown (of varying length) and advances to the next candidate. Every
-    attempt is preceded by a disk-cache lookup keyed on this exact
-    (role, candidate model, prompt, temperature) combination.
-    """
-
     def __init__(
         self,
         role: str = "reasoning",
@@ -580,10 +569,8 @@ class ResilientChatRouter:
             if cache is not None and cache_key is not None:
                 cached = cache.get(cache_key)
                 if cached is not None:
-                    logger.info(
-                        "LLM cache HIT role=%s provider=%s model=%s — 0ms, 0 tokens",
-                        self.role, candidate.provider, candidate.model_name,
-                    )
+                    logger.info("LLM cache HIT role=%s provider=%s model=%s — 0ms, 0 tokens",
+                                self.role, candidate.provider, candidate.model_name)
                     self.last_provider, self.last_model, self.last_cache_hit = candidate.provider, candidate.model_name, True
                     return _CachedResponse(content=cached)
 
@@ -600,17 +587,15 @@ class ResilientChatRouter:
                     last_exc = exc
                     logger.warning("Empty content from %s/%s: %s", candidate.provider, candidate.model_name, exc)
                     COOLDOWNS.trip(candidate.provider, candidate.model_name, self.settings.RATE_LIMIT_COOLDOWN_SECONDS, "empty content")
-                    break  # next candidate — an empty response rarely fixes itself on immediate retry
+                    break
                 except Exception as exc:  # noqa: BLE001
                     last_exc = exc
                     if is_rate_limit_error(exc):
                         kind = classify_429(str(exc))
                         if kind == "quota_exhausted":
-                            COOLDOWNS.trip(
-                                candidate.provider, candidate.model_name,
-                                self.settings.OLLAMA_COOLDOWN_SECONDS, str(exc)[:300],
-                            )
-                            break  # move to next candidate, no more retries here
+                            COOLDOWNS.trip(candidate.provider, candidate.model_name,
+                                            self.settings.QUOTA_EXHAUSTED_COOLDOWN_SECONDS, str(exc)[:300])
+                            break
                         time.sleep(self._backoff_sleep(attempt))
                         continue
                     else:
@@ -632,10 +617,8 @@ class ResilientChatRouter:
             if cache is not None and cache_key is not None:
                 cached = cache.get(cache_key)
                 if cached is not None:
-                    logger.info(
-                        "LLM cache HIT role=%s provider=%s model=%s — 0ms, 0 tokens",
-                        self.role, candidate.provider, candidate.model_name,
-                    )
+                    logger.info("LLM cache HIT role=%s provider=%s model=%s — 0ms, 0 tokens",
+                                self.role, candidate.provider, candidate.model_name)
                     self.last_provider, self.last_model, self.last_cache_hit = candidate.provider, candidate.model_name, True
                     return _CachedResponse(content=cached)
 
@@ -658,10 +641,8 @@ class ResilientChatRouter:
                     if is_rate_limit_error(exc):
                         kind = classify_429(str(exc))
                         if kind == "quota_exhausted":
-                            COOLDOWNS.trip(
-                                candidate.provider, candidate.model_name,
-                                self.settings.OLLAMA_COOLDOWN_SECONDS, str(exc)[:300],
-                            )
+                            COOLDOWNS.trip(candidate.provider, candidate.model_name,
+                                            self.settings.QUOTA_EXHAUSTED_COOLDOWN_SECONDS, str(exc)[:300])
                             break
                         await asyncio.sleep(self._backoff_sleep(attempt))
                         continue
@@ -674,9 +655,8 @@ class ResilientChatRouter:
     def bind_tools(self, tools: List[Any]):
         """Returns a thin proxy whose .invoke/.ainvoke route through failover
         while delegating tool-binding to each underlying candidate lazily.
-        Caching is disabled here deliberately: a tool-bound response's
-        `.tool_calls` structure would be silently lost if we only cached
-        `.content` text, which would corrupt agentic_rag's tool-routing."""
+        Caching is disabled here deliberately — a tool-bound response's
+        `.tool_calls` would be lost if we only cached `.content` text."""
         return _ToolBoundRouter(self, tools)
 
 
@@ -709,7 +689,8 @@ class _ToolBoundRouter:
 def get_chat_model(role: str = "reasoning") -> ResilientChatRouter:
     """Factory used by LangGraph nodes. role in {"reasoning"/"synthesis",
     "grader"/"fast", "eval_judge"} — "reasoning" and "grader" are the
-    original role names and keep working exactly as before."""
+    original role names and keep working exactly as before. Every role now
+    uses the same 3-model Groq chain; only temperature/max_tokens differ."""
     return ResilientChatRouter(role=role)
 
 
@@ -739,11 +720,12 @@ def _extract_json_block(text: str) -> str:
 
 class ResilientDeepEvalJudge(DeepEvalBaseLLM):
     """
-    A DeepEval-compatible judge model that fails over across
-    Gemini -> Mistral -> Groq -> Ollama(:cloud) (the "eval_judge" role chain)
-    and supports DeepEval's schema-aware `generate(prompt, schema)` /
-    `a_generate(prompt, schema)` signatures, with the same SHA-256 disk cache
-    applied to structured (schema) results as plain completions get.
+    A DeepEval-compatible judge model that fails over across the same 3-model
+    Groq chain as everything else, and supports DeepEval's schema-aware
+    `generate(prompt, schema)` / `a_generate(prompt, schema)` signatures via
+    manual JSON extraction (the Groq SDK adapter never implements
+    `.with_structured_output()`, so this path is always used), with the same
+    SHA-256 disk cache applied to structured (schema) results.
     """
 
     def __init__(self, role: str = "eval_judge"):
@@ -756,7 +738,6 @@ class ResilientDeepEvalJudge(DeepEvalBaseLLM):
     def get_model_name(self) -> str:
         return f"ResilientDeepEvalJudge({self.router.last_provider or 'unrouted'}/{self.router.last_model or 'unrouted'})"
 
-    # -- structured generation helpers --
     def _structured_sync(self, prompt: str, schema: Optional[Type[BaseModel]]):
         if schema is None:
             response = self.router._sync_invoke(prompt)
@@ -789,14 +770,14 @@ class ResilientDeepEvalJudge(DeepEvalBaseLLM):
                     cache.set(cache_key, result.model_dump_json(), candidate.provider, candidate.model_name)
                 return result
             except NotImplementedError:
-                pass
+                pass  # expected — the Groq SDK adapter always raises this; fall through below
             except Exception as exc:  # noqa: BLE001
                 last_exc = exc
                 if is_rate_limit_error(exc) and classify_429(str(exc)) == "quota_exhausted":
                     COOLDOWNS.trip(candidate.provider, candidate.model_name,
-                                    get_settings().OLLAMA_COOLDOWN_SECONDS, str(exc)[:300])
+                                    get_settings().QUOTA_EXHAUSTED_COOLDOWN_SECONDS, str(exc)[:300])
                     continue
-            # Fallback: raw generation + manual JSON parse against schema
+            # Manual JSON extraction fallback (always used in this architecture)
             try:
                 raw = llm.invoke(prompt)
                 text = getattr(raw, "content", str(raw))
@@ -852,7 +833,7 @@ class ResilientDeepEvalJudge(DeepEvalBaseLLM):
                 last_exc = exc
                 if is_rate_limit_error(exc) and classify_429(str(exc)) == "quota_exhausted":
                     COOLDOWNS.trip(candidate.provider, candidate.model_name,
-                                    get_settings().OLLAMA_COOLDOWN_SECONDS, str(exc)[:300])
+                                    get_settings().QUOTA_EXHAUSTED_COOLDOWN_SECONDS, str(exc)[:300])
                     continue
             try:
                 raw = await llm.ainvoke(prompt)

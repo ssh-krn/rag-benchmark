@@ -31,8 +31,6 @@ class CorrectiveRagState(TypedDict):
     original_query: str
     current_query: str
     collection_name: Optional[str]
-    prompt_top_k: Optional[int]
-    prompt_char_limit: Optional[int]
     passages: List[SourceMetadata]
     messages: List[BaseMessage]
     retries: int
@@ -43,10 +41,18 @@ class CorrectiveRagState(TypedDict):
     trace: List[ExecutionStep]
     last_provider: Optional[str]
     last_model: Optional[str]
+    # Internal-only eval-runner knobs (see app/graphs/_prompt_budget.py);
+    # None (default) preserves existing live /api/chat behavior exactly.
+    prompt_top_k: Optional[int]
+    prompt_char_limit: Optional[int]
 
 
-def _context_block(state: CorrectiveRagState) -> str:
-    budgeted = budget_passages(state["passages"], state.get("prompt_top_k"), state.get("prompt_char_limit"))
+def _context_block(
+    passages: List[SourceMetadata],
+    prompt_top_k: Optional[int] = None,
+    prompt_char_limit: Optional[int] = None,
+) -> str:
+    budgeted = budget_passages(passages, prompt_top_k, prompt_char_limit)
     return "\n\n".join(
         f"[Passage {i}] (chunk_id={p.chunk_id})\n{p.text}" for i, p in enumerate(budgeted, start=1)
     )
@@ -66,7 +72,7 @@ async def node_retrieve(state: CorrectiveRagState) -> CorrectiveRagState:
 
 async def node_grade_relevance(state: CorrectiveRagState) -> CorrectiveRagState:
     grader = get_chat_model(role="grader")
-    context = _context_block(state)
+    context = _context_block(state["passages"], state.get("prompt_top_k"), state.get("prompt_char_limit"))
     prompt = (
         "You are a strict relevance grader. Given the passages and the question, respond with "
         "exactly one word: 'yes' if the passages contain enough information to answer the question, "
@@ -103,7 +109,7 @@ async def node_rewrite_query(state: CorrectiveRagState) -> CorrectiveRagState:
 
 async def node_generate(state: CorrectiveRagState) -> CorrectiveRagState:
     router = get_chat_model(role="reasoning")
-    context = _context_block(state)
+    context = _context_block(state["passages"], state.get("prompt_top_k"), state.get("prompt_char_limit"))
 
     if not state["messages"]:
         state["messages"].append(SystemMessage(content=GENERATION_SYSTEM_PROMPT))
@@ -124,7 +130,7 @@ async def node_generate(state: CorrectiveRagState) -> CorrectiveRagState:
 
 async def node_grade_groundedness(state: CorrectiveRagState) -> CorrectiveRagState:
     grader = get_chat_model(role="grader")
-    context = _context_block(state)
+    context = _context_block(state["passages"], state.get("prompt_top_k"), state.get("prompt_char_limit"))
     prompt = (
         "You are a strict hallucination grader. Given the source passages and a draft answer, "
         "respond with exactly one word: 'grounded' if every claim in the draft is supported by the "
@@ -146,7 +152,7 @@ async def node_pop_rejected_draft(state: CorrectiveRagState) -> CorrectiveRagSta
     instructing the model to retry grounded strictly in the (possibly refreshed) passages."""
     if state["messages"] and isinstance(state["messages"][-1], AIMessage):
         state["messages"].pop()
-    context = _context_block(state)
+    context = _context_block(state["passages"], state.get("prompt_top_k"), state.get("prompt_char_limit"))
     state["messages"].append(HumanMessage(
         content=(
             "Your previous draft was not fully grounded in the source passages and was discarded. "
@@ -217,14 +223,15 @@ async def run_corrective_rag(
     prompt_top_k: Optional[int] = None,
     prompt_char_limit: Optional[int] = None,
 ) -> ChatResponse:
+    """`prompt_top_k`/`prompt_char_limit` are internal-only eval-runner knobs
+    (see app/graphs/_prompt_budget.py) — None (default) preserves existing
+    live /api/chat behavior exactly."""
     settings = get_settings()
     app = get_compiled_graph()
     initial_state: CorrectiveRagState = {
         "original_query": query,
         "current_query": query,
         "collection_name": collection_name,
-        "prompt_top_k": prompt_top_k,
-        "prompt_char_limit": prompt_char_limit,
         "passages": [],
         "messages": [],
         "retries": 0,
@@ -235,6 +242,8 @@ async def run_corrective_rag(
         "trace": [],
         "last_provider": None,
         "last_model": None,
+        "prompt_top_k": prompt_top_k,
+        "prompt_char_limit": prompt_char_limit,
     }
     final_state = await app.ainvoke(initial_state)
 

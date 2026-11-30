@@ -59,6 +59,9 @@ async def run_hybrid_rag(
     prompt_top_k: Optional[int] = None,
     prompt_char_limit: Optional[int] = None,
 ) -> ChatResponse:
+    """`prompt_top_k`/`prompt_char_limit` are internal-only eval-runner knobs
+    (see app/graphs/_prompt_budget.py) — None (default) preserves existing
+    live /api/chat behavior exactly."""
     settings = get_settings()
     trace: List[ExecutionStep] = []
     manager = get_vector_store_manager()

@@ -22,14 +22,13 @@ logger = logging.getLogger("main")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Running pre-flight free-tier & Ollama :cloud model verification...")
+    logger.info("Running pre-flight Groq model verification (GROQ_MODEL_CHAIN)...")
     report = await run_preflight_verification()
     app.state.preflight_report = report
     if not report.active_judge_chain:
         logger.warning(
-            "No verified LLM providers available at startup. /api/chat and /api/evals/run "
-            "will fail until at least one of GROQ_API_KEY, GEMINI_API_KEY, or `ollama signin` "
-            "/ OLLAMA_API_KEY is configured correctly."
+            "No verified Groq models available at startup. /api/chat and /api/evals/run "
+            "will fail until GROQ_API_KEY is set correctly — see GET /api/health for details."
         )
     yield
     logger.info("Shutting down.")

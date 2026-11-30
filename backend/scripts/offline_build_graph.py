@@ -6,23 +6,25 @@ build the LightRAG NetworkX knowledge graph from an existing ChromaDB
 collection.
 
 By DEFAULT this hits a genuinely LOCAL Ollama model (no `:cloud` suffix, no
-API key, no Groq/Gemini involved at all) — e.g. `ollama pull qwen2.5:3b`
-first, then just run this script. Pass --allow-cloud-fallback if you
-specifically want the Groq -> Gemini -> Ollama(:cloud) waterfall instead.
+API key, no cloud cost at all) — e.g. `ollama pull qwen2.5:14b` first, then
+just run this script. Pass --allow-cloud-fallback if you'd rather use the
+same Groq 3-model chain (openai/gpt-oss-20b -> qwen/qwen3.8-27b ->
+openai/gpt-oss-120b) that live chat/eval uses — this costs real Groq quota
+across potentially hundreds of chunks, so it's opt-in, not the default.
 
 Usage:
-    # Local Ollama (default) — uses OLLAMA_LOCAL_MODEL from .env (qwen2.5:3b)
-    python scripts/offline_build_graph.py --collection machine-learning \
-        --output ./lightrag_graphs/machine-learning_graph.graphml
+    # Local Ollama (default) — uses OLLAMA_LOCAL_MODEL from .env (qwen2.5:14b)
+    python scripts/offline_build_graph.py --collection ml-foundation \
+        --output ./lightrag_graphs/ml-foundation_graph.graphml
 
     # Pick a different local model / Ollama host explicitly
-    python scripts/offline_build_graph.py --collection machine-learning \
-        --output ./lightrag_graphs/machine-learning_graph.graphml \
+    python scripts/offline_build_graph.py --collection ml-foundation \
+        --output ./lightrag_graphs/ml-foundation_graph.graphml \
         --ollama-model qwen2.5:7b --ollama-base-url http://localhost:11434
 
-    # Opt into the Groq -> Gemini -> Ollama(:cloud) fallback chain instead
-    python scripts/offline_build_graph.py --collection machine-learning \
-        --output ./lightrag_graphs/machine-learning_graph.graphml \
+    # Opt into the Groq 3-model chain instead of local Ollama
+    python scripts/offline_build_graph.py --collection ml-foundation \
+        --output ./lightrag_graphs/ml-foundation_graph.graphml \
         --allow-cloud-fallback
 
 This script intentionally lives outside app/ and is never imported by the
@@ -40,15 +42,11 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-import httpx
+import httpx  # noqa: E402
 import networkx as nx  # noqa: E402
 
 from app.config import get_settings  # noqa: E402
-from app.core.resilient_llm import (  # noqa: E402
-    ResilientChatRouter,
-    build_candidate_chain,
-    build_local_ollama_router,
-)
+from app.core.resilient_llm import ResilientChatRouter, build_local_ollama_router  # noqa: E402
 from app.core.vector_store import get_vector_store_manager  # noqa: E402
 
 logging.basicConfig(level=logging.INFO)
@@ -74,6 +72,13 @@ def _extract_json(text: str) -> dict:
         return json.loads(match.group(0))
     except json.JSONDecodeError:
         return {"entities": [], "relationships": []}
+
+
+# ---------------------------------------------------------------------------
+# Checkpointing — one line per successfully-extracted chunk, flushed+fsynced
+# immediately so an unstable model (crash, OOM, connection drop mid-run)
+# never costs you more than the one chunk that was in flight when it died.
+# ---------------------------------------------------------------------------
 
 def _checkpoint_path_for(output_path: str, explicit: str | None) -> str:
     return explicit or f"{output_path}.checkpoint.jsonl"
@@ -123,6 +128,7 @@ def _write_graph(graph: "nx.Graph", output_path: str) -> None:
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     nx.write_graphml(graph, output_path)
 
+
 def _check_local_ollama(base_url: str, model: str) -> None:
     """Fails fast with an actionable message instead of burning through every
     chunk only to error 103 times in a row (as happens when the fallback
@@ -146,6 +152,7 @@ def _check_local_ollama(base_url: str, model: str) -> None:
         )
     logger.info("Local Ollama check OK: %s is reachable and '%s' is pulled.", base_url, model)
 
+
 async def build_graph(
     collection_name: str,
     output_path: str,
@@ -163,10 +170,8 @@ async def build_graph(
     handle = manager.get_collection(collection_name)
 
     if allow_cloud_fallback:
-        logger.info("Using Groq -> Gemini -> Ollama(:cloud) fallback chain (--allow-cloud-fallback was set).")
-        chain = build_candidate_chain(role="reasoning")
-        ordered = [c for c in chain if c.provider == "ollama_cloud"] + [c for c in chain if c.provider != "ollama_cloud"]
-        router = ResilientChatRouter(role="reasoning", candidates=ordered)
+        logger.info("Using the Groq 3-model chain (--allow-cloud-fallback was set): %s", settings.GROQ_MODEL_CHAIN)
+        router = ResilientChatRouter(role="reasoning")  # builds the Groq-only chain from GROQ_MODEL_CHAIN
     else:
         model = ollama_model or settings.OLLAMA_LOCAL_MODEL
         base_url = ollama_base_url or settings.OLLAMA_BASE_URL
@@ -184,12 +189,15 @@ async def build_graph(
     for row in done.values():
         _apply_payload_to_graph(graph, row)
     if done:
-        logger.info("Resuming from checkpoint: %d chunk(s) already extracted, loaded from %s. "
-                     "Skipping straight to the first unprocessed chunk.", len(done), ckpt_path)
+        logger.info(
+            "Resuming from checkpoint: %d chunk(s) already extracted, loaded from %s. "
+            "Skipping straight to the first unprocessed chunk.", len(done), ckpt_path,
+        )
 
     docs = handle.raw_docs[:limit] if limit else handle.raw_docs
     total = len(docs)
-    logger.info("%d/%d chunks remaining to process.", total - len(done), total)
+    remaining = total - len(done)
+    logger.info("%d/%d chunks remaining to process.", remaining, total)
 
     consecutive_failures = 0
 
@@ -202,7 +210,7 @@ async def build_graph(
                 response = await router.ainvoke(EXTRACTION_PROMPT.format(chunk=chunk_text[:2000]))
                 payload = _extract_json(getattr(response, "content", str(response)))
             except Exception as exc:  # noqa: BLE001
-                consecutive_failures = 1
+                consecutive_failures += 1
                 logger.warning("Extraction failed for chunk %d (%d consecutive failure(s)): %s", i, consecutive_failures, exc)
                 if consecutive_failures >= max_consecutive_failures:
                     logger.error(
@@ -210,7 +218,7 @@ async def build_graph(
                         "collection against what looks like a dead/unstable model. Progress IS saved: %d chunks "
                         "in %s and a graph snapshot at %s. Fix the issue (restart Ollama, check VRAM, try a "
                         "smaller model) and re-run the exact same command — it will resume from chunk %d.",
-                        consecutive_failures, len(done), ckpt_path, output_path, i,
+                        consecutive_failures, len(done) + 0, ckpt_path, output_path, i,
                     )
                     _write_graph(graph, output_path)
                     return
@@ -230,16 +238,12 @@ async def build_graph(
     except KeyboardInterrupt:
         logger.warning("Interrupted by user — progress for every completed chunk is already in %s.", ckpt_path)
         _write_graph(graph, output_path)
-        logger.info("Saved partial graph (%d nodes / %d edges) to %s. Re-run the same command to resume.", ...)
+        logger.info("Saved partial graph (%d nodes / %d edges) to %s. Re-run the same command to resume.",
+                    graph.number_of_nodes(), graph.number_of_edges(), output_path)
         return
 
     _write_graph(graph, output_path)
-    logger.info(
-    "Done. Wrote graph with %d nodes / %d edges to %s",
-    graph.number_of_nodes(),
-    graph.number_of_edges(),
-    output_path,
-)
+    logger.info("Done. Wrote graph with %d nodes / %d edges to %s", graph.number_of_nodes(), graph.number_of_edges(), output_path)
     logger.info("Checkpoint at %s is safe to delete now, or keep it if you plan to re-run with --fresh later.", ckpt_path)
 
 
@@ -260,17 +264,28 @@ def main():
     )
     parser.add_argument(
         "--allow-cloud-fallback", action="store_true",
-        help="Use the Groq -> Gemini -> Ollama(:cloud) chain instead of a local-only model.",
+        help="Use the Groq 3-model chain (openai/gpt-oss-20b -> qwen/qwen3.8-27b -> "
+             "openai/gpt-oss-120b) instead of a local-only Ollama model. Costs real Groq quota.",
     )
-    parser.add_argument("--checkpoint-path", default=None,
+    parser.add_argument(
+        "--checkpoint-path", default=None,
         help="Where to write the per-chunk resume checkpoint (default: <output>.checkpoint.jsonl). "
-             "If this file exists when the script starts, already-completed chunks are skipped automatically.")
-    parser.add_argument("--fresh", action="store_true",
-        help="Ignore/delete any existing checkpoint and start this run from chunk 0.")
-    parser.add_argument("--checkpoint-every", type=int, default=5,
-        help="Write a .graphml snapshot to --output every N successfully-processed chunks (default: 5).")
-    parser.add_argument("--max-consecutive-failures", type=int, default=5,
-        help="Abort early (saving progress first) after this many extraction failures in a row.")
+             "If this file exists when the script starts, already-completed chunks are skipped automatically.",
+    )
+    parser.add_argument(
+        "--fresh", action="store_true",
+        help="Ignore/delete any existing checkpoint and start this run from chunk 0.",
+    )
+    parser.add_argument(
+        "--checkpoint-every", type=int, default=5,
+        help="Write a .graphml snapshot to --output every N successfully-processed chunks (default: 5), "
+             "in addition to the always-on per-chunk JSONL checkpoint.",
+    )
+    parser.add_argument(
+        "--max-consecutive-failures", type=int, default=5,
+        help="Abort early (saving progress first) after this many extraction failures in a row — protects "
+             "against silently grinding through hundreds of chunks against a crashed/dead model (default: 5).",
+    )
     args = parser.parse_args()
     asyncio.run(build_graph(
         args.collection,
@@ -284,6 +299,7 @@ def main():
         checkpoint_every=args.checkpoint_every,
         max_consecutive_failures=args.max_consecutive_failures,
     ))
+
 
 if __name__ == "__main__":
     main()

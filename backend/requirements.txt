@@ -5,11 +5,22 @@ pydantic>=2.8.0
 pydantic-settings>=2.4.0
 httpx>=0.27.0
 
-langgraph>=0.2.20
+# IMPORTANT: pinned <0.3.0 — newer langgraph (1.x) changed ToolNode's
+# invocation contract and breaks the standalone `ToolNode(...).ainvoke(...)`
+# pattern used in app/graphs/agentic_rag.py with
+# "ValueError: Missing required config key ... for 'tools'." Verified by
+# direct testing: 0.2.76 works, 1.2.24 does not, for this exact usage.
+langgraph>=0.2.20,<0.3.0
 langchain-core>=0.3.0
-langchain-groq>=0.2.0
-langchain-google-genai>=2.0.0
+
+# The ONLY LLM provider — called directly via the official SDK
+# (app/core/resilient_llm.py), NOT through any LangChain chat-model wrapper.
+groq>=0.11.0
+
+# Used ONLY by scripts/offline_build_graph.py's local-only (non-cloud)
+# knowledge-graph building — unrelated to the Groq-only chat/eval architecture.
 langchain-ollama>=0.2.0
+
 langchain-chroma>=0.1.4
 langchain-huggingface>=0.1.0
 langchain-tavily>=0.1.0

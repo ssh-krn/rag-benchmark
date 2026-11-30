@@ -18,11 +18,13 @@ class EvalStatus(str, Enum):
 
 
 class EvalRunRequest(BaseModel):
-    dataset_path: str = Field(default="./data/eval_dataset_mini.json")
+    dataset_path: str = Field(default="./data/golden_eval_dataset.json")
     target_modes: Optional[List[str]] = None  # defaults to each golden's own target_modes
     resume_run_id: Optional[str] = None
     batch_size: Optional[int] = None
     sleep_between_batches: Optional[float] = None
+    # New, additive, optional — defaults preserve existing behavior exactly.
+    use_cache: bool = True
 
 
 class MetricResult(BaseModel):
@@ -44,6 +46,13 @@ class TestCaseResult(BaseModel):
     provider_used: Optional[str] = None
     model_used: Optional[str] = None
     error: Optional[str] = None
+    # New, additive, optional fields used for the frontend_eval_summary.json /
+    # EVAL_REPORT.md export — never populated before, so always None/absent
+    # for any consumer that doesn't know about them.
+    category: Optional[str] = None
+    latency_ms: Optional[float] = None
+    retrieval_hit_count: Optional[int] = None
+    retry_count: Optional[int] = None
 
 
 class ModeMetricsSummary(BaseModel):
@@ -53,6 +62,33 @@ class ModeMetricsSummary(BaseModel):
     avg_answer_relevancy: Optional[float] = None
     avg_contextual_precision: Optional[float] = None
     avg_contextual_recall: Optional[float] = None
+
+
+class LiveEvalRequest(BaseModel):
+    """POST /api/eval/live — hardened live browser evaluation, NOT the same
+    endpoint as /api/evals/run (the pre-computed golden benchmark runner).
+    Capped to 1 question and at most settings.LIVE_EVAL_MAX_STRATEGIES modes,
+    scored with reference-free Faithfulness + Answer Relevancy only."""
+    question: str
+    modes: List[str] = Field(..., min_length=1)
+    collection_name: Optional[str] = None
+    graph_name: Optional[str] = None
+
+
+class LiveModeResult(BaseModel):
+    mode: str
+    answer: Optional[str] = None
+    retrieved_context_count: int = 0
+    metrics: List[MetricResult] = Field(default_factory=list)
+    provider_used: Optional[str] = None
+    model_used: Optional[str] = None
+    cache_hit: bool = False
+    error: Optional[str] = None
+
+
+class LiveEvalResponse(BaseModel):
+    results: List[LiveModeResult]
+    warning: Optional[str] = None
 
 
 class CheckpointReport(BaseModel):
