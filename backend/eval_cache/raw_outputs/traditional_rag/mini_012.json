@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_012",
+  "mode": "traditional_rag",
+  "question": "Is gradient boosting better than neural networks?",
+  "answer": "The provided passages do not contain information comparing gradient boosting to neural networks, so they cannot answer whether gradient boosting is better than neural networks.",
+  "retrieved_context": [
+    {
+      "chunk_id": "c11b465d8b9d3ebfc8beb9d9",
+      "source": "machine-learning.pdf",
+      "page": 85,
+      "collection_name": "machine-learning",
+      "score": 0.48830788272433434,
+      "retrieval_method": "dense",
+      "text": "Gradient boosting for classiﬁcation is similar, but the steps are slightly diﬀerent. Let’s\nconsider the binary case. Assume we have M regression decision trees. Similarly to logistic\nregression, the prediction of the ensemble of decision trees is modeled using the sigmoid\nfunction:\nPr(y = 1|x,f )\ndef\n= 1 1 + e−f (x) ,\nwhere f (x)\ndef\n= ∑M m=1 fm(x) and fm is a regression tree.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 11",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "ebfbccf3e14bf05f66ca0042",
+      "source": "machine-learning.pdf",
+      "page": 85,
+      "collection_name": "machine-learning",
+      "score": 0.28116282364220346,
+      "retrieval_method": "dense",
+      "text": "happens in gradient boosting. However, instead of getting the gradient directly, we use its\nproxy in the form of residuals: they show us how the model has to be adjusted so that the\nerror (the residual) is reduced.\nThe three principal hyperparameters to tune in gradient boosting are the number of trees,\nthe learning rate, and the depth of trees — all three aﬀect model accuracy. The depth of\ntrees also aﬀects the speed of training and prediction: the shorter, the faster.\nIt can be shown that training on residuals optimizes the overall model f for the mean squared\nerror criterion. You can see the diﬀerence with bagging here: boosting reduces the bias (or\nunderﬁtting) instead of the variance. As such, boosting can overﬁt. However, by tuning the\ndepth and the number of trees, overﬁtting can be largely avoided.\nGradient boosting for classiﬁcation is similar, but the steps are slightly diﬀerent. Let’s",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "410f4cf843395a85a24ab267",
+      "source": "machine-learning.pdf",
+      "page": 86,
+      "collection_name": "machine-learning",
+      "score": 0.25537704454845045,
+      "retrieval_method": "dense",
+      "text": "def\n= ln\n[\n1\n1+e−f (xi )\n]\n. The derivative of the right-hand term in the previous\nequation with respect to f equals to 1 ef (xi ) +1 .\nWe then transform our training set by replacing the original label yi with the corresponding\npartial derivative gi, and build a new tree fm using the transformed training set. Then we\nﬁnd the optimal update step ρm as:\nρm ← arg max\nρ\nLf +ρfm .\nAt the end of iteration m, we update the ensemble model f by adding the new tree fm:\nf ←f + αρmfm.\nWe iterate until m = M, then we stop and return the ensemble model f.\nGradient boosting is one of the most powerful machines learning algorithms. Not just because\nit creates very accurate models, but also because it is capable of handling huge datasets with\nmillions of examples and features. It usually outperforms random forest in accuracy but,\nbecause of its sequential nature, can be signiﬁcantly slower in training.\n7.6 Learning to Label Sequences",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "20f3534618141b67a5953e96",
+      "source": "machine-learning.pdf",
+      "page": 125,
+      "collection_name": "machine-learning",
+      "score": 0.2544800753184415,
+      "retrieval_method": "dense",
+      "text": "uses gradient boosting to train the ranking function h(x). Then the binary model f (xi, xk)\nthat predicts whether the document xi should have a higher rank than the document xk (for\nthe same search query) is given by a sigmoid with a hyperparameter α,\nf (xi, xk)\ndef\n= 1 1 + exp((h(xi) −h(xk))α.\nAgain, as with many models that predict probability, the cost function is cross-entropy\ncomputed using the model f. In our gradient boosting, we combine multiple regression trees\nto build the function h by trying to minimize the cost. Remember that in gradient boosting\nwe add a tree to the model to reduce the error that the current model makes on the training\ndata. For the classiﬁcation problem, we computed the derivative of the cost function to\nreplace real labels of training examples with these derivatives. LambdaMART works similarly,\nwith one exception. It replaces the real gradient with a combination of the gradient and",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "1c0b73fe2d08d752f09d488c",
+      "source": "machine-learning.pdf",
+      "page": 84,
+      "collection_name": "machine-learning",
+      "score": 0.23400463054966714,
+      "retrieval_method": "dense",
+      "text": "some undesirable (but unavoidable) artifacts: noise, outliers and over- or underrepresented\nexamples. By creating multiple random samples with replacement of our training set, we\nreduce the eﬀect of these artifacts.\n7.5.3 Gradient Boosting\nAnother eﬀective ensemble learning algorithm, based on the idea of boosting, is gradient\nboosting. Let’s ﬁrst look at gradient boosting for regression. To build a strong regressor,\nwe start with a constant model f = f0 (just like we did in ID3):\nf = f0(x)\ndef\n= 1 N\nN∑\ni=1\nyi.\nThen we modify labels of each example i = 1,...,N in our training set like follows:\nˆyi ←yi −f (xi), (2)\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 10",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

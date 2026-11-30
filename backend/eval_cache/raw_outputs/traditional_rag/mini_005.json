@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_005",
+  "mode": "traditional_rag",
+  "question": "What is the purpose of a validation set?",
+  "answer": "The purpose of a validation set is to:\n1. Choose the learning algorithm.\n2. Find the best values of hyperparameters.\n\n[Passage 1]",
+  "retrieved_context": [
+    {
+      "chunk_id": "85048117ba9b421e9ab5003b",
+      "source": "machine-learning.pdf",
+      "page": 50,
+      "collection_name": "machine-learning",
+      "score": 0.3443004464386147,
+      "retrieval_method": "dense",
+      "text": "You may wonder, what is the reason to have three sets and not one. The answer is simple:\nwhen we build a model, what we do not want is for the model to only do well at predicting\nlabels of examples the learning algorithms has already seen. A trivial algorithm that simply\nmemorizes all training examples and then uses the memory to “predict” their labels will make\nno mistakes when asked to predict the labels of the training examples, but such an algorithm\nwould be useless in practice. What we really want is a model that is good at predicting\nexamples that the learning algorithm didn’t see: we want good performance on a holdout set.\nWhy do we need two holdout sets and not one? We use the validation set to 1) choose the\nlearning algorithm and 2) ﬁnd the best values of hyperparameters. We use the test set to\nassess the model before delivering it to the client or putting it in production.\n5.4 Underﬁtting and Overﬁtting",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "dbe517655f7320432de7312e",
+      "source": "machine-learning.pdf",
+      "page": 50,
+      "collection_name": "machine-learning",
+      "score": 0.2656645002140805,
+      "retrieval_method": "dense",
+      "text": "3) test set.\nOnce you have got your annotated dataset, the ﬁrst thing you do is you shuﬄe the examples\nand split the dataset into three subsets: training, validation, and test. The training set is\nusually the biggest one; you use it to build the model. The validation and test sets are\nroughly the same sizes, much smaller than the size of the training set. The learning algorithm\ncannot use examples from these two subsets to build the model. That is why those two sets\nare often called holdout sets.\nThere’s no optimal proportion to split the dataset into these three subsets. In the past, the\nrule of thumb was to use 70% of the dataset for training, 15% for validation and 15% for\ntesting. However, in the age of big data, datasets often have millions of examples. In such\ncases, it could be reasonable to keep 95% for training and 2.5%/2.5% for validation/testing.\nYou may wonder, what is the reason to have three sets and not one. The answer is simple:",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "7cb4f078e73b551498f44e75",
+      "source": "machine-learning.pdf",
+      "page": 102,
+      "collection_name": "machine-learning",
+      "score": 0.16598214586399485,
+      "retrieval_method": "dense",
+      "text": "hyperparameter γ in the range (0, 1) and deﬁne the combined cost function as γC1 + (1 −γ)C2.\nThen you tune the value for γ on the validation data just like any other hyperparameter.\n8.7 Transfer Learning\nTransfer learning is probably where neural networks have a unique advantage over the\nshallow models. In transfer learning, you pick an existing model trained on some dataset,\nand you adapt this model to predict examples from another dataset, diﬀerent from the one\nthe model was built on. This second dataset is not like holdout sets you use for validation\nand test. It may represent some other phenomenon, or, as machine learning scientists say, it\nmay come from another statistical distribution.\nFor example, imagine you have trained your model to recognize (and label) wild animals on a\nbig labeled dataset. After some time, you have another problem to solve: you need to build a\nmodel that would recognize domestic animals. With shallow learning algorithms, you do not",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "ae9c289ecefdaad892c22393",
+      "source": "machine-learning.pdf",
+      "page": 61,
+      "collection_name": "machine-learning",
+      "score": 0.11560823252377428,
+      "retrieval_method": "dense",
+      "text": "There are also gradient-based techniques, evolutionary optimization techniques,\nand other algorithmic hyperparameter tuning techniques. Most modern machine learning\nlibraries implement one or more such techniques. There are also hyperparameter tuning\nlibraries that can help you to tune hyperparameters of virtually any learning algorithm,\nincluding ones you programmed yourself.\n5.7.1 Cross-Validation\nWhen you don’t have a decent validation set to tune your hyperparameters on, the common\ntechnique that can help you is called cross-validation. When you have few training examples,\nit could be prohibitive to have both validation and test set. You would prefer to use more\ndata to train the model. In such a case, you only split your data into a training and a test\nset. Then you use cross-validation on the training set to simulate a validation set.\nCross-validation works like follows. First, you ﬁx the values of the hyperparameters you want",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "c3961535507c82d812eb865a",
+      "source": "machine-learning.pdf",
+      "page": 61,
+      "collection_name": "machine-learning",
+      "score": 0.07154774850309165,
+      "retrieval_method": "dense",
+      "text": "the metric of interest on each validation set, from F1 to F5. Then you average the ﬁve values\nof the metric to get the ﬁnal value.\nYou can use grid search with cross-validation to ﬁnd the best values of hyperparameters for\nyour model. Once you have found these values, you use the entire training set to build the\nmodel with these best values of hyperparameters you have found via cross-validation. Finally,\nyou assess the model using the test set.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 20",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b"
+      }
+    }
+  ],
+  "model_used": "qwen/qwen3.8-27b",
+  "provider_used": "groq"
+}

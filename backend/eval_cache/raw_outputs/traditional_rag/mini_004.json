@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_004",
+  "mode": "traditional_rag",
+  "question": "What is a hyperparameter in machine learning?",
+  "answer": "A hyperparameter is a property of a learning algorithm that usually has a numerical value and influences how the algorithm works [Passage 1]. Unlike parameters, hyperparameter values are not learned by the algorithm from the data; instead, they must be set by the data analyst before the algorithm is run [Passage 1]. Because they are not optimized by the learning algorithm itself, data analysts must \"tune\" them by experimentally finding the best combination of values [Passage 2].",
+  "retrieved_context": [
+    {
+      "chunk_id": "afd1a45c314697414d1458f2",
+      "source": "machine-learning.pdf",
+      "page": 8,
+      "collection_name": "machine-learning",
+      "score": 0.4331026339924615,
+      "retrieval_method": "dense",
+      "text": "separate well new positive and negative examples from one another. For other, less likely\nsituations, our model will make errors, but because such situations are less likely, the number\nof errors will likely be smaller than the number of correct predictions.\nIntuitively, the larger is the set of training examples, the more unlikely that the new examples\nwill be dissimilar to (and lie on the plot far from) the examples used for training.\n3A hyperparameter is a property of a learning algorithm, usually (but not always) having a numerical\nvalue. That value inﬂuences the way the algorithm works. Those values aren’t learned by the algorithm itself\nfrom data. They have to be set by the data analyst before running the algorithm.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 8",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "c34ab80e4a4e40b6a1ab2442",
+      "source": "machine-learning.pdf",
+      "page": 60,
+      "collection_name": "machine-learning",
+      "score": 0.39297335511978404,
+      "retrieval_method": "dense",
+      "text": "for gradient descent. But what does that exactly mean? Which value is the best and how to\nﬁnd it? In this section, I answer these essential questions.\nAs you already know, hyperparameters aren’t optimized by the learning algorithm itself. The\ndata analyst has to “tune” hyperparameters by experimentally ﬁnding the best combination\nof values, one per hyperparameter.\nOne typical way to do that, when you have enough data to have a decent validation set (in\nwhich each class is represented by at least a couple of dozen examples) and the number of\nhyperparameters and their range is not too large is to use grid search.\nGrid search is the most simple hyperparameter tuning technique. Let’s say you train an\nSVM and you have two hyperparameters to tune: the penalty parameter C (a positive real\nnumber) and the kernel (either “linear” or “rbf”).\nIf it’s the ﬁrst time you are working with this particular dataset, you don’t know what is the",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "f7cafeabfd79886a1f1f7724",
+      "source": "machine-learning.pdf",
+      "page": 20,
+      "collection_name": "machine-learning",
+      "score": 0.3623991882730113,
+      "retrieval_method": "dense",
+      "text": "Parameters are variables that deﬁne the model learned by the learning algorithm. Parameters\nare directly modiﬁed by the learning algorithm based on the training data. The goal of\nlearning is to ﬁnd such values of parameters that make the model optimal in a certain sense.\n2.7 Classiﬁcation vs. Regression\nClassiﬁcation is a problem of automatically assigning a label to an unlabeled example.\nSpam detection is a famous example of classiﬁcation.\nIn machine learning, the classiﬁcation problem is solved by a classiﬁcation learning\nalgorithm that takes a collection of labeled examples as inputs and produces a model\nthat can take an unlabeled example as input and either directly output a label or output a\nnumber that can be used by the analyst to deduce the label. An example of such a number\nis a probability.\nIn a classiﬁcation problem, a label is a member of a ﬁnite set of classes. If the size of\nthe set of classes is two (“sick”/“healthy”, “spam”/“not_spam”), we talk about binary",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "7cb4f078e73b551498f44e75",
+      "source": "machine-learning.pdf",
+      "page": 102,
+      "collection_name": "machine-learning",
+      "score": 0.33942595267408726,
+      "retrieval_method": "dense",
+      "text": "hyperparameter γ in the range (0, 1) and deﬁne the combined cost function as γC1 + (1 −γ)C2.\nThen you tune the value for γ on the validation data just like any other hyperparameter.\n8.7 Transfer Learning\nTransfer learning is probably where neural networks have a unique advantage over the\nshallow models. In transfer learning, you pick an existing model trained on some dataset,\nand you adapt this model to predict examples from another dataset, diﬀerent from the one\nthe model was built on. This second dataset is not like holdout sets you use for validation\nand test. It may represent some other phenomenon, or, as machine learning scientists say, it\nmay come from another statistical distribution.\nFor example, imagine you have trained your model to recognize (and label) wild animals on a\nbig labeled dataset. After some time, you have another problem to solve: you need to build a\nmodel that would recognize domestic animals. With shallow learning algorithms, you do not",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "682fc1e184e54b16358530b2",
+      "source": "machine-learning.pdf",
+      "page": 61,
+      "collection_name": "machine-learning",
+      "score": 0.33134893062545945,
+      "retrieval_method": "dense",
+      "text": "Cross-validation works like follows. First, you ﬁx the values of the hyperparameters you want\nto evaluate. Then you split your training set into several subsets of the same size. Each\nsubset is called a fold. Typically, ﬁve-fold cross-validation is used in practice. With ﬁve-fold\ncross-validation, you randomly split your training data into ﬁve folds: {F1,F2,...,F5}. Each\nFk, k = 1,..., 5 contains 20% of your training data. Then you train ﬁve models as follows.\nTo train the ﬁrst model, f1, you use all examples from folds F2, F3, F4, and F5 as the training\nset and the examples from F1 as the validation set. To train the second model, f2, you\nuse the examples from folds F1, F3, F4, and F5 to train and the examples from F2 as the\nvalidation set. You continue building models iteratively like this and compute the value of\nthe metric of interest on each validation set, from F1 to F5. Then you average the ﬁve values\nof the metric to get the ﬁnal value.",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b"
+      }
+    }
+  ],
+  "model_used": "qwen/qwen3.8-27b",
+  "provider_used": "groq"
+}

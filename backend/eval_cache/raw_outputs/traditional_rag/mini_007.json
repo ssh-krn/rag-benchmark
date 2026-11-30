@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_007",
+  "mode": "traditional_rag",
+  "question": "What is the mathematical formula for the hinge loss used in SVM classifiers?",
+  "answer": "The hinge loss used in SVM classifiers is defined as  \n\n\\[\n\\text{hinge\\_loss}(y_i,\\,\\mathbf{x}_i) \\;=\\; \\max\\bigl(0,\\; 1 - y_i\\,( \\mathbf{w}^\\top \\mathbf{x}_i - b )\\bigr)\n\\]\n\nwhere \\(y_i\\) is the label, \\(\\mathbf{x}_i\\) the input vector, \\(\\mathbf{w}\\) the weight vector, and \\(b\\) the bias term.  \n\n**Source:** Passage 2【Passage 2】.",
+  "retrieved_context": [
+    {
+      "chunk_id": "c44edb96e5f361f9155b2298",
+      "source": "machine-learning.pdf",
+      "page": 32,
+      "collection_name": "machine-learning",
+      "score": 0.4114484261645345,
+      "retrieval_method": "dense",
+      "text": "decision boundary and ensuring that each xi lies on the correct side of the decision boundary.\nThe value of C is usually chosen experimentally, just like ID3’s hyperparameters ϵ and d.\nSVMs that optimize hinge loss are called soft-margin SVMs, while the original formulation is\nreferred to as a hard-margin SVM.\nAs you can see, for suﬃciently high values of C, the second term in the cost function will\nbecome negligible, so the SVM algorithm will try to ﬁnd the highest margin by completely\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 13",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "dac7aa52790d113ca15d3f17",
+      "source": "machine-learning.pdf",
+      "page": 32,
+      "collection_name": "machine-learning",
+      "score": 0.3931308578926692,
+      "retrieval_method": "dense",
+      "text": "0 2 4 6 8 10 12\n0\n2\n4\n6\n8\n10\n 5\n 0 5 10\n10\n5\n0\n5\n10\nFigure 5: Linearly non-separable cases. Left: the presence of noise. Right: inherent\nnonlinearity.\nmin 1 2 ||w||2, such that yi(xiw −b) − 1 ≥ 0,i = 1,...,N. (9)\n3.4.1 Dealing with Noise\nTo extend SVM to cases in which the data is not linearly separable, we introduce the hinge\nloss function: max (0, 1 −yi(wxi −b)).\nThe hinge loss function is zero if the constraints in 8 are satisﬁed; in other words, if wxi\nlies on the correct side of the decision boundary. For data on the wrong side of the decision\nboundary, the function’s value is proportional to the distance from the decision boundary.\nWe then wish to minimize the following cost function,\nC‖w‖2 + 1 N\nN∑\ni=1\nmax (0, 1 −yi(wxi −b)) ,\nwhere the hyperparameter C determines the tradeoﬀ between increasing the size of the\ndecision boundary and ensuring that each xi lies on the correct side of the decision boundary.",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "299034ac915e6f486d336110",
+      "source": "machine-learning.pdf",
+      "page": 31,
+      "collection_name": "machine-learning",
+      "score": 0.303135998819661,
+      "retrieval_method": "dense",
+      "text": "Remember that in SVM, we want to satisfy the following constraints:\nwxi −b≥ +1 if yi = +1,\nwxi −b≤−1 if yi = −1. (8)\nWe also want to minimize ‖w‖ so that the hyperplane is equally distant from the closest\nexamples of each class. Minimizing ‖w‖ is equivalent to minimizing 1 2 ||w||2, and the use of\nthis term makes it possible to perform quadratic programming optimization later on. The\noptimization problem for SVM, therefore, looks like this:\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 12",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "5b218696832dbc5624c2889a",
+      "source": "machine-learning.pdf",
+      "page": 8,
+      "collection_name": "machine-learning",
+      "score": 0.24847979708333967,
+      "retrieval_method": "dense",
+      "text": "the norm ‖w‖, the larger the distance between these two hyperplanes.\nThat’s how Support Vector Machines work. This particular version of the algorithm builds\nthe so-called linear model. It’s called linear because the decision boundary is a straight line\n(or a plane, or a hyperplane). SVM can also incorporate kernels that can make the decision\nboundary arbitrarily non-linear. In some cases, it could be impossible to perfectly separate\nthe two groups of points because of noise in the data, errors of labeling, or outliers (examples\nvery diﬀerent from a “typical” example in the dataset). Another version of SVM can also\nincorporate a penalty hyperparameter3 for misclassiﬁcation of training examples of speciﬁc\nclasses. We study the SVM algorithm in more detail in Chapter 3.\nAt this point, you should retain the following: any classiﬁcation learning algorithm that\nbuilds a model implicitly or explicitly creates a decision boundary. The decision boundary",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "977a4a6b168d23da2d30c188",
+      "source": "machine-learning.pdf",
+      "page": 23,
+      "collection_name": "machine-learning",
+      "score": 0.24337893259546017,
+      "retrieval_method": "dense",
+      "text": "function. It’s a measure of penalty for misclassiﬁcation of example i. This particular choice\nof the loss function is called squared error loss. All model-based learning algorithms have\na loss function and what we do to ﬁnd the best model is we try to minimize the objective\nknown as the cost function. In linear regression, the cost function is given by the average\nloss, also called the empirical risk. The average loss, or empirical risk, for a model, is the\naverage of all penalties obtained by applying the model to the training data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 4",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

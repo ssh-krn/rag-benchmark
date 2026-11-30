@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_010",
+  "mode": "traditional_rag",
+  "question": "What was the exact closing price of NVIDIA stock on the day this book was published?",
+  "answer": "The provided passages do not contain any information about the closing price of NVIDIA stock on the day the book was published.",
+  "retrieved_context": [
+    {
+      "chunk_id": "769d2f376ce7a8ba4aecdf75",
+      "source": "machine-learning.pdf",
+      "page": 135,
+      "collection_name": "machine-learning",
+      "score": -0.04762179131188504,
+      "retrieval_method": "dense",
+      "text": "The book stops here. Don’t forget to occasionally visit the book’s companion wiki to stay\nupdated on new developments in each machine learning area considered in the book. As I\nsaid in the Preface, this book, thanks to the constantly updated wiki, like a good wine keeps\ngetting better after you buy it.\nOh, and don’t forget that the book is distributed on the read ﬁrst, buy later principle. That\nmeans that if while reading these words you look at a PDF ﬁle and cannot remember having\npaid to get it, you are probably the right person for buying the book.\n11.2 Acknowledgements\nThe high quality of this book would be impossible without volunteering editors. I especially\nthank the following readers for their systematic contributions: Martijn van Attekum, Daniel\nMaraini, Ali Aziz, Rachel Mak, Kelvin Sundli, and John Robinson.\nOther wonderful people to whom I am grateful for their help are Michael Anuzis, Knut\nSverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, Lazze Veddbärd, Ricardo",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "a906f80a8519cf5e432e607a",
+      "source": "machine-learning.pdf",
+      "page": 2,
+      "collection_name": "machine-learning",
+      "score": -0.054346573872889214,
+      "retrieval_method": "dense",
+      "text": "beginning to the end. (It’s just a hundred pages, not a big deal.) If you are interested in a\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "28d7dec5bdef829f5ac2491f",
+      "source": "machine-learning.pdf",
+      "page": 134,
+      "collection_name": "machine-learning",
+      "score": -0.10652690114028673,
+      "retrieval_method": "dense",
+      "text": "inventory and supply chain management, optimization of complex electric power systems\n(power grids), and learning ﬁnancial trading strategies.\n∗ ∗ ∗\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 5",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "32242a8a7a596fc87464d3f5",
+      "source": "machine-learning.pdf",
+      "page": 132,
+      "collection_name": "machine-learning",
+      "score": -0.11477183623338183,
+      "retrieval_method": "dense",
+      "text": "11 Conclusion\nWow, that was fast! You are really good if you got here and managed to understand most of\nthe book’s material.\nIf you look at the number at the bottom of this page, you see that I have overspent paper,\nwhich means that the title of the book was slightly misleading. I hope that you forgive me\nfor this little marketing trick. After all, if I wanted to make this book exactly a hundred\npages, I could reduce font size, white margins, and line spacing, or remove the section on\nUMAP and leave you on your own with the original paper. Believe me: you would not want\nto be left on your own with the original paper on UMAP! (Just kidding.)\nHowever, by stopping now, I feel conﬁdent that you have got everything you need to become\na great modern data analyst or machine learning engineer. That doesn’t mean that I covered\neverything, but what I covered in a hundred+ pages you would ﬁnd in a bunch of books,",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "9ce6de782aeeaf8799d24189",
+      "source": "machine-learning.pdf",
+      "page": 20,
+      "collection_name": "machine-learning",
+      "score": -0.16008189001871553,
+      "retrieval_method": "dense",
+      "text": "often in this close neighborhood.\n3There’s still one label per example though.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 13",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

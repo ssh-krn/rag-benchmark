@@ -1,0 +1,98 @@
+{
+  "run_id": "20261130-144440-d5db27f0",
+  "generated_at": "2026-11-30T09:35:26.429992+00:00",
+  "corpus": {
+    "name": "The Hundred-Page Machine Learning Book",
+    "collection_name": "machine-learning",
+    "graph_name": "machine-learning_graph.graphml",
+    "chunks": 376,
+    "graph_nodes": 2188,
+    "graph_edges": 1989
+  },
+  "dataset_size": 15,
+  "judge_model": "Groq: openai/gpt-oss-20b -> qwen/qwen3.8-27b -> openai/gpt-oss-120b",
+  "strategies": {
+    "traditional_rag": {
+      "mode": "traditional_rag",
+      "count": 15,
+      "failed_count": 2,
+      "faithfulness": 0.9846,
+      "answer_relevancy": 0.9861,
+      "contextual_precision": 0.6671,
+      "contextual_recall": 0.6389,
+      "overall_score": 0.8192,
+      "avg_latency_ms": 79673.07,
+      "p95_latency_ms": 122613.02,
+      "avg_retrieval_hits": 5,
+      "avg_retries": 0,
+      "category_breakdown": {
+        "single_hop_factual": {
+          "count": 5,
+          "avg_score": 0.9683
+        },
+        "keyword_formula_exact": {
+          "count": 4,
+          "avg_score": 0.8212
+        },
+        "out_of_scope_ambiguous": {
+          "count": 3,
+          "avg_score": 0.5833
+        },
+        "multi_hop_conceptual": {
+          "count": 1,
+          "avg_score": 0.8
+        }
+      }
+    }
+  },
+  "sample_comparisons": [
+    {
+      "golden_id": "mini_001",
+      "question": "What is supervised learning?",
+      "scores_by_mode": {
+        "traditional_rag": {
+          "overall_score": 1.0,
+          "faithfulness": 1.0,
+          "latency_ms": 34403.1
+        }
+      },
+      "key_takeaway": "'traditional_rag' scored highest overall (1.0)"
+    },
+    {
+      "golden_id": "mini_002",
+      "question": "What is the difference between classification and regression?",
+      "scores_by_mode": {
+        "traditional_rag": {
+          "overall_score": 0.9667,
+          "faithfulness": 1.0,
+          "latency_ms": 121337.53
+        }
+      },
+      "key_takeaway": "'traditional_rag' scored highest overall (0.9667)"
+    },
+    {
+      "golden_id": "mini_003",
+      "question": "What does it mean for a model to overfit?",
+      "scores_by_mode": {
+        "traditional_rag": {
+          "overall_score": 0.9167,
+          "faithfulness": 1.0,
+          "latency_ms": 126118.43
+        }
+      },
+      "key_takeaway": "'traditional_rag' scored highest overall (0.9167)"
+    },
+    {
+      "golden_id": "mini_004",
+      "question": "What is a hyperparameter in machine learning?",
+      "scores_by_mode": {
+        "traditional_rag": {
+          "overall_score": 0.9583,
+          "faithfulness": 1.0,
+          "latency_ms": 93487.56
+        }
+      },
+      "key_takeaway": "'traditional_rag' scored highest overall (0.9583)"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_011",
+  "mode": "traditional_rag",
+  "question": "Which specific sentence in chapter 7 uses the word 'elephant'?",
+  "answer": "The provided passages do not contain any sentence from chapter 7 that includes the word “elephant.” None of the excerpts mention chapter 7 or the word “elephant.”",
+  "retrieved_context": [
+    {
+      "chunk_id": "d59bca64cf17f421cd5c3b1c",
+      "source": "machine-learning.pdf",
+      "page": 96,
+      "collection_name": "machine-learning",
+      "score": -0.08999125947661368,
+      "retrieval_method": "dense",
+      "text": "embedding ˆy and then search among all English words those whose embeddings are the most\nsimilar to ˆy using cosine similarity.\nWhy does that work? Take a zebra for example. It is white, it\nis a mammal, and it has stripes. Take a clownﬁsh: it is orange,\nnot a mammal, and has stripes. Now take a tiger: it is orange,\nit has stripes, and it is a mammal. If these three features are\npresent in word embeddings, the CNN would learn to detect these\nsame features in pictures. Even if the label tiger was absent in the\ntrainingdata, butotherobjectsincludingzebrasandclownﬁshwere,\nthen the CNN will most likely learn the notion of mammalness,\norangeness, and stripeness to predict labels of those objects. Once\nwe present the picture of a tiger to the model, those features will be correctly identiﬁed from\nthe image and most likely the closest word embedding from our English dictionary to the\npredicted embedding will be that of tiger.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 22",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "961176f311581e1718674398",
+      "source": "machine-learning.pdf",
+      "page": 95,
+      "collection_name": "machine-learning",
+      "score": -0.10779054795234044,
+      "retrieval_method": "dense",
+      "text": "embedding like this [1, 0, 0, 1], the word yellow like this [0, 1, 0, 1], the word unicorn like this\n[1, 1, 0, 0]. The values for each embedding are obtained using a speciﬁc training procedure\napplied to a vast text corpus.\nNow, in our classiﬁcation problem, we can replace the label yi for each example i in our\ntraining set with its word embedding and train a multi-label model that predicts word\nembeddings. To get the label for a new example x, we apply our model f to x, get the\n1I will show in Chapter 10 how to learn words embeddings from data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 21",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "28d6f06b5b6eec89fbe106f2",
+      "source": "machine-learning.pdf",
+      "page": 130,
+      "collection_name": "machine-learning",
+      "score": -0.11045701047023049,
+      "retrieval_method": "dense",
+      "text": "The one-hot vector for each word is a 10,000-dimensional vector of all zeroes except for one\ndimension that contains a 1. Diﬀerent words have a 1 in diﬀerent dimensions.\nConsider a sentence: “I almost ﬁnished reading the book on machine learning.” Now, consider\nthe same sentence from which we have removed one word, say “book.” Our sentence becomes:\n“I almost ﬁnished reading the · on machine learning.” Now let’s only keep the three words\nbefore the · and three words after: “ﬁnished reading the · on machine learning.” Looking\nat this seven-word window around the ·, if I ask you to guess what · stands for, you would\nprobably say: “book,” “article,” or “paper.” That’s how the context words let you predict\nthe word they surround. It’s also how the machine can learn that words “book,” “paper,”\nand “article” have a similar meaning: because they share similar contexts in multiple texts.\nIt turns out that it works the other way around too: a word can predict the context that",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "f7d88a53d361d926a8e4d8d7",
+      "source": "machine-learning.pdf",
+      "page": 1,
+      "collection_name": "machine-learning",
+      "score": -0.11068308616564293,
+      "retrieval_method": "dense",
+      "text": "TH E H U N D R ED -P A G E \nM A C H IN E LEA R N IN G    \nB O O K\nAndriy Burkov's",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "d325fa5319ae2a73fae32cca",
+      "source": "machine-learning.pdf",
+      "page": 95,
+      "collection_name": "machine-learning",
+      "score": -0.11761776003223146,
+      "retrieval_method": "dense",
+      "text": "word yk, then the embedding vectors for these two words will be similar. For example, if yi is\nParis and yk is Rome, then they will have embeddings that are similar; on the other hand, if\nyk is potato, then the embeddings of yi and yk will be dissimilar. Such embedding vectors are\ncalled word embeddings, and they are usually compared using cosine similarity metrics1.\nWord embeddings have such a property that each dimension of the embedding represents a\nspeciﬁc feature of the meaning of the word. For example, if our word embedding has four\ndimensions (usually they are much wider, between 50 and 300 dimensions), then these four\ndimensions could represent such features of the meaning as animalness, abstractness, sourness,\nand yellowness (yes, sounds funny, but it’s just an example). So the word bee would have an\nembedding like this [1, 0, 0, 1], the word yellow like this [0, 1, 0, 1], the word unicorn like this",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

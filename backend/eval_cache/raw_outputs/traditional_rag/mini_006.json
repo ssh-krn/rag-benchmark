@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_006",
+  "mode": "traditional_rag",
+  "question": "What is the exact formula for Reciprocal Rank Fusion (RRF) used to merge ranked retriever lists?",
+  "answer": "The provided passages do not contain the formula for Reciprocal Rank Fusion (RRF). Therefore, I cannot give the exact RRF formula based on the given text.",
+  "retrieved_context": [
+    {
+      "chunk_id": "9914f5045bbae190326e1b4f",
+      "source": "machine-learning.pdf",
+      "page": 125,
+      "collection_name": "machine-learning",
+      "score": 0.22935574886521848,
+      "retrieval_method": "dense",
+      "text": "this collection. The precision of our model for some query is given by:\nprecision = |{relevant documents}∩{retrieved documents}| |{retrieved documents}| ,\nwhere the notation |·| means “the number of.” The average precision metric, AveP, is\ndeﬁned for a ranked collection of documents returned by a search engine for a query q as,\nAveP(q) =\n∑n\nk=1(P (k) · rel(k))\n|{relevant documents}|,\nwhere n is the number of retrieved documents, P (k) denotes the precision computed for\nthe top k search results returned by our ranking model for the query, rel(k) is an indicator\nfunction equaling 1 if the item at rank k is a relevant document (according to judges) and\nzero otherwise. Finally, the MAP for a collection of search queries of size Q is given by,\nMAP =\n∑Q\nq=1 AveP(q)\nQ .\nNow we get back to LambdaMART. This algorithm implements a pairwise approach, and it\nuses gradient boosting to train the ranking function h(x). Then the binary model f (xi, xk)",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "cf41491ed50d87ba07352f28",
+      "source": "machine-learning.pdf",
+      "page": 124,
+      "collection_name": "machine-learning",
+      "score": 0.20677911511078195,
+      "retrieval_method": "dense",
+      "text": "The state of the art rank learning algorithms, such as LambdaMART, implement the\nlistwise approach. In the listwise approach, we try to optimize the model directly on some\nmetric that reﬂects the quality of ranking. There are various metrics for assessing search\nengine result ranking, including precision and recall. One popular metric that combines both\nprecision and recall is called mean average precision (MAP).\nTo deﬁne MAP, let us ask judges (Google call those people rankers) to examine a collection\nof search results for a query and assign relevancy labels to each search result. Labels could\nbe binary (1 for “relevant” and 0 for “irrelevant”) or on some scale, say from 1 to 5: the\nhigher the value, the more relevant the document is to the search query. Let our judges build\nsuch relevancy labeling for a collection of 100 queries. Now, let us test our ranking model on\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 5",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "f857cb4b3a84f1b79ff392dc",
+      "source": "machine-learning.pdf",
+      "page": 124,
+      "collection_name": "machine-learning",
+      "score": 0.20636793045670965,
+      "retrieval_method": "dense",
+      "text": "the original ranking (given by the labels yi,j of the original training set) could optimize the\npositions of the whole set of documents. For example, if we have already given a high rank\nto a Wikipedia page in some collection of documents, we would prefer not giving a high rank\nto another Wikipedia page for the same query.\nIn the pairwise approach, we also consider documents in isolation, however, in this case, a\npair of documents is considered at once. Given a pair of documents (xi, xk) we build a model\nf, which, given (xi, xk) as input, outputs a value close to 1, if xi should be higher than xk\nin the ranking; otherwise, f outputs a value close to 0. At the test time, the ﬁnal ranking for\nan unlabeled example X is obtained by aggregating the predictions for all pairs of documents\nin X. The pairwise approach works better than pointwise, but still far from perfect.\nThe state of the art rank learning algorithms, such as LambdaMART, implement the",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "80f7db5b592c416391d77e2b",
+      "source": "machine-learning.pdf",
+      "page": 126,
+      "collection_name": "machine-learning",
+      "score": 0.17553228456177528,
+      "retrieval_method": "dense",
+      "text": "The remaining question is how do we build the ranked list of results based on the predictions\nof the model f which predicts whether its ﬁrst input has to be ranked higher than the second\ninput. It’s generally a computationally hard problem, and there are multiple implementations\nof rankers capable of transforming pairwise comparisons into a ranking list.\nThe most straightforward approach is to use an existing sorting\nalgorithm. Sorting algorithms sort a collection of numbers in\nincreasing or decreasing order. (The simplest sorting algorithm\nis called bubble sort. It’s usually taught in engineering schools.)\nTypically, sorting algorithms iteratively compare a pair of numbers\nin the collection and change their positions in the list based on the\nresult of that comparison. If we plug our function f into a sorting\nalgorithm to execute this comparison, the sorting algorithm will\nsort documents and not numbers.\n10.3 Learning to Recommend",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "ff4f28da4e39b7da006be138",
+      "source": "machine-learning.pdf",
+      "page": 124,
+      "collection_name": "machine-learning",
+      "score": 0.10959160131145007,
+      "retrieval_method": "dense",
+      "text": "for a query. In search result ranking optimization, a labeled example Xi in the training set\nof size N is a ranked collection of documents of size ri (labels are ranks of documents). A\nfeature vector represents each document in the collection. The goal of the learning is to ﬁnd\na ranking function f which outputs values that can be used to rank documents. For each\ntraining example, an ideal function f would output values that induce the same ranking of\ndocuments as given by the labels.\nEach example Xi, i = 1,...,N, is a collection of feature vectors with labels: Xi =\n{(xi,j ,yi,j )}ri j=1. Features in a feature vector xi,j represent the document j = 1,...,ri.\nFor example, x(1) i,j could represent how recent is the document, x(2) i,j would reﬂect whether the\nwords of the query can be found in the document title, x(3) i,j could represent the size of the\ndocument, and so on. The label yi,j could be the rank (1, 2,...,ri) or a score. For example,",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

@@ -67,9 +67,9 @@ class Settings(BaseSettings):
 
     # ---- Storage paths (pre-populated offline) ----
     CHROMA_DIR: str = "./chroma_db"
-    DEFAULT_COLLECTION_NAME: str = "ml-foundation"
+    DEFAULT_COLLECTION_NAME: str = "machine-learning"
     GRAPH_DIR: str = "./lightrag_graphs"
-    DEFAULT_GRAPH_NAME: str = "ml-foundation_graph.graphml"
+    DEFAULT_GRAPH_NAME: str = "machine-learning_graph.graphml"
 
     # ---- Local embeddings / reranker ----
     EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"

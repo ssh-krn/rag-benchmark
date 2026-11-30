@@ -1,0 +1,7 @@
+{
+  "status": "running",
+  "started_at": "2026-11-30T14:05:51Z",
+  "updated_at": "2026-11-30T14:12:46Z",
+  "dataset_path": "./data/eval_dataset_mini.json",
+  "total": 15
+}

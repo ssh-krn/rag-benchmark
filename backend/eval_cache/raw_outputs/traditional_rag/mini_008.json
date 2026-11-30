@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_008",
+  "mode": "traditional_rag",
+  "question": "What is the exact mathematical difference between L1 and L2 regularization penalty terms?",
+  "answer": "The two penalties differ in the norm they apply to the weight vector **w**:\n\n* **L1 regularization** adds a term proportional to the **L1‑norm** of the weights, i.e. the sum of their absolute values  \n\n\\[\nC\\,|w| \\;\\; \\text{with}\\;\\; |w| \\;=\\; \\sum_{j=1}^{D} |w(j)|\n\\]  \n[Passage 3].\n\n* **L2 regularization** adds a term proportional to the **L2‑norm** (squared Euclidean norm) of the weights, i.e. the sum of their squares  \n\n\\[\nC\\,\\|w\\|_{2} \\;\\; \\text{with}\\;\\; \\|w\\|_{2} \\;=\\; \\sum_{j=1}^{D} \\bigl(w(j)\\bigr)^{2}\n\\]  \n[Passage 1].\n\nThus, the exact mathematical difference is that L1 uses \\(\\sum |w_j|\\) while L2 uses \\(\\sum w_j^{2}\\) as the penalty term (both multiplied by the hyper‑parameter \\(C\\)).",
+  "retrieved_context": [
+    {
+      "chunk_id": "fdb9ce722afc84f3bef2b080",
+      "source": "machine-learning.pdf",
+      "page": 54,
+      "collection_name": "machine-learning",
+      "score": 0.49341515353318754,
+      "retrieval_method": "dense",
+      "text": "An L2-regularized objective looks like this:\nmin\nw,b\n[\nC‖w‖2 + 1 N\nN∑\ni=1\n(fw,b(xi) −yi)2\n]\n, where ‖w‖2 def =\nD∑\nj=1\n(w(j))2. (4)\nIn practice, L1 regularization produces a sparse model, a model that has most of its\nparameters (in case of linear models, most of w(j)) equal to zero, provided the hyperparameter\nC is large enough. So L1 makes feature selection by deciding which features are essential\nfor prediction and which are not. That can be useful in case you want to increase model\nexplainability. However, if your only goal is to maximize the performance of the model on\nthe holdout data, then L2 usually gives better results. L2 also has the advantage of being\ndiﬀerentiable, so gradient descent can be used for optimizing the objective function.\nL1 and L2 regularization methods were also combined in what is called elastic net regu-\nlarization with L1 and L2 regularizations being special cases. You can ﬁnd in the literature\nthe name ridge regularization for L2 and lasso for L1.",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "36a46248a65269434053099f",
+      "source": "machine-learning.pdf",
+      "page": 54,
+      "collection_name": "machine-learning",
+      "score": 0.4052234630800209,
+      "retrieval_method": "dense",
+      "text": "larization with L1 and L2 regularizations being special cases. You can ﬁnd in the literature\nthe name ridge regularization for L2 and lasso for L1.\nIn addition to being widely used with linear models, L1 and L2 regularization are also\nfrequently used with neural networks and many other types of models, which directly\nminimize an objective function.\nNeural networks also beneﬁt from two other regularization techniques: dropout and batch-\nnormalization. There are also non-mathematical methods that have a regularization eﬀect:\ndata augmentation and early stopping. We talk about these techniques in Chapter 8.\n5.6 Model Performance Assessment\nOnce you have a model which our learning algorithm has built using the training set, how\ncan you say how good the model is? You use the test set to assess the model.\nThe test set contains the examples that the learning algorithm has never seen before, so if\nour model performs well on predicting the labels of the examples from the test set, we say",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "99cf43d86b795b2b9fb17668",
+      "source": "machine-learning.pdf",
+      "page": 53,
+      "collection_name": "machine-learning",
+      "score": 0.342748725916989,
+      "retrieval_method": "dense",
+      "text": "idea is quite simple. To create a regularized model, we modify the objective function by\nadding a penalizing term whose value is higher when the model is more complex.\nFor simplicity, I illustrate regularization using the example of linear regression. The same\nprinciple can be applied to a wide variety of models.\nRecall the linear regression objective:\nmin\nw,b\n1\nN\nN∑\ni=1\n(fw,b(xi) −yi)2. (2)\nAn L1-regularized objective looks like this:\nmin\nw,b\n[\nC|w| + 1 N\nN∑\ni=1\n(fw,b(xi) −yi)2\n]\n, (3)\nwhere |w|\ndef\n= ∑D j=1 |w(j)| and C is a hyperparameter that controls the importance of regular-\nization. If we set C to zero, the model becomes a standard non-regularized linear regression\nmodel. On the other hand, if we set to C to a high value, the learning algorithm will try to\nset most w(j) to a very small value or zero to minimize the objective, the model will become\nvery simple which can lead to underﬁtting. Your role as the data analyst is to ﬁnd such",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "708725e59ae8d62e24c78b1e",
+      "source": "machine-learning.pdf",
+      "page": 24,
+      "collection_name": "machine-learning",
+      "score": 0.1968399610012459,
+      "retrieval_method": "dense",
+      "text": "mathematician Adrien-Marie Legendre, who ﬁrst published the sum of squares method for\ngauging the quality of the model stated that squaring the error before summing is convenient.\nWhy did he say that? The absolute value is not convenient, because it doesn’t have a\ncontinuous derivative, which makes the function not smooth. Functions that are not smooth\ncreate unnecessary diﬃculties when employing linear algebra to ﬁnd closed form solutions\nto optimization problems. Closed form solutions to ﬁnding an optimum of a function are\nsimple algebraic expressions and are often preferable to using complex numerical optimization\nmethods, such as gradient descent (used, among others, to train neural networks).\nIntuitively, squared penalties are also advantageous because they exaggerate the diﬀerence\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 5",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "0fc7ad504e6a7ecb1ba0aecf",
+      "source": "machine-learning.pdf",
+      "page": 23,
+      "collection_name": "machine-learning",
+      "score": 0.17890074498846298,
+      "retrieval_method": "dense",
+      "text": "Figure 1: Linear Regression for one-dimensional examples.\nwith the one-dimensional case is that the regression model is not a line but a plane (for two\ndimensions) or a hyperplane (for D> 2).\nNow you see why it’s essential to have the requirement that the regression hyperplane lies as\nclose to the training examples as possible: if the red line in Figure 1 was far from the blue\ndots, the prediction ynew would have fewer chances to be correct.\n3.1.2 Solution\nTo get this latter requirement satisﬁed, the optimization procedure which we use to ﬁnd the\noptimal values for w∗ and b∗ tries to minimize the following expression:\n1\nN\n∑\ni=1...N\n(fw,b(xi) −yi)2. (2)\nIn mathematics, the expression we minimize or maximize is called an objective function, or,\nsimply, an objective. The expression (fw,b(xi) −yi)2 in the above objective is called the loss\nfunction. It’s a measure of penalty for misclassiﬁcation of example i. This particular choice",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

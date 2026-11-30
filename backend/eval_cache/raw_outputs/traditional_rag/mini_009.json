@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_009",
+  "mode": "traditional_rag",
+  "question": "What is the formula for computing precision and recall from a confusion matrix?",
+  "answer": "Precision and recall are computed directly from the entries of a confusion matrix:\n\n- **Precision** = TP / (TP + FP)  (the proportion of predicted positives that are actually correct)【Passage 1】  \n- **Recall**  = TP / (TP + FN)  (the proportion of actual positives that are correctly identified)【Passage 1】",
+  "retrieved_context": [
+    {
+      "chunk_id": "6ba4e3cacac15a5b7fab6a4e",
+      "source": "machine-learning.pdf",
+      "page": 56,
+      "collection_name": "machine-learning",
+      "score": 0.653713442586429,
+      "retrieval_method": "dense",
+      "text": "Confusion matrix is used to calculate two other performance metrics: precision and recall.\n5.6.2 Precision/Recall\nThe two most frequently used metrics to assess the model are precision and recall. Precision\nis the ratio of correct positive predictions to the overall number of positive predictions:\nprecision\ndef\n= TP TP + FP.\nRecall is the ratio of correct positive predictions to the overall number of positive examples\nin the dataset:\nrecall\ndef\n= TP TP + FN.\nTo understand the meaning and importance of precision and recall for the model assessment it\nis often useful to think about the prediction problem as the problem of research of documents\nin the database using a query. The precision is the proportion of relevant documents in the\nlist of all returned documents. The recall is the ratio of the relevant documents returned\nby the search engine to the total number of the relevant documents that could have been\nreturned.",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "6b40b6a786e43d408bfe074e",
+      "source": "machine-learning.pdf",
+      "page": 55,
+      "collection_name": "machine-learning",
+      "score": 0.32375478502022104,
+      "retrieval_method": "dense",
+      "text": "is at predicting examples belonging to various classes. One axis of the confusion matrix\nis the label that the model predicted, and the other axis is the actual label. In a binary\nclassiﬁcation problem, there are two classes. Let’s say, the model predicts two classes: “spam”\nand “not_spam”:\nspam (predicted) not_spam (predicted)\nspam (actual) 23 (TP) 1 (FN)\nnot_spam (actual) 12 (FP) 556 (TN)\nThe above confusion matrix shows that of the 24 examples that actually were spam, the\nmodel correctly classiﬁed 23 as spam. In this case, we say that we have 23 true positives\nor TP = 23. The model incorrectly classiﬁed 1 example as not_spam. In this case, we have 1\nfalse negative, or FN = 1. Similarly, of 568 examples that actually were not spam, 556 were\ncorrectly classiﬁed (556 true negatives or TN = 556), and 12 were incorrectly classiﬁed (12\nfalse positives, FP = 12).\nThe confusion matrix for multiclass classiﬁcation has as many rows and columns as there are",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "73dd14c7cadfb82523f8d640",
+      "source": "machine-learning.pdf",
+      "page": 55,
+      "collection_name": "machine-learning",
+      "score": 0.22440374704627952,
+      "retrieval_method": "dense",
+      "text": "the MSE obtained on the training data, this is a sign of overﬁtting. Regularization or a\nbetter hyperparameter tuning could solve the problem. The meaning of “substantially higher”\ndepends on the problem at hand and has to be decided by the data analyst jointly with the\ndecision maker/product owner who ordered the model.\nFor classiﬁcation, things are a little bit more complicated. The most widely used metrics and\ntools to assess the classiﬁcation model are:\n• confusion matrix,\n• accuracy,\n• cost-sensitive accuracy,\n• precision/recall, and\n• area under the ROC curve.\nTo simplify the illustration, I use a binary classiﬁcation problem. Where necessary, I show\nhow to extend the approach to the multiclass case.\n5.6.1 Confusion Matrix\nThe confusion matrix is a table that summarizes how successful the classiﬁcation model\nis at predicting examples belonging to various classes. One axis of the confusion matrix",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "a3d443ea743ebc2c96c70ebf",
+      "source": "machine-learning.pdf",
+      "page": 55,
+      "collection_name": "machine-learning",
+      "score": 0.20382318803731891,
+      "retrieval_method": "dense",
+      "text": "false positives, FP = 12).\nThe confusion matrix for multiclass classiﬁcation has as many rows and columns as there are\ndiﬀerent classes. It can help you to determine mistake patterns. For example, a confusion\nmatrix could reveal that a model trained to recognize diﬀerent species of animals tends to\nmistakenly predict “cat” instead of “panther,” or “mouse” instead of “rat.” In this case, you\ncan decide to add more labeled examples of these species to help the learning algorithm\nto “see” the diﬀerence between them. Alternatively, you might add additional features the\nlearning algorithm can use to build a model that would better distinguish between these\nspecies.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 14",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "fa5da86b7bcc30dd35993988",
+      "source": "machine-learning.pdf",
+      "page": 57,
+      "collection_name": "machine-learning",
+      "score": 0.16378966680445806,
+      "retrieval_method": "dense",
+      "text": "5.6.3 Accuracy\nAccuracy is given by the number of correctly classiﬁed examples divided by the total number\nof classiﬁed examples. In terms of the confusion matrix, it is given by:\naccuracy\ndef\n= TP + TN TP + TN + FP + FN. (5)\nAccuracy is a useful metric when errors in predicting all classes are equally important. In\ncase of the spam/not spam, this may not be the case. For example, you would tolerate false\npositives less than false negatives. A false positive in spam detection is the situation in which\nyour friend sends you an email, but the model labels it as spam and doesn’t show you. On\nthe other hand, the false negative is less of a problem: if your model doesn’t detect a small\npercentage of spam messages, it’s not a big deal.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 16",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}

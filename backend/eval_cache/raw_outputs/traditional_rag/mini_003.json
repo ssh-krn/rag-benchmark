@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_003",
+  "mode": "traditional_rag",
+  "question": "What does it mean for a model to overfit?",
+  "answer": "A model overfits when it predicts the training data very well but performs poorly on at least one of the holdout sets (such as test data) [Passage 1]. This issue is also referred to in the literature as the problem of high variance [Passage 2].\n\nOverfitting occurs because the model is sensitive to small fluctuations in the training set, meaning that if the training data were sampled differently, the learning process would result in a significantly different model [Passage 2]. Consequently, because test and training data are sampled independently, an overfitting model performs poorly on the test data [Passage 2].\n\nCommon reasons for overfitting include:\n*   The model is too complex for the data (e.g., a very tall decision tree or a very deep/wide neural network) [Passage 1].\n*   There are too many features relative to a small number of training examples [Passage 1].\n*   In high-dimensional data with relatively few training examples, even simple models like linear ones can overfit by assigning non-zero values to most parameters to find complex relationships that perfectly predict the training labels [Passage 2].",
+  "retrieved_context": [
+    {
+      "chunk_id": "8c52323d6b82934d0e849b1f",
+      "source": "machine-learning.pdf",
+      "page": 52,
+      "collection_name": "machine-learning",
+      "score": 0.4529152774215537,
+      "retrieval_method": "dense",
+      "text": "4\n 2\n 0 210\n0\n10\n20\n30\ndegree 1 (underfit)\ntraining examples\nUnderﬁtting\n4\n 2\n 0 210\n0\n10\n20\n30\ndegree 2 (fit)\ntraining examples Good ﬁt\n4\n 2\n 0 210\n0\n10\n20\n30\ndegree 15 (overfit)\ntraining examples Overﬁtting\nFigure 2: Examples of underﬁtting (linear model), good ﬁt (quadratic model), and overﬁtting\n(polynomial of degree 15).\nOverﬁtting is another problem a model can exhibit. The model that overﬁts predicts very\nwell the training data but poorly the data from at least one of the two holdout sets. I already\ngave an illustration of overﬁtting in Chapter 3. Several reasons can lead to overﬁtting, the\nmost important of which are:\n• your model is too complex for the data (for example a very tall decision tree or a very\ndeep or wide neural network often overﬁt);\n• you have too many features but a small number of training examples.\nIn the literature, you can ﬁnd another name for the problem of overﬁtting: the problem of",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "e887281896660a7f7ed94b77",
+      "source": "machine-learning.pdf",
+      "page": 52,
+      "collection_name": "machine-learning",
+      "score": 0.32698652107033943,
+      "retrieval_method": "dense",
+      "text": "In the literature, you can ﬁnd another name for the problem of overﬁtting: the problem of\nhigh variance. This term comes from statistics. The variance is an error of the model due\nto its sensitivity to small ﬂuctuations in the training set. It means that if your training data\nwas sampled diﬀerently, the learning would result in a signiﬁcantly diﬀerent model. Which\nis why the model that overﬁts performs poorly on the test data: test and training data are\nsampled from the dataset independently of one another.\nEven the simplest model, such as linear, can overﬁt the data. That usually happens when the\ndata is high-dimensional, but the number of training examples is relatively low. In fact, when\nfeature vectors are very high-dimensional, the linear learning algorithm can build a model\nthat assigns non-zero values to most parameters w(j) in the parameter vector w, trying to\nﬁnd very complex relationships between all available features to predict labels of training\nexamples perfectly.",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "660bebd02aab93c63d764cd1",
+      "source": "machine-learning.pdf",
+      "page": 50,
+      "collection_name": "machine-learning",
+      "score": 0.19489463106137705,
+      "retrieval_method": "dense",
+      "text": "assess the model before delivering it to the client or putting it in production.\n5.4 Underﬁtting and Overﬁtting\nI mentioned above the notion of bias. I said that a model has a low bias if it predicts well\nthe labels of the training data. If the model makes many mistakes on the training data, we\nsay that the model has a high bias or that the model underﬁts. So, underﬁtting is the\ninability of the model to predict well the labels of the data it was trained on. There could be\nseveral reasons for underﬁtting, the most important of which are:\n• your model is too simple for the data (for example a linear model can often underﬁt);\n• the features you engineered are not informative enough.\nThe ﬁrst reason is easy to illustrate in the case of one-dimensional regression: the dataset can\nresemble a curved line, but our model is a straight line. The second reason can be illustrated\nlike this: let’s say you want to predict whether a patient has cancer, and the features you",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "4a7356a342db2ea4b8d9178a",
+      "source": "machine-learning.pdf",
+      "page": 53,
+      "collection_name": "machine-learning",
+      "score": 0.10644331602138335,
+      "retrieval_method": "dense",
+      "text": "Several solutions to the problem of overﬁtting are possible:\n1. Try a simpler model (linear instead of polynomial regression, or SVM with a linear\nkernel instead of RBF, a neural network with fewer layers/units).\n2. Reduce the dimensionality of examples in the dataset (for example, by using one of the\ndimensionality reduction techniques discussed in Chapter 9).\n3. Add more training data, if possible.\n4. Regularize the model.\nRegularization is the most widely used approach to prevent overﬁtting.\n5.5 Regularization\nRegularization is an umbrella-term that encompasses methods that force the learning al-\ngorithm to build a less complex model. In practice, that often leads to slightly higher\nbias but signiﬁcantly reduces the variance. This problem is known in the literature as the\nbias-variance tradeoﬀ.\nThe two most widely used types of regularization are called L1 and L2 regularization. The\nidea is quite simple. To create a regularized model, we modify the objective function by",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "8d8d3f4df5d848c3c1735956",
+      "source": "machine-learning.pdf",
+      "page": 121,
+      "collection_name": "machine-learning",
+      "score": 0.09299299225610169,
+      "retrieval_method": "dense",
+      "text": "the bottleneck layer. The model will unlikely be capable of reconstructing an outlier.\nIn one-class classiﬁcation, the model either predicts that the input example belongs to the\nclass, or it’s an outlier.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 18",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b"
+      }
+    }
+  ],
+  "model_used": "qwen/qwen3.8-27b",
+  "provider_used": "groq"
+}

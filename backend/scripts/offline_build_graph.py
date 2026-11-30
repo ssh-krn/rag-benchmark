@@ -14,17 +14,17 @@ across potentially hundreds of chunks, so it's opt-in, not the default.
 
 Usage:
     # Local Ollama (default) — uses OLLAMA_LOCAL_MODEL from .env (qwen2.5:14b)
-    python scripts/offline_build_graph.py --collection ml-foundation \
-        --output ./lightrag_graphs/ml-foundation_graph.graphml
+    python scripts/offline_build_graph.py --collection machine-learning \
+        --output ./lightrag_graphs/machine-learning_graph.graphml
 
     # Pick a different local model / Ollama host explicitly
-    python scripts/offline_build_graph.py --collection ml-foundation \
-        --output ./lightrag_graphs/ml-foundation_graph.graphml \
+    python scripts/offline_build_graph.py --collection machine-learning \
+        --output ./lightrag_graphs/machine-learning_graph.graphml \
         --ollama-model qwen2.5:7b --ollama-base-url http://localhost:11434
 
     # Opt into the Groq 3-model chain instead of local Ollama
-    python scripts/offline_build_graph.py --collection ml-foundation \
-        --output ./lightrag_graphs/ml-foundation_graph.graphml \
+    python scripts/offline_build_graph.py --collection machine-learning \
+        --output ./lightrag_graphs/machine-learning_graph.graphml \
         --allow-cloud-fallback
 
 This script intentionally lives outside app/ and is never imported by the

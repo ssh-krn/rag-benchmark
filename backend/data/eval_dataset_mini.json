@@ -1,8 +1,8 @@
 {
   "dataset_name": "hundred_page_ml_book_mini_benchmark_v1",
   "corpus_name": "The Hundred-Page Machine Learning Book",
-  "collection_name": "ml-foundation",
-  "graph_name": "ml-foundation_graph.graphml",
+  "collection_name": "machine-learning",
+  "graph_name": "machine-learning_graph.graphml",
   "goldens": [
     {
       "id": "mini_001",

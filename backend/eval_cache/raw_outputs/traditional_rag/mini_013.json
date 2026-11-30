@@ -1,0 +1,108 @@
+{
+  "golden_id": "mini_013",
+  "mode": "traditional_rag",
+  "question": "Trace how feature scaling, gradient descent convergence, and regularization interact when training a linear regression model with highly correlated features.",
+  "answer": "The provided passages discuss regularization (L1 and L2) and its effect on model complexity and over‑/under‑fitting, but they do not contain any information about feature scaling, the convergence behavior of gradient descent, or how these aspects interact specifically when training a linear regression model with highly correlated features. Therefore, the answer cannot be derived from the given texts.",
+  "retrieved_context": [
+    {
+      "chunk_id": "36a46248a65269434053099f",
+      "source": "machine-learning.pdf",
+      "page": 54,
+      "collection_name": "machine-learning",
+      "score": 0.25215281063736705,
+      "retrieval_method": "dense",
+      "text": "larization with L1 and L2 regularizations being special cases. You can ﬁnd in the literature\nthe name ridge regularization for L2 and lasso for L1.\nIn addition to being widely used with linear models, L1 and L2 regularization are also\nfrequently used with neural networks and many other types of models, which directly\nminimize an objective function.\nNeural networks also beneﬁt from two other regularization techniques: dropout and batch-\nnormalization. There are also non-mathematical methods that have a regularization eﬀect:\ndata augmentation and early stopping. We talk about these techniques in Chapter 8.\n5.6 Model Performance Assessment\nOnce you have a model which our learning algorithm has built using the training set, how\ncan you say how good the model is? You use the test set to assess the model.\nThe test set contains the examples that the learning algorithm has never seen before, so if\nour model performs well on predicting the labels of the examples from the test set, we say",
+      "dense_rank": 1,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "99cf43d86b795b2b9fb17668",
+      "source": "machine-learning.pdf",
+      "page": 53,
+      "collection_name": "machine-learning",
+      "score": 0.23521677391284046,
+      "retrieval_method": "dense",
+      "text": "idea is quite simple. To create a regularized model, we modify the objective function by\nadding a penalizing term whose value is higher when the model is more complex.\nFor simplicity, I illustrate regularization using the example of linear regression. The same\nprinciple can be applied to a wide variety of models.\nRecall the linear regression objective:\nmin\nw,b\n1\nN\nN∑\ni=1\n(fw,b(xi) −yi)2. (2)\nAn L1-regularized objective looks like this:\nmin\nw,b\n[\nC|w| + 1 N\nN∑\ni=1\n(fw,b(xi) −yi)2\n]\n, (3)\nwhere |w|\ndef\n= ∑D j=1 |w(j)| and C is a hyperparameter that controls the importance of regular-\nization. If we set C to zero, the model becomes a standard non-regularized linear regression\nmodel. On the other hand, if we set to C to a high value, the learning algorithm will try to\nset most w(j) to a very small value or zero to minimize the objective, the model will become\nvery simple which can lead to underﬁtting. Your role as the data analyst is to ﬁnd such",
+      "dense_rank": 2,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "03823de6eb65d63123044b84",
+      "source": "machine-learning.pdf",
+      "page": 52,
+      "collection_name": "machine-learning",
+      "score": 0.18396199143874226,
+      "retrieval_method": "dense",
+      "text": "ﬁnd very complex relationships between all available features to predict labels of training\nexamples perfectly.\nSuch a complex model will most likely predict poorly the labels of the holdout examples.\nThis is because by trying to perfectly predict labels of all training examples, the model will\nalso learn the idiosyncrasies of the training set: the noise in the values of features of the\ntraining examples, the sampling imperfection due to the small dataset size, and other artifacts\nextrinsic to the decision problem at hand but present in the training set.\nFigure 2 illustrates a one-dimensional dataset for which a regression model underﬁts, ﬁts well\nand overﬁts the data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 11",
+      "dense_rank": 3,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "4a7356a342db2ea4b8d9178a",
+      "source": "machine-learning.pdf",
+      "page": 53,
+      "collection_name": "machine-learning",
+      "score": 0.1650237265288571,
+      "retrieval_method": "dense",
+      "text": "Several solutions to the problem of overﬁtting are possible:\n1. Try a simpler model (linear instead of polynomial regression, or SVM with a linear\nkernel instead of RBF, a neural network with fewer layers/units).\n2. Reduce the dimensionality of examples in the dataset (for example, by using one of the\ndimensionality reduction techniques discussed in Chapter 9).\n3. Add more training data, if possible.\n4. Regularize the model.\nRegularization is the most widely used approach to prevent overﬁtting.\n5.5 Regularization\nRegularization is an umbrella-term that encompasses methods that force the learning al-\ngorithm to build a less complex model. In practice, that often leads to slightly higher\nbias but signiﬁcantly reduces the variance. This problem is known in the literature as the\nbias-variance tradeoﬀ.\nThe two most widely used types of regularization are called L1 and L2 regularization. The\nidea is quite simple. To create a regularized model, we modify the objective function by",
+      "dense_rank": 4,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    },
+    {
+      "chunk_id": "fdb9ce722afc84f3bef2b080",
+      "source": "machine-learning.pdf",
+      "page": 54,
+      "collection_name": "machine-learning",
+      "score": 0.15451668578248523,
+      "retrieval_method": "dense",
+      "text": "An L2-regularized objective looks like this:\nmin\nw,b\n[\nC‖w‖2 + 1 N\nN∑\ni=1\n(fw,b(xi) −yi)2\n]\n, where ‖w‖2 def =\nD∑\nj=1\n(w(j))2. (4)\nIn practice, L1 regularization produces a sparse model, a model that has most of its\nparameters (in case of linear models, most of w(j)) equal to zero, provided the hyperparameter\nC is large enough. So L1 makes feature selection by deciding which features are essential\nfor prediction and which are not. That can be useful in case you want to increase model\nexplainability. However, if your only goal is to maximize the performance of the model on\nthe holdout data, then L2 usually gives better results. L2 also has the advantage of being\ndiﬀerentiable, so gradient descent can be used for optimizing the objective function.\nL1 and L2 regularization methods were also combined in what is called elastic net regu-\nlarization with L1 and L2 regularizations being special cases. You can ﬁnd in the literature\nthe name ridge regularization for L2 and lasso for L1.",
+      "dense_rank": 5,
+      "bm25_rank": null,
+      "rrf_score": null,
+      "rerank_score": null,
+      "url": null,
+      "entities": null,
+      "relations": null
+    }
+  ],
+  "execution_trace": [
+    {
+      "node": "dense_retrieval",
+      "description": "Retrieved top-5 chunks via ChromaDB dense similarity search.",
+      "detail": {
+        "k": 5,
+        "hits": 5
+      }
+    },
+    {
+      "node": "synthesis",
+      "description": "Generated grounded answer with citations.",
+      "detail": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  ],
+  "model_used": "openai/gpt-oss-120b",
+  "provider_used": "groq"
+}
