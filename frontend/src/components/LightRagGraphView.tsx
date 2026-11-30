@@ -1,6 +1,6 @@
 // src/components/LightRagGraphView.tsx
-import { useMemo, useState } from "react";
 import type { GraphEdge, GraphNode } from "@/types/rag";
+import { useMemo, useState } from "react";
 
 interface LightRagGraphViewProps {
   nodes: GraphNode[];
@@ -36,12 +36,12 @@ export function LightRagGraphView({ nodes, edges, matchedEntities = [], height =
   const matchedSet = useMemo(() => new Set(matchedEntities), [matchedEntities]);
 
   if (nodes.length === 0) {
-    return <p className="p-3 text-xs text-[color:var(--color-ink-faint)]">No subgraph data for this query.</p>;
+    return <p className="p-3 text-xs text-ink-faint">No subgraph data for this query.</p>;
   }
 
   return (
     <div className="space-y-2">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-canvas)]">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full rounded-lg border border-[color:var(--color-border)] bg-canvas">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,0.25)" />
@@ -108,8 +108,8 @@ export function LightRagGraphView({ nodes, edges, matchedEntities = [], height =
 
       {selected && (
         <div className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel)] p-2.5 text-xs">
-          <p className="font-semibold text-[color:var(--color-ink)]">{selected.id}</p>
-          {selected.entity_type ? <p className="mt-0.5 text-[color:var(--color-ink-faint)]">type: {String(selected.entity_type)}</p> : null}
+          <p className="font-semibold text-ink">{selected.id}</p>
+          {selected.entity_type ? <p className="mt-0.5 text-ink-faint">type: {String(selected.entity_type)}</p> : null}
           {selected.description ? <p className="mt-1 text-[color:var(--color-ink-dim)]">{String(selected.description)}</p> : null}
         </div>
       )}

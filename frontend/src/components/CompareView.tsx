@@ -1,13 +1,13 @@
 // src/components/CompareView.tsx
-import { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import { Loader2, Send, Zap, Clock, Boxes, GitCompareArrows } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import type { ChatResponse, CollectionInfo, GraphInfo, RagMode } from "@/types/rag";
-import { RAG_MODES, RAG_MODE_LABELS } from "@/types/rag";
+import { RAG_MODE_LABELS, RAG_MODES } from "@/types/rag";
+import { Boxes, Clock, GitCompareArrows, Loader2, Send, Zap } from "lucide-react";
+import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import { ExecutionTraceBar } from "./ExecutionTraceBar";
 
 interface CompareViewProps {
@@ -87,7 +87,7 @@ function ColumnPanel({ column, collectionName, graphName, onModeChange }: {
       )}
 
       {!response && !loading && !error && (
-        <p className="text-xs text-[color:var(--color-ink-faint)]">Run a prompt to see this strategy's answer.</p>
+        <p className="text-xs text-ink-faint">Run a prompt to see this strategy's answer.</p>
       )}
       <p className="hidden text-xs">{collectionName}{graphName}</p>
     </div>
@@ -145,7 +145,7 @@ export function CompareView({ collections, graphs }: CompareViewProps) {
           onChange={(e) => setPrompt(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && runBoth()}
           placeholder="Run the same prompt against two strategies at once…"
-          className="flex-1 bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-[color:var(--color-ink-faint)]"
+          className="flex-1 bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-ink-faint"
         />
         <select
           value={collectionName}

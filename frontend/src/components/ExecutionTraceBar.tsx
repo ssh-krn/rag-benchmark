@@ -1,7 +1,7 @@
 // src/components/ExecutionTraceBar.tsx
-import { useState } from "react";
-import { ChevronRight, Wrench, ShieldCheck, ShieldAlert } from "lucide-react";
 import type { ExecutionStep, GradeRecord, ToolCallRecord } from "@/types/rag";
+import { ChevronRight, ShieldAlert, ShieldCheck, Wrench } from "lucide-react";
+import { useState } from "react";
 
 function NodeStepper({ steps }: { steps: ExecutionStep[] }) {
   if (steps.length === 0) return null;
@@ -13,10 +13,10 @@ function NodeStepper({ steps }: { steps: ExecutionStep[] }) {
             title={step.description}
             className="flex cursor-help items-center gap-1.5 rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2.5 py-1 text-[11px] text-[color:var(--color-ink-dim)]"
           >
-            <span className="text-[color:var(--color-ink)]">{step.node}</span>
-            {step.durationMs != null && <span className="tabular text-[color:var(--color-ink-faint)]">{step.durationMs}ms</span>}
+            <span className="text-ink">{step.node}</span>
+            {step.durationMs != null && <span className="tabular text-ink-faint">{step.durationMs}ms</span>}
           </div>
-          {i < steps.length - 1 && <ChevronRight size={12} className="text-[color:var(--color-ink-faint)]" />}
+          {i < steps.length - 1 && <ChevronRight size={12} className="text-ink-faint" />}
         </div>
       ))}
     </div>
@@ -30,7 +30,7 @@ function ToolCallPill({ call }: { call: ToolCallRecord }) {
       <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left">
         <Wrench size={12} className="text-[color:var(--color-signal)]" />
         <span className="font-mono">{call.tool}</span>
-        <span className="ml-auto tabular text-[color:var(--color-ink-faint)]">
+        <span className="ml-auto tabular text-ink-faint">
           {call.result_chunks != null ? `${call.result_chunks} chunks` : ""}
           {call.result_chars != null ? ` · ${call.result_chars} chars` : ""}
         </span>
@@ -57,7 +57,7 @@ function GradeBadge({ grade }: { grade: GradeRecord }) {
       <Icon size={12} />
       <span className="capitalize">{grade.grader}</span>
       <span className="font-mono">{grade.verdict}</span>
-      {grade.retry_attempt > 0 && <span className="tabular text-[color:var(--color-ink-faint)]">retry {grade.retry_attempt}</span>}
+      {grade.retry_attempt > 0 && <span className="tabular text-ink-faint">retry {grade.retry_attempt}</span>}
     </div>
   );
 }
@@ -71,7 +71,7 @@ interface ExecutionTraceBarProps {
 export function ExecutionTraceBar({ steps, toolCalls, grades }: ExecutionTraceBarProps) {
   if (steps.length === 0 && toolCalls.length === 0 && grades.length === 0) return null;
   return (
-    <div className="space-y-2 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-canvas)]/60 p-2.5">
+    <div className="space-y-2 rounded-lg border border-[color:var(--color-border)] bg-canvas/60 p-2.5">
       <NodeStepper steps={steps} />
       {toolCalls.length > 0 && (
         <div className="grid gap-1.5 sm:grid-cols-2">

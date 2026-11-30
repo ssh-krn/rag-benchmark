@@ -1,5 +1,5 @@
 // src/components/AboutView.tsx
-import { Database, GitMerge, RefreshCcw, Bot, Share2, BookOpen } from "lucide-react";
+import { BookOpen, Bot, Database, GitMerge, RefreshCcw, Share2 } from "lucide-react";
 
 interface ArchCardProps {
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -20,7 +20,7 @@ function ArchCard({ icon: Icon, title, subtitle, flow, strengths, weaknesses, ac
         </div>
         <div>
           <h3 className="text-sm font-semibold">{title}</h3>
-          <p className="text-xs text-[color:var(--color-ink-faint)]">{subtitle}</p>
+          <p className="text-xs text-ink-faint">{subtitle}</p>
         </div>
       </div>
 
@@ -28,7 +28,7 @@ function ArchCard({ icon: Icon, title, subtitle, flow, strengths, weaknesses, ac
         {flow.map((step, i) => (
           <div key={i} className="flex items-center gap-1.5">
             <span className="rounded-full bg-[color:var(--color-card)] px-2 py-1 font-mono text-[10.5px] text-[color:var(--color-ink-dim)]">{step}</span>
-            {i < flow.length - 1 && <span className="text-[color:var(--color-ink-faint)]">→</span>}
+            {i < flow.length - 1 && <span className="text-ink-faint">→</span>}
           </div>
         ))}
       </div>
@@ -77,18 +77,18 @@ export function AboutView() {
           </div>
           <p className="text-sm leading-relaxed text-[color:var(--color-ink-dim)]">
             This workbench benchmarks five distinct retrieval paradigms against the same question, all reading from
-            a <span className="text-[color:var(--color-ink)]">read-only local ChromaDB vector store</span> (embedded
+            a <span className="text-ink">read-only local ChromaDB vector store</span> (embedded
             with <code className="rounded bg-[color:var(--color-card)] px-1 py-0.5 text-[12px]">all-MiniLM-L6-v2</code>{" "}
             and reranked with FlashRank's <code className="rounded bg-[color:var(--color-card)] px-1 py-0.5 text-[12px]">ms-marco-MiniLM-L-12-v2</code>)
-            and an offline-built <span className="text-[color:var(--color-ink)]">LightRAG knowledge graph</span> (NetworkX,
+            and an offline-built <span className="text-ink">LightRAG knowledge graph</span> (NetworkX,
             constructed via Ollama). Only LightRAG ever touches the knowledge graph — every other mode is confined to
             ChromaDB chunks, plus live Tavily web search for Agentic RAG alone. Nothing in this app can ingest, create,
             or delete a collection or graph; every selector here is read-only by design.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-ink-dim)]">
-            Behind the scenes, a rate-limit-hardened <span className="text-[color:var(--color-ink)]">DeepEval</span> harness
+            Behind the scenes, a rate-limit-hardened <span className="text-ink">DeepEval</span> harness
             grades every mode on the same questions, with SHA-256 response caching to avoid repeat API spend and an
-            ordered <span className="text-[color:var(--color-ink)]">Groq → Gemini → Ollama&nbsp;:cloud</span> failover
+            ordered <span className="text-ink">Groq → Gemini → Ollama&nbsp;:cloud</span> failover
             chain so a rate-limited or quota-exhausted judge model never stalls a benchmark run.
           </p>
         </section>
@@ -149,7 +149,7 @@ export function AboutView() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {METRICS.map((m) => (
               <div key={m.name} className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-3.5">
-                <p className="mb-1 text-xs font-semibold text-[color:var(--color-ink)]">{m.name}</p>
+                <p className="mb-1 text-xs font-semibold text-ink">{m.name}</p>
                 <p className="text-xs leading-relaxed text-[color:var(--color-ink-dim)]">{m.desc}</p>
               </div>
             ))}

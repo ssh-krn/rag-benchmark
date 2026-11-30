@@ -30,7 +30,7 @@ import time
 from typing import Dict, List, Optional
 
 from app.config import get_settings
-from app.core.resilient_llm import ResilientDeepEvalJudge, disable_cache_globally
+from app.core.resilient_llm import ResilientDeepEvalJudge
 from app.evals.evals_cache import dedupe_test_cases, get_metrics_cache, get_rag_output_cache, make_key, save_raw_output
 from app.evals.checkpoint_manager import CheckpointManager, new_run_id
 from app.evals.summary_export import export_summary

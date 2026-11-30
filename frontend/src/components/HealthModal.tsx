@@ -1,7 +1,7 @@
 // src/components/HealthModal.tsx
-import { AnimatePresence, motion } from "framer-motion";
-import { X, CircleCheck, CircleX, Timer, Database, Share2 } from "lucide-react";
 import type { HealthResponse, ProviderReport } from "@/types/rag";
+import { AnimatePresence, motion } from "framer-motion";
+import { CircleCheck, CircleX, Database, Share2, Timer, X } from "lucide-react";
 
 interface HealthModalProps {
   open: boolean;
@@ -35,7 +35,7 @@ function ProviderTable({ name, report }: { name: string; report: ProviderReport 
         <tbody>
           {allModels.length === 0 && (
             <tr>
-              <td className="py-1 text-[color:var(--color-ink-faint)]">No models checked.</td>
+              <td className="py-1 text-ink-faint">No models checked.</td>
             </tr>
           )}
           {allModels.map((m) => (
@@ -100,10 +100,10 @@ export function HealthModal({ open, onClose, health, onRefresh }: HealthModalPro
                       </div>
                       <p className="text-xs text-[color:var(--color-ink-dim)]">status: {health.chromadb.status}</p>
                       <p className="text-xs text-[color:var(--color-ink-dim)]">path: {health.chromadb.path}</p>
-                      <p className="mt-1 text-xs text-[color:var(--color-ink-faint)]">
+                      <p className="mt-1 text-xs text-ink-faint">
                         collections: {(health.chromadb.collections ?? []).join(", ") || "none"}
                       </p>
-                      <p className="mt-1 text-xs text-[color:var(--color-ink-faint)]">
+                      <p className="mt-1 text-xs text-ink-faint">
                         embeddings: all-MiniLM-L6-v2 · reranker: ms-marco-MiniLM-L-12-v2
                       </p>
                     </div>
@@ -112,7 +112,7 @@ export function HealthModal({ open, onClose, health, onRefresh }: HealthModalPro
                         <Share2 size={14} className="text-[color:var(--color-violet)]" /> LightRAG Graphs
                       </div>
                       {health.lightrag_graph.available_graphs.length === 0 ? (
-                        <p className="text-xs text-[color:var(--color-ink-faint)]">No graphs found in {health.lightrag_graph.graph_dir}</p>
+                        <p className="text-xs text-ink-faint">No graphs found in {health.lightrag_graph.graph_dir}</p>
                       ) : (
                         <ul className="space-y-1 text-xs text-[color:var(--color-ink-dim)]">
                           {health.lightrag_graph.available_graphs.map((g) => (
@@ -126,7 +126,7 @@ export function HealthModal({ open, onClose, health, onRefresh }: HealthModalPro
                   </div>
 
                   <div>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">
+                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">
                       Live free-tier &amp; Ollama :cloud model verification
                     </h3>
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -137,7 +137,7 @@ export function HealthModal({ open, onClose, health, onRefresh }: HealthModalPro
                   </div>
 
                   <div>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">
+                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">
                       Active judge chain (ordered failover)
                     </h3>
                     <div className="flex flex-wrap items-center gap-2">
@@ -150,7 +150,7 @@ export function HealthModal({ open, onClose, health, onRefresh }: HealthModalPro
                             {entry.provider} / {entry.model}
                           </span>
                           {i < health.preflight_verification.active_judge_chain.length - 1 && (
-                            <span className="text-[color:var(--color-ink-faint)]">→</span>
+                            <span className="text-ink-faint">→</span>
                           )}
                         </div>
                       ))}
@@ -158,7 +158,7 @@ export function HealthModal({ open, onClose, health, onRefresh }: HealthModalPro
                   </div>
 
                   <div>
-                    <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">
+                    <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-faint">
                       <Timer size={13} /> Active 429 cooldowns / circuit breakers
                     </h3>
                     {health.active_cooldowns.length === 0 ? (

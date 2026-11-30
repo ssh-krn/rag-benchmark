@@ -1,6 +1,6 @@
 // src/components/LatencyWaterfall.tsx
-import { Zap, Clock, Boxes, RotateCcw } from "lucide-react";
 import type { ChatMessage } from "@/types/rag";
+import { Boxes, Clock, RotateCcw, Zap } from "lucide-react";
 
 interface LatencyWaterfallProps {
   message: ChatMessage;
@@ -9,9 +9,9 @@ interface LatencyWaterfallProps {
 function Stat({ icon: Icon, label, value, color }: { icon: React.ComponentType<{ size?: number; className?: string }>; label: string; value: string; color?: string }) {
   return (
     <div className="flex items-center gap-1.5 text-[11px] text-[color:var(--color-ink-dim)]">
-      <Icon size={12} className={color ?? "text-[color:var(--color-ink-faint)]"} />
+      <Icon size={12} className={color ?? "text-ink-faint"} />
       <span>{label}</span>
-      <span className="tabular text-[color:var(--color-ink)]">{value}</span>
+      <span className="tabular text-ink">{value}</span>
     </div>
   );
 }

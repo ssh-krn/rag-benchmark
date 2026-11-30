@@ -1,15 +1,15 @@
 // src/App.tsx
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { HeaderBar, type ViewKey } from "@/components/HeaderBar";
-import { HealthModal } from "@/components/HealthModal";
+import { AboutView } from "@/components/AboutView";
 import { ChatPanel } from "@/components/ChatPanel";
-import { SourceInspector } from "@/components/SourceInspector";
 import { CompareView } from "@/components/CompareView";
 import { EvalDashboard } from "@/components/EvalDashboard";
-import { AboutView } from "@/components/AboutView";
-import { useSystemHealth } from "@/hooks/useSystemHealth";
+import { HeaderBar, type ViewKey } from "@/components/HeaderBar";
+import { HealthModal } from "@/components/HealthModal";
+import { SourceInspector } from "@/components/SourceInspector";
 import { useRagStream } from "@/hooks/useRagStream";
+import { useSystemHealth } from "@/hooks/useSystemHealth";
 import type { RagMode } from "@/types/rag";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export default function App() {
   const { health, collections, loading: healthLoading, refresh } = useSystemHealth();
@@ -79,7 +79,7 @@ export default function App() {
   }, [clear]);
 
   return (
-    <div className="flex h-screen flex-col bg-[color:var(--color-canvas)] text-[color:var(--color-ink)]">
+    <div className="flex h-screen flex-col bg-canvas text-ink">
       <HeaderBar
         mode={mode}
         onModeChange={setMode}

@@ -1,19 +1,19 @@
 // src/components/HeaderBar.tsx
-import { useState } from "react";
-import {
-  Activity,
-  Database,
-  GitMerge,
-  RefreshCcw,
-  Bot,
-  Share2,
-  ChevronDown,
-  CircleCheck,
-  CircleAlert,
-  CircleX,
-} from "lucide-react";
 import type { CollectionInfo, GraphInfo, HealthResponse, RagMode } from "@/types/rag";
 import { RAG_MODES, RAG_MODE_LABELS, RAG_MODE_SUBTITLES } from "@/types/rag";
+import {
+    Activity,
+    Bot,
+    ChevronDown,
+    CircleAlert,
+    CircleCheck,
+    CircleX,
+    Database,
+    GitMerge,
+    RefreshCcw,
+    Share2,
+} from "lucide-react";
+import { useState } from "react";
 
 export type ViewKey = "workbench" | "compare" | "evals" | "about";
 
@@ -103,12 +103,12 @@ function ReadOnlySelect({
           : "border-[color:var(--color-border)] bg-[color:var(--color-card)]"
       }`}
     >
-      <span className="text-[color:var(--color-ink-faint)]">{label}</span>
+      <span className="text-ink-faint">{label}</span>
       <div className="relative">
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="appearance-none bg-transparent pr-5 text-[color:var(--color-ink)] outline-none"
+          className="appearance-none bg-transparent pr-5 text-ink outline-none"
         >
           {options.length === 0 && <option value="">none available</option>}
           {options.map((o) => (
@@ -117,7 +117,7 @@ function ReadOnlySelect({
             </option>
           ))}
         </select>
-        <ChevronDown size={12} className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[color:var(--color-ink-faint)]" />
+        <ChevronDown size={12} className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-ink-faint" />
       </div>
     </label>
   );
@@ -142,7 +142,7 @@ export function HeaderBar(props: HeaderBarProps) {
   const [hoveredMode, setHoveredMode] = useState<RagMode | null>(null);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[color:var(--color-border)] bg-[color:var(--color-canvas)]/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-[color:var(--color-border)] bg-canvas/95 backdrop-blur">
       <div className="flex flex-wrap items-center gap-3 px-4 py-3">
         <div className="flex items-center gap-2 pr-2">
           <Activity size={18} className="text-[color:var(--color-signal)]" />
@@ -164,7 +164,7 @@ export function HeaderBar(props: HeaderBarProps) {
                   className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     active
                       ? "bg-[color:var(--color-signal)]/15 text-[color:var(--color-signal)]"
-                      : "text-[color:var(--color-ink-dim)] hover:bg-[color:var(--color-card-hover)] hover:text-[color:var(--color-ink)]"
+                      : "text-[color:var(--color-ink-dim)] hover:bg-[color:var(--color-card-hover)] hover:text-ink"
                   }`}
                 >
                   <Icon size={14} />
@@ -172,7 +172,7 @@ export function HeaderBar(props: HeaderBarProps) {
                 </button>
                 {hoveredMode === m && (
                   <div className="absolute left-1/2 top-full z-40 mt-2 w-56 -translate-x-1/2 rounded-lg border border-[color:var(--color-border-strong)] bg-[color:var(--color-card)] p-2.5 text-xs shadow-xl">
-                    <p className="font-semibold text-[color:var(--color-ink)]">{RAG_MODE_LABELS[m]}</p>
+                    <p className="font-semibold text-ink">{RAG_MODE_LABELS[m]}</p>
                     <p className="mt-0.5 text-[color:var(--color-ink-dim)]">{RAG_MODE_SUBTITLES[m]}</p>
                   </div>
                 )}
@@ -204,8 +204,8 @@ export function HeaderBar(props: HeaderBarProps) {
               onClick={() => onViewChange(tab.key)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 view === tab.key
-                  ? "bg-[color:var(--color-card)] text-[color:var(--color-ink)]"
-                  : "text-[color:var(--color-ink-dim)] hover:text-[color:var(--color-ink)]"
+                  ? "bg-[color:var(--color-card)] text-ink"
+                  : "text-[color:var(--color-ink-dim)] hover:text-ink"
               }`}
             >
               {tab.label}

@@ -1,10 +1,10 @@
 // src/components/EvalDashboard.tsx
-import { useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ChevronDown, ChevronRight, Database, History, Play, RotateCw, Timer } from "lucide-react";
 import { useEvalRunner } from "@/hooks/useEvalRunner";
 import type { RagMode, TestCaseResult } from "@/types/rag";
 import { RAG_MODES, RAG_MODE_LABELS } from "@/types/rag";
+import { ChevronDown, ChevronRight, Database, History, Play, RotateCw, Timer } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const METRIC_COLORS: Record<string, string> = {
   faithfulness: "#5eead4",
@@ -16,11 +16,11 @@ const METRIC_COLORS: Record<string, string> = {
 function TelemetryCard({ label, value, color, icon: Icon }: { label: string; value: string | number; color?: string; icon?: React.ComponentType<{ size?: number; className?: string }> }) {
   return (
     <div className="flex-1 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-3">
-      <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-wide text-[color:var(--color-ink-faint)]">
+      <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-wide text-ink-faint">
         {Icon && <Icon size={11} />}
         {label}
       </div>
-      <p className={`mt-1 tabular text-lg font-semibold ${color ?? "text-[color:var(--color-ink)]"}`}>{value}</p>
+      <p className={`mt-1 tabular text-lg font-semibold ${color ?? "text-ink"}`}>{value}</p>
     </div>
   );
 }
@@ -50,12 +50,12 @@ function DrilldownRow({ result }: { result: TestCaseResult }) {
             ) : (
               <div className="space-y-2 text-xs">
                 <div>
-                  <p className="font-semibold text-[color:var(--color-ink-faint)]">Actual output</p>
+                  <p className="font-semibold text-ink-faint">Actual output</p>
                   <p className="mt-0.5 whitespace-pre-wrap text-[color:var(--color-ink-dim)]">{result.rag_output}</p>
                 </div>
                 {result.retrieved_contexts && result.retrieved_contexts.length > 0 && (
                   <div>
-                    <p className="font-semibold text-[color:var(--color-ink-faint)]">Retrieved contexts ({result.retrieved_contexts.length})</p>
+                    <p className="font-semibold text-ink-faint">Retrieved contexts ({result.retrieved_contexts.length})</p>
                     <ul className="mt-0.5 list-disc space-y-1 pl-4 text-[color:var(--color-ink-dim)]">
                       {result.retrieved_contexts.slice(0, 4).map((c, i) => (
                         <li key={i} className="line-clamp-2">
@@ -68,7 +68,7 @@ function DrilldownRow({ result }: { result: TestCaseResult }) {
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {result.metrics.map((m) => (
                     <div key={m.metric_name} title={m.reason ?? undefined} className="cursor-help rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-2">
-                      <p className="text-[10px] text-[color:var(--color-ink-faint)]">{m.metric_name}</p>
+                      <p className="text-[10px] text-ink-faint">{m.metric_name}</p>
                       <p className="tabular text-sm font-semibold">{m.score != null ? m.score.toFixed(2) : "—"}</p>
                     </div>
                   ))}
@@ -114,7 +114,7 @@ export function EvalDashboard() {
 
       <div className="mb-5 grid grid-cols-1 gap-4 lg:grid-cols-[1.1fr_1fr]">
         <div className="space-y-3 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">Start a run</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-faint">Start a run</h3>
 
           <label className="block text-xs">
             <span className="mb-1 block text-[color:var(--color-ink-dim)]">Dataset path</span>
@@ -179,7 +179,7 @@ export function EvalDashboard() {
         </div>
 
         <div className="space-y-3 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-4">
-          <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">
+          <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-faint">
             <History size={13} /> Resume an interrupted run
           </h3>
           <label className="block text-xs">
@@ -233,11 +233,11 @@ export function EvalDashboard() {
           </div>
 
           <div className="mb-5 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-4">
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-faint">
               Multi-RAG metric comparison
             </h3>
             {chartData.length === 0 ? (
-              <p className="text-xs text-[color:var(--color-ink-faint)]">No results yet — metrics will appear as cases complete.</p>
+              <p className="text-xs text-ink-faint">No results yet — metrics will appear as cases complete.</p>
             ) : (
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={chartData}>
@@ -256,10 +256,10 @@ export function EvalDashboard() {
           </div>
 
           <div className="rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-4">
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">Detailed metrics matrix</h3>
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-faint">Detailed metrics matrix</h3>
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[color:var(--color-ink-faint)]">
+                <tr className="text-left text-ink-faint">
                   <th className="pb-2">Mode</th>
                   <th className="pb-2 text-center">Count</th>
                   <th className="pb-2 text-center">Faithfulness</th>
@@ -288,10 +288,10 @@ export function EvalDashboard() {
 
           {report.results && report.results.length > 0 && (
             <div className="mt-5 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-4">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-ink-faint)]">Per-question drilldown</h3>
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-faint">Per-question drilldown</h3>
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="text-left text-[color:var(--color-ink-faint)]">
+                  <tr className="text-left text-ink-faint">
                     <th className="pb-2 pl-2">Question</th>
                     <th className="pb-2 text-center">Mode</th>
                     <th className="pb-2 text-center">Cache</th>
