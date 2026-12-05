@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from typing import List
+from typing import List, Optional
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -38,8 +38,23 @@ class Settings(BaseSettings):
     FAST_ROLE_TEMPERATURE: float = 0.0
     SYNTHESIS_ROLE_TEMPERATURE: float = 0.2
     EVAL_JUDGE_ROLE_TEMPERATURE: float = 0.0
-    FAST_ROLE_MAX_TOKENS: int = 64
-    SYNTHESIS_ROLE_MAX_TOKENS: int = 512
+    # None (uncapped) rather than a small fixed number, deliberately — all 3
+    # models in GROQ_MODEL_CHAIN (gpt-oss-20b/120b, qwen3.8-27b) are reasoning
+    # models that burn tokens on a hidden reasoning phase BEFORE producing
+    # visible output, all counted against the same max_tokens budget. A cap
+    # as low as 512 (or 64) gets entirely consumed by invisible reasoning,
+    # leaving content="" — which resilient_llm correctly detects as
+    # EmptyContentError, but on EVERY model in the chain simultaneously,
+    # since the same cap applies to all three. Confirmed by direct testing
+    # against the live API: this was happening on the very first request of
+    # the day (ruling out quota exhaustion), identically on all 3 models, and
+    # resolved by uncapping — matching eval_judge's already-uncapped
+    # (max_tokens=None) role, which never hit this. See
+    # app/core/resilient_llm.py's _GroqSDKModel._call_kwargs: max_tokens=None
+    # omits the param from the API call entirely rather than sending some
+    # placeholder value, so Groq's own server-side default applies.
+    FAST_ROLE_MAX_TOKENS: Optional[int] = None
+    SYNTHESIS_ROLE_MAX_TOKENS: Optional[int] = None
 
     # ---- LLM completion disk cache (SHA-256 keyed, sqlite-backed) ----
     LLM_CACHE_PATH: str = "./.cache/llm_cache.sqlite"
@@ -67,9 +82,9 @@ class Settings(BaseSettings):
 
     # ---- Storage paths (pre-populated offline) ----
     CHROMA_DIR: str = "./chroma_db"
-    DEFAULT_COLLECTION_NAME: str = "machine-learning"
+    DEFAULT_COLLECTION_NAME: str = "ml-foundation"
     GRAPH_DIR: str = "./lightrag_graphs"
-    DEFAULT_GRAPH_NAME: str = "machine-learning_graph.graphml"
+    DEFAULT_GRAPH_NAME: str = "ml-foundation_graph.graphml"
 
     # ---- Local embeddings / reranker ----
     EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"

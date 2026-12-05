@@ -1,0 +1,979 @@
+{
+  "mini_006": {
+    "question": "What is the exact formula for Reciprocal Rank Fusion (RRF) used to merge ranked retriever lists?",
+    "answer": "The provided passages do not contain the formula for Reciprocal Rank Fusion (RRF).\n\n[Passage 1] discusses the Euclidean distance formula and k-Nearest Neighbors.\n[Passage 2] provides formulas for Precision, Average Precision (AveP), and Mean Average Precision (MAP) in the context of information retrieval and LambdaMART.\n[Passage 3] explains the procedure for k-fold cross-validation.\n\nNone of these passages mention Reciprocal Rank Fusion or provide its specific formula.",
+    "retrieved_context": [
+      {
+        "chunk_id": "74b7f39fda63c62e643efff6",
+        "source": "machine-learning.pdf",
+        "page": 35,
+        "collection_name": "machine-learning",
+        "score": 0.002850577066456861,
+        "retrieval_method": "reranked",
+        "text": "d(xi, xk)\ndef\n=\n\u220f(\nx(1) i \u2212x(1) k\n)2\n+\n(\nx(2) i \u2212x(2) k\n)2\n+ \u00b7\u00b7\u00b7 +\n(\nx(N ) i \u2212x(N ) k\n)2\n=\n/\u220fadicaltp/\u220fadicalve\u220ftex/\u220fadicalve\u220ftex\u221a D\u2211\nj=1\n(\nx(j) i \u2212x(j) k\n)2\n.\nIt can be shown that the feature space of the RBF (for \u201cradial basis function\u201d) kernel has\nan in\ufb01nite number of dimensions. By varying the hyperparameter \u03c3, the data analyst can\nchoose between getting a smooth or curvy decision boundary in the original space.\n3.5 k-Nearest Neighbors\nk-Nearest Neighbors (kNN) is a non-parametric learning algorithm. Contrary to other\nlearning algorithms that allow discarding the training data after the model is built, kNN\nkeeps all training examples in memory. Once a new, previously unseen example x comes in,\nthe kNN algorithm \ufb01nds k training examples closest to x and returns the majority label, in\ncase of classi\ufb01cation, or the average label, in case of regression.\nThe closeness of two examples is given by a distance function. For example, Euclidean",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0024645153898745775,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "9914f5045bbae190326e1b4f",
+        "source": "machine-learning.pdf",
+        "page": 125,
+        "collection_name": "machine-learning",
+        "score": -0.008357787239136272,
+        "retrieval_method": "reranked",
+        "text": "this collection. The precision of our model for some query is given by:\nprecision = |{relevant documents}\u2229{retrieved documents}| |{retrieved documents}| ,\nwhere the notation |\u00b7| means \u201cthe number of.\u201d The average precision metric, AveP, is\nde\ufb01ned for a ranked collection of documents returned by a search engine for a query q as,\nAveP(q) =\n\u2211n\nk=1(P (k) \u00b7 rel(k))\n|{relevant documents}|,\nwhere n is the number of retrieved documents, P (k) denotes the precision computed for\nthe top k search results returned by our ranking model for the query, rel(k) is an indicator\nfunction equaling 1 if the item at rank k is a relevant document (according to judges) and\nzero otherwise. Finally, the MAP for a collection of search queries of size Q is given by,\nMAP =\n\u2211Q\nq=1 AveP(q)\nQ .\nNow we get back to LambdaMART. This algorithm implements a pairwise approach, and it\nuses gradient boosting to train the ranking function h(x). Then the binary model f (xi, xk)",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0006007138872519135,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "682fc1e184e54b16358530b2",
+        "source": "machine-learning.pdf",
+        "page": 61,
+        "collection_name": "machine-learning",
+        "score": -0.06969906920516467,
+        "retrieval_method": "reranked",
+        "text": "Cross-validation works like follows. First, you \ufb01x the values of the hyperparameters you want\nto evaluate. Then you split your training set into several subsets of the same size. Each\nsubset is called a fold. Typically, \ufb01ve-fold cross-validation is used in practice. With \ufb01ve-fold\ncross-validation, you randomly split your training data into \ufb01ve folds: {F1,F2,...,F5}. Each\nFk, k = 1,..., 5 contains 20% of your training data. Then you train \ufb01ve models as follows.\nTo train the \ufb01rst model, f1, you use all examples from folds F2, F3, F4, and F5 as the training\nset and the examples from F1 as the validation set. To train the second model, f2, you\nuse the examples from folds F1, F3, F4, and F5 to train and the examples from F2 as the\nvalidation set. You continue building models iteratively like this and compute the value of\nthe metric of interest on each validation set, from F1 to F5. Then you average the \ufb01ve values\nof the metric to get the \ufb01nal value.",
+        "dense_rank": 9,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.000149582585436292,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "569010f4f754ef2a622b3a64",
+        "source": "machine-learning.pdf",
+        "page": 35,
+        "collection_name": "machine-learning",
+        "score": -0.005466091962803787,
+        "retrieval_method": "reranked",
+        "text": "the value for k, are the choices the analyst makes before running the algorithm. So these\nare hyperparameters. The distance metric could also be learned from data (as opposed to\nguessing it). We talk about that in Chapter 10.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 16",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 7.488170376745984e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "f857cb4b3a84f1b79ff392dc",
+        "source": "machine-learning.pdf",
+        "page": 124,
+        "collection_name": "machine-learning",
+        "score": 0.021669819276147306,
+        "retrieval_method": "reranked",
+        "text": "the original ranking (given by the labels yi,j of the original training set) could optimize the\npositions of the whole set of documents. For example, if we have already given a high rank\nto a Wikipedia page in some collection of documents, we would prefer not giving a high rank\nto another Wikipedia page for the same query.\nIn the pairwise approach, we also consider documents in isolation, however, in this case, a\npair of documents is considered at once. Given a pair of documents (xi, xk) we build a model\nf, which, given (xi, xk) as input, outputs a value close to 1, if xi should be higher than xk\nin the ranking; otherwise, f outputs a value close to 0. At the test time, the \ufb01nal ranking for\nan unlabeled example X is obtained by aggregating the predictions for all pairs of documents\nin X. The pairwise approach works better than pointwise, but still far from perfect.\nThe state of the art rank learning algorithms, such as LambdaMART, implement the",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 4.435934533830732e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'What is the exact formula for Reciprocal Rank Fusion (RRF) used to merge ranked retriever lists?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 1/2): 'Reciprocal Rank Fusion RRF formula mathematical definition'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'Reciprocal Rank Fusion RRF formula mathematical definition'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 2/2): 'Reciprocal Rank Fusion RRF formula k=60'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'Reciprocal Rank Fusion RRF formula k=60'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  },
+  "mini_007": {
+    "question": "What is the mathematical formula for the hinge loss used in SVM classifiers?",
+    "answer": "The mathematical formula for the hinge loss function used in SVM classifiers is **max (0, 1 \u2212 yi(wxi \u2212 b))** [Passage 1].",
+    "retrieved_context": [
+      {
+        "chunk_id": "dac7aa52790d113ca15d3f17",
+        "source": "machine-learning.pdf",
+        "page": 32,
+        "collection_name": "machine-learning",
+        "score": 0.3931308578926692,
+        "retrieval_method": "reranked",
+        "text": "0 2 4 6 8 10 12\n0\n2\n4\n6\n8\n10\n 5\n 0 5 10\n10\n5\n0\n5\n10\nFigure 5: Linearly non-separable cases. Left: the presence of noise. Right: inherent\nnonlinearity.\nmin 1 2 ||w||2, such that yi(xiw \u2212b) \u2212 1 \u2265 0,i = 1,...,N. (9)\n3.4.1 Dealing with Noise\nTo extend SVM to cases in which the data is not linearly separable, we introduce the hinge\nloss function: max (0, 1 \u2212yi(wxi \u2212b)).\nThe hinge loss function is zero if the constraints in 8 are satis\ufb01ed; in other words, if wxi\nlies on the correct side of the decision boundary. For data on the wrong side of the decision\nboundary, the function\u2019s value is proportional to the distance from the decision boundary.\nWe then wish to minimize the following cost function,\nC\u2016w\u20162 + 1 N\nN\u2211\ni=1\nmax (0, 1 \u2212yi(wxi \u2212b)) ,\nwhere the hyperparameter C determines the tradeo\ufb00 between increasing the size of the\ndecision boundary and ensuring that each xi lies on the correct side of the decision boundary.",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.9893317222595215,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "c44edb96e5f361f9155b2298",
+        "source": "machine-learning.pdf",
+        "page": 32,
+        "collection_name": "machine-learning",
+        "score": 0.4114484261645345,
+        "retrieval_method": "reranked",
+        "text": "decision boundary and ensuring that each xi lies on the correct side of the decision boundary.\nThe value of C is usually chosen experimentally, just like ID3\u2019s hyperparameters \u03f5 and d.\nSVMs that optimize hinge loss are called soft-margin SVMs, while the original formulation is\nreferred to as a hard-margin SVM.\nAs you can see, for su\ufb03ciently high values of C, the second term in the cost function will\nbecome negligible, so the SVM algorithm will try to \ufb01nd the highest margin by completely\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 13",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.9862711429595947,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "299034ac915e6f486d336110",
+        "source": "machine-learning.pdf",
+        "page": 31,
+        "collection_name": "machine-learning",
+        "score": 0.303135998819661,
+        "retrieval_method": "reranked",
+        "text": "Remember that in SVM, we want to satisfy the following constraints:\nwxi \u2212b\u2265 +1 if yi = +1,\nwxi \u2212b\u2264\u22121 if yi = \u22121. (8)\nWe also want to minimize \u2016w\u2016 so that the hyperplane is equally distant from the closest\nexamples of each class. Minimizing \u2016w\u2016 is equivalent to minimizing 1 2 ||w||2, and the use of\nthis term makes it possible to perform quadratic programming optimization later on. The\noptimization problem for SVM, therefore, looks like this:\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 12",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.44308966398239136,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "b1886f276a5bf45e43ef2a26",
+        "source": "machine-learning.pdf",
+        "page": 7,
+        "collection_name": "machine-learning",
+        "score": 0.2243546881146128,
+        "retrieval_method": "reranked",
+        "text": "x(2)\nx(1)\nwx\n\u00a0\u2014\u00a0\nb\u00a0=\u00a00\nwx\n\u00a0\u2014\u00a0\nb\u00a0=\u00a01\nwx\n\u00a0\u2014\u00a0\nb\u00a0=\u00a0\u20141\nb\u00a0||w||\u00a0\n2\u00a0||w||\u00a0\nFigure 1: An example of an SVM model for two-dimensional feature vectors.\nWe would also prefer that the hyperplane separates positive examples from negative ones with\nthe largest margin. The margin is the distance between the closest examples of two classes,\nas de\ufb01ned by the decision boundary. A large margin contributes to a better generalization,\nthat is how well the model will classify new examples in the future. To achieve that, we need\nto minimize the Euclidean norm of w denoted by \u2016w\u2016 and given by\n\u2211\u2211D\nj=1(w(j))2.\nSo, the optimization problem that we want the machine to solve looks like this:\nMinimize \u2016w\u2016 subject to yi(wxi \u2212 b) \u2265 1 for i = 1, . . . , N . The expression yi(wxi \u2212 b) \u2265 1\nis just a compact way to write the above two constraints.\nThe solution of this optimization problem, given by w\u2217 and b\u2217, is called the statistical\nmodel, or, simply, the model. The process of building the model is called training.",
+        "dense_rank": 9,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.089191734790802,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "11f50e2d0081ac2aebdb2502",
+        "source": "machine-learning.pdf",
+        "page": 6,
+        "collection_name": "machine-learning",
+        "score": 0.22678420105017483,
+        "retrieval_method": "reranked",
+        "text": "what\u2019s happening here. It all becomes more clear after you read the next chapter.)\nNow, the predicted label for some input feature vector x is given like this:\ny = sign(wx \u2212 b),\nwhere sign is a mathematical operator that takes any value as input and returns +1 if the\ninput is a positive number or \u22121 if the input is a negative number.\nThe goal of the learning algorithm \u2014 SVM in this case \u2014 is to leverage the dataset and \ufb01nd\nthe optimal values w\u2217 and b\u2217 for parameters w and b. Once the learning algorithm identi\ufb01es\nthese optimal values, the model f (x) is then de\ufb01ned as:\nf (x) = sign(w\u2217x \u2212 b\u2217)\nTherefore, to predict whether an email message is spam or not spam using an SVM model,\nyou have to take a text of the message, convert it into a feature vector, then multiply this\nvector by w\u2217, subtract b\u2217 and take the sign of the result. This will give us the prediction (+1\nmeans \u201cspam\u201d, \u22121 means \u201cnot_spam\u201d).\nNow, how does the machine \ufb01nd w\u2217 and b\u2217? It solves an optimization problem. Machines",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.028627898544073105,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'What is the mathematical formula for the hinge loss used in SVM classifiers?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  },
+  "mini_008": {
+    "question": "What is the exact mathematical difference between L1 and L2 regularization penalty terms?",
+    "answer": "The exact mathematical difference between the L1 and L2 regularization penalty terms lies in how the weights ($w$) are aggregated and scaled:\n\n*   **L1 Regularization:** The penalty term is $C|w|$, where $|w|$ is defined as the sum of the absolute values of the individual weights: $\\sum_{j=1}^{D} |w(j)|$ [Passage 3].\n*   **L2 Regularization:** The penalty term is $C\\|w\\|_2$, where $\\|w\\|_2$ is defined as the sum of the squared individual weights: $\\sum_{j=1}^{D} (w(j))^2$ [Passage 1].\n\nIn summary, L1 uses the sum of absolute values, while L2 uses the sum of squares.",
+    "retrieved_context": [
+      {
+        "chunk_id": "fdb9ce722afc84f3bef2b080",
+        "source": "machine-learning.pdf",
+        "page": 54,
+        "collection_name": "machine-learning",
+        "score": 0.49341515353318754,
+        "retrieval_method": "reranked",
+        "text": "An L2-regularized objective looks like this:\nmin\nw,b\n[\nC\u2016w\u20162 + 1 N\nN\u2211\ni=1\n(fw,b(xi) \u2212yi)2\n]\n, where \u2016w\u20162 def =\nD\u2211\nj=1\n(w(j))2. (4)\nIn practice, L1 regularization produces a sparse model, a model that has most of its\nparameters (in case of linear models, most of w(j)) equal to zero, provided the hyperparameter\nC is large enough. So L1 makes feature selection by deciding which features are essential\nfor prediction and which are not. That can be useful in case you want to increase model\nexplainability. However, if your only goal is to maximize the performance of the model on\nthe holdout data, then L2 usually gives better results. L2 also has the advantage of being\ndi\ufb00erentiable, so gradient descent can be used for optimizing the objective function.\nL1 and L2 regularization methods were also combined in what is called elastic net regu-\nlarization with L1 and L2 regularizations being special cases. You can \ufb01nd in the literature\nthe name ridge regularization for L2 and lasso for L1.",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.9749643802642822,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "36a46248a65269434053099f",
+        "source": "machine-learning.pdf",
+        "page": 54,
+        "collection_name": "machine-learning",
+        "score": 0.4052234630800209,
+        "retrieval_method": "reranked",
+        "text": "larization with L1 and L2 regularizations being special cases. You can \ufb01nd in the literature\nthe name ridge regularization for L2 and lasso for L1.\nIn addition to being widely used with linear models, L1 and L2 regularization are also\nfrequently used with neural networks and many other types of models, which directly\nminimize an objective function.\nNeural networks also bene\ufb01t from two other regularization techniques: dropout and batch-\nnormalization. There are also non-mathematical methods that have a regularization e\ufb00ect:\ndata augmentation and early stopping. We talk about these techniques in Chapter 8.\n5.6 Model Performance Assessment\nOnce you have a model which our learning algorithm has built using the training set, how\ncan you say how good the model is? You use the test set to assess the model.\nThe test set contains the examples that the learning algorithm has never seen before, so if\nour model performs well on predicting the labels of the examples from the test set, we say",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.7918369174003601,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "99cf43d86b795b2b9fb17668",
+        "source": "machine-learning.pdf",
+        "page": 53,
+        "collection_name": "machine-learning",
+        "score": 0.342748725916989,
+        "retrieval_method": "reranked",
+        "text": "idea is quite simple. To create a regularized model, we modify the objective function by\nadding a penalizing term whose value is higher when the model is more complex.\nFor simplicity, I illustrate regularization using the example of linear regression. The same\nprinciple can be applied to a wide variety of models.\nRecall the linear regression objective:\nmin\nw,b\n1\nN\nN\u2211\ni=1\n(fw,b(xi) \u2212yi)2. (2)\nAn L1-regularized objective looks like this:\nmin\nw,b\n[\nC|w| + 1 N\nN\u2211\ni=1\n(fw,b(xi) \u2212yi)2\n]\n, (3)\nwhere |w|\ndef\n= \u2211D j=1 |w(j)| and C is a hyperparameter that controls the importance of regular-\nization. If we set C to zero, the model becomes a standard non-regularized linear regression\nmodel. On the other hand, if we set to C to a high value, the learning algorithm will try to\nset most w(j) to a very small value or zero to minimize the objective, the model will become\nvery simple which can lead to under\ufb01tting. Your role as the data analyst is to \ufb01nd such",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.293608695268631,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "91790cf83faa2823bd04230b",
+        "source": "machine-learning.pdf",
+        "page": 38,
+        "collection_name": "machine-learning",
+        "score": 0.10661502228221675,
+        "retrieval_method": "reranked",
+        "text": "way, the partial derivative of l with respect to b, \u2202l \u2202b , was calculated.\nGradient descent proceeds in epochs. An epoch consists of using the training set entirely to\nupdate each parameter. In the beginning, the \ufb01rst epoch, we initialize2 w\u2190 0 and b\u2190 0.\nThe partial derivatives, \u2202l \u2202w and \u2202l \u2202b given by eq. 1 equal, respectively, \u22122 N \u2211N i=1 xiyi and\n\u22122\nN\n\u2211N\ni=1 yi. At each epoch, we update w and b using partial derivatives. The learning rate \u03b1\ncontrols the size of an update:\nw\u2190w\u2212\u03b1 \u2202l \u2202w ;\nb\u2190b\u2212\u03b1\u2202l \u2202b. (2)\nWe subtract (as opposed to adding) partial derivatives from the values of parameters because\nderivatives are indicators of growth of a function. If a derivative is positive at some point3,\nthen the function grows at this point. Because we want to minimize the objective function,\n2In complex models, such as neural networks, which have thousands of parameters, the initialization of",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 8.246822108048946e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "977a4a6b168d23da2d30c188",
+        "source": "machine-learning.pdf",
+        "page": 23,
+        "collection_name": "machine-learning",
+        "score": 0.16437584517354764,
+        "retrieval_method": "reranked",
+        "text": "function. It\u2019s a measure of penalty for misclassi\ufb01cation of example i. This particular choice\nof the loss function is called squared error loss. All model-based learning algorithms have\na loss function and what we do to \ufb01nd the best model is we try to minimize the objective\nknown as the cost function. In linear regression, the cost function is given by the average\nloss, also called the empirical risk. The average loss, or empirical risk, for a model, is the\naverage of all penalties obtained by applying the model to the training data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 4",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 3.4977259929291904e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'What is the exact mathematical difference between L1 and L2 regularization penalty terms?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  },
+  "mini_009": {
+    "question": "What is the formula for computing precision and recall from a confusion matrix?",
+    "answer": "The formulas for computing precision and recall from a confusion matrix are defined as follows:\n\n*   **Precision** is the ratio of correct positive predictions to the overall number of positive predictions, calculated as **TP / (TP + FP)** [Passage 1].\n*   **Recall** is the ratio of correct positive predictions to the overall number of positive examples in the dataset, calculated as **TP / (TP + FN)** [Passage 1].\n\nIn these formulas, **TP** represents true positives, **FP** represents false positives, and **FN** represents false negatives [Passage 1].",
+    "retrieved_context": [
+      {
+        "chunk_id": "6ba4e3cacac15a5b7fab6a4e",
+        "source": "machine-learning.pdf",
+        "page": 56,
+        "collection_name": "machine-learning",
+        "score": 0.653713442586429,
+        "retrieval_method": "reranked",
+        "text": "Confusion matrix is used to calculate two other performance metrics: precision and recall.\n5.6.2 Precision/Recall\nThe two most frequently used metrics to assess the model are precision and recall. Precision\nis the ratio of correct positive predictions to the overall number of positive predictions:\nprecision\ndef\n= TP TP + FP.\nRecall is the ratio of correct positive predictions to the overall number of positive examples\nin the dataset:\nrecall\ndef\n= TP TP + FN.\nTo understand the meaning and importance of precision and recall for the model assessment it\nis often useful to think about the prediction problem as the problem of research of documents\nin the database using a query. The precision is the proportion of relevant documents in the\nlist of all returned documents. The recall is the ratio of the relevant documents returned\nby the search engine to the total number of the relevant documents that could have been\nreturned.",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.9996330738067627,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "73dd14c7cadfb82523f8d640",
+        "source": "machine-learning.pdf",
+        "page": 55,
+        "collection_name": "machine-learning",
+        "score": 0.22440374704627952,
+        "retrieval_method": "reranked",
+        "text": "the MSE obtained on the training data, this is a sign of over\ufb01tting. Regularization or a\nbetter hyperparameter tuning could solve the problem. The meaning of \u201csubstantially higher\u201d\ndepends on the problem at hand and has to be decided by the data analyst jointly with the\ndecision maker/product owner who ordered the model.\nFor classi\ufb01cation, things are a little bit more complicated. The most widely used metrics and\ntools to assess the classi\ufb01cation model are:\n\u2022 confusion matrix,\n\u2022 accuracy,\n\u2022 cost-sensitive accuracy,\n\u2022 precision/recall, and\n\u2022 area under the ROC curve.\nTo simplify the illustration, I use a binary classi\ufb01cation problem. Where necessary, I show\nhow to extend the approach to the multiclass case.\n5.6.1 Confusion Matrix\nThe confusion matrix is a table that summarizes how successful the classi\ufb01cation model\nis at predicting examples belonging to various classes. One axis of the confusion matrix",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.9324156641960144,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "6b40b6a786e43d408bfe074e",
+        "source": "machine-learning.pdf",
+        "page": 55,
+        "collection_name": "machine-learning",
+        "score": 0.32375478502022104,
+        "retrieval_method": "reranked",
+        "text": "is at predicting examples belonging to various classes. One axis of the confusion matrix\nis the label that the model predicted, and the other axis is the actual label. In a binary\nclassi\ufb01cation problem, there are two classes. Let\u2019s say, the model predicts two classes: \u201cspam\u201d\nand \u201cnot_spam\u201d:\nspam (predicted) not_spam (predicted)\nspam (actual) 23 (TP) 1 (FN)\nnot_spam (actual) 12 (FP) 556 (TN)\nThe above confusion matrix shows that of the 24 examples that actually were spam, the\nmodel correctly classi\ufb01ed 23 as spam. In this case, we say that we have 23 true positives\nor TP = 23. The model incorrectly classi\ufb01ed 1 example as not_spam. In this case, we have 1\nfalse negative, or FN = 1. Similarly, of 568 examples that actually were not spam, 556 were\ncorrectly classi\ufb01ed (556 true negatives or TN = 556), and 12 were incorrectly classi\ufb01ed (12\nfalse positives, FP = 12).\nThe confusion matrix for multiclass classi\ufb01cation has as many rows and columns as there are",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.7594773173332214,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "fa5da86b7bcc30dd35993988",
+        "source": "machine-learning.pdf",
+        "page": 57,
+        "collection_name": "machine-learning",
+        "score": 0.16378966680445806,
+        "retrieval_method": "reranked",
+        "text": "5.6.3 Accuracy\nAccuracy is given by the number of correctly classi\ufb01ed examples divided by the total number\nof classi\ufb01ed examples. In terms of the confusion matrix, it is given by:\naccuracy\ndef\n= TP + TN TP + TN + FP + FN. (5)\nAccuracy is a useful metric when errors in predicting all classes are equally important. In\ncase of the spam/not spam, this may not be the case. For example, you would tolerate false\npositives less than false negatives. A false positive in spam detection is the situation in which\nyour friend sends you an email, but the model labels it as spam and doesn\u2019t show you. On\nthe other hand, the false negative is less of a problem: if your model doesn\u2019t detect a small\npercentage of spam messages, it\u2019s not a big deal.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 16",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.6260200142860413,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "a3d443ea743ebc2c96c70ebf",
+        "source": "machine-learning.pdf",
+        "page": 55,
+        "collection_name": "machine-learning",
+        "score": 0.20382318803731891,
+        "retrieval_method": "reranked",
+        "text": "false positives, FP = 12).\nThe confusion matrix for multiclass classi\ufb01cation has as many rows and columns as there are\ndi\ufb00erent classes. It can help you to determine mistake patterns. For example, a confusion\nmatrix could reveal that a model trained to recognize di\ufb00erent species of animals tends to\nmistakenly predict \u201ccat\u201d instead of \u201cpanther,\u201d or \u201cmouse\u201d instead of \u201crat.\u201d In this case, you\ncan decide to add more labeled examples of these species to help the learning algorithm\nto \u201csee\u201d the di\ufb00erence between them. Alternatively, you might add additional features the\nlearning algorithm can use to build a model that would better distinguish between these\nspecies.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 14",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.5303462743759155,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'What is the formula for computing precision and recall from a confusion matrix?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  },
+  "mini_010": {
+    "question": "What was the exact closing price of NVIDIA stock on the day this book was published?",
+    "answer": "The provided passages do not contain information regarding the publication date of the book, nor do they mention NVIDIA stock prices. Therefore, I cannot answer this question using only the provided text.",
+    "retrieved_context": [
+      {
+        "chunk_id": "04e5d967cb2273f2b0a435d7",
+        "source": "machine-learning.pdf",
+        "page": 40,
+        "collection_name": "machine-learning",
+        "score": -0.17944937843383557,
+        "retrieval_method": "reranked",
+        "text": "epoch: 400 loss: 33.79131790081576\nepoch: 800 loss: 27.9918542960729\nepoch: 1200 loss: 24.33481690722147\nepoch: 1600 loss: 22.028754937538633\n...\nepoch: 2800 loss: 19.07940244306619\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 7",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 3.0394649002118967e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "9f2ccc8aa8d803499dcdc1f4",
+        "source": "machine-learning.pdf",
+        "page": 135,
+        "collection_name": "machine-learning",
+        "score": -0.1869789972140039,
+        "retrieval_method": "reranked",
+        "text": "Sverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, Lazze Veddb\u00e4rd, Ricardo\nReis, Daniel Gross, Johann Faouzi, Akash Agrawal, Nathanael Weill, Filip Jekic, Abhishek\nBabuji, Luan Vieira, Sayak Paul, Vaheid Wallets, Lorenzo Bu\ufb00oni, Eli Friedman, \u0141ukasz\nM\u0105dry, Haolan Qin, Bibek Behera, Jennifer Cooper, Nishant Tyagi, Denis Akhiyarov, Aron\nJanarv, Alexander Ovcharenko, Ricardo Rios, Michael Mullen, Matthew Edwards, David\nEtlin, Manoj Balaji J, David Roy, Luan Vieira, Luiz Felix, Anand Mohan, Hadi Sotudeh,\nCharlie Newey, Zamir Akimbekov, Jesus Renero, Karan Gadiya, Mustafa An\u0131l Derbent, JQ\nVeenstra, Zsolt Kreisz, Ian Kelly, Lukasz Zawada, Robert Wareham, Thomas Bosman, Lv\nSteven, Ariel Rossanigo, Michael Lumpkins, and Luciano Segura.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 6",
+        "dense_rank": 7,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 2.622180909384042e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "769d2f376ce7a8ba4aecdf75",
+        "source": "machine-learning.pdf",
+        "page": 135,
+        "collection_name": "machine-learning",
+        "score": -0.02106531494626185,
+        "retrieval_method": "reranked",
+        "text": "The book stops here. Don\u2019t forget to occasionally visit the book\u2019s companion wiki to stay\nupdated on new developments in each machine learning area considered in the book. As I\nsaid in the Preface, this book, thanks to the constantly updated wiki, like a good wine keeps\ngetting better after you buy it.\nOh, and don\u2019t forget that the book is distributed on the read \ufb01rst, buy later principle. That\nmeans that if while reading these words you look at a PDF \ufb01le and cannot remember having\npaid to get it, you are probably the right person for buying the book.\n11.2 Acknowledgements\nThe high quality of this book would be impossible without volunteering editors. I especially\nthank the following readers for their systematic contributions: Martijn van Attekum, Daniel\nMaraini, Ali Aziz, Rachel Mak, Kelvin Sundli, and John Robinson.\nOther wonderful people to whom I am grateful for their help are Michael Anuzis, Knut\nSverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, Lazze Veddb\u00e4rd, Ricardo",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 2.4399838366662152e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "32242a8a7a596fc87464d3f5",
+        "source": "machine-learning.pdf",
+        "page": 132,
+        "collection_name": "machine-learning",
+        "score": -0.11814147677182785,
+        "retrieval_method": "reranked",
+        "text": "11 Conclusion\nWow, that was fast! You are really good if you got here and managed to understand most of\nthe book\u2019s material.\nIf you look at the number at the bottom of this page, you see that I have overspent paper,\nwhich means that the title of the book was slightly misleading. I hope that you forgive me\nfor this little marketing trick. After all, if I wanted to make this book exactly a hundred\npages, I could reduce font size, white margins, and line spacing, or remove the section on\nUMAP and leave you on your own with the original paper. Believe me: you would not want\nto be left on your own with the original paper on UMAP! (Just kidding.)\nHowever, by stopping now, I feel con\ufb01dent that you have got everything you need to become\na great modern data analyst or machine learning engineer. That doesn\u2019t mean that I covered\neverything, but what I covered in a hundred+ pages you would \ufb01nd in a bunch of books,",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.8702385204960592e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "28d7dec5bdef829f5ac2491f",
+        "source": "machine-learning.pdf",
+        "page": 134,
+        "collection_name": "machine-learning",
+        "score": -0.10804772802195384,
+        "retrieval_method": "reranked",
+        "text": "inventory and supply chain management, optimization of complex electric power systems\n(power grids), and learning \ufb01nancial trading strategies.\n\u2217 \u2217 \u2217\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 5",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.6532872905372642e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'What was the exact closing price of NVIDIA stock on the day this book was published?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 1/2): 'NVIDIA stock closing price on the publication date of this book'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'NVIDIA stock closing price on the publication date of this book'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 2/2): 'NVIDIA stock closing price on the publication date of this book'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'NVIDIA stock closing price on the publication date of this book'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  },
+  "mini_011": {
+    "question": "Which specific sentence in chapter 7 uses the word 'elephant'?",
+    "answer": "The provided passages do not contain any mention of Chapter 7 or the word \"elephant.\" Therefore, I cannot answer which specific sentence in Chapter 7 uses the word \"elephant\" based on the given text.",
+    "retrieved_context": [
+      {
+        "chunk_id": "d74ab624503e9561507c7410",
+        "source": "machine-learning.pdf",
+        "page": 2,
+        "collection_name": "machine-learning",
+        "score": -0.07679701996288424,
+        "retrieval_method": "reranked",
+        "text": "by analogy with the learning in animals rather than literally.\nWho This Book is For\nThis book contains only those parts of the vast body of material on machine learning developed\nsince the 1960s that have proven to have a signi\ufb01cant practical value. A beginner in machine\nlearning will \ufb01nd in this book just enough details to get a comfortable level of understanding\nof the \ufb01eld and start asking the right questions.\nPractitioners with experience can use this book as a collection of directions for further\nself-improvement. The book also comes in handy when brainstorming at the beginning of a\nproject, when you try to answer the question whether a given technical or business problem\nis \u201cmachine-learnable\u201d and, if yes, which techniques you should try to solve it.\nHow to Use This Book\nIf you are about to start learning machine learning, you should read this book from the\nbeginning to the end. (It\u2019s just a hundred pages, not a big deal.) If you are interested in a",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 2.3971009795786813e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "f7d88a53d361d926a8e4d8d7",
+        "source": "machine-learning.pdf",
+        "page": 1,
+        "collection_name": "machine-learning",
+        "score": -0.09030677078456617,
+        "retrieval_method": "reranked",
+        "text": "TH E H U N D R ED -P A G E \nM A C H IN E LEA R N IN G    \nB O O K\nAndriy Burkov's",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.9981676814495586e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "769d2f376ce7a8ba4aecdf75",
+        "source": "machine-learning.pdf",
+        "page": 135,
+        "collection_name": "machine-learning",
+        "score": -0.10088352241837506,
+        "retrieval_method": "reranked",
+        "text": "The book stops here. Don\u2019t forget to occasionally visit the book\u2019s companion wiki to stay\nupdated on new developments in each machine learning area considered in the book. As I\nsaid in the Preface, this book, thanks to the constantly updated wiki, like a good wine keeps\ngetting better after you buy it.\nOh, and don\u2019t forget that the book is distributed on the read \ufb01rst, buy later principle. That\nmeans that if while reading these words you look at a PDF \ufb01le and cannot remember having\npaid to get it, you are probably the right person for buying the book.\n11.2 Acknowledgements\nThe high quality of this book would be impossible without volunteering editors. I especially\nthank the following readers for their systematic contributions: Martijn van Attekum, Daniel\nMaraini, Ali Aziz, Rachel Mak, Kelvin Sundli, and John Robinson.\nOther wonderful people to whom I am grateful for their help are Michael Anuzis, Knut\nSverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, Lazze Veddb\u00e4rd, Ricardo",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.9126748156850226e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "961176f311581e1718674398",
+        "source": "machine-learning.pdf",
+        "page": 95,
+        "collection_name": "machine-learning",
+        "score": -0.14543290988178414,
+        "retrieval_method": "reranked",
+        "text": "embedding like this [1, 0, 0, 1], the word yellow like this [0, 1, 0, 1], the word unicorn like this\n[1, 1, 0, 0]. The values for each embedding are obtained using a speci\ufb01c training procedure\napplied to a vast text corpus.\nNow, in our classi\ufb01cation problem, we can replace the label yi for each example i in our\ntraining set with its word embedding and train a multi-label model that predicts word\nembeddings. To get the label for a new example x, we apply our model f to x, get the\n1I will show in Chapter 10 how to learn words embeddings from data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 21",
+        "dense_rank": 10,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.8061497030430473e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "32242a8a7a596fc87464d3f5",
+        "source": "machine-learning.pdf",
+        "page": 132,
+        "collection_name": "machine-learning",
+        "score": -0.014184504752070337,
+        "retrieval_method": "reranked",
+        "text": "11 Conclusion\nWow, that was fast! You are really good if you got here and managed to understand most of\nthe book\u2019s material.\nIf you look at the number at the bottom of this page, you see that I have overspent paper,\nwhich means that the title of the book was slightly misleading. I hope that you forgive me\nfor this little marketing trick. After all, if I wanted to make this book exactly a hundred\npages, I could reduce font size, white margins, and line spacing, or remove the section on\nUMAP and leave you on your own with the original paper. Believe me: you would not want\nto be left on your own with the original paper on UMAP! (Just kidding.)\nHowever, by stopping now, I feel con\ufb01dent that you have got everything you need to become\na great modern data analyst or machine learning engineer. That doesn\u2019t mean that I covered\neverything, but what I covered in a hundred+ pages you would \ufb01nd in a bunch of books,",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.796546894183848e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'Which specific sentence in chapter 7 uses the word 'elephant'?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 1/2): 'Find the exact sentence in Chapter 7 that contains the word \"elephant\"'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'Find the exact sentence in Chapter 7 that contains the word \"elephant\"'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 2/2): '\"elephant\" Chapter 7'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: '\"elephant\" Chapter 7'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  },
+  "mini_012": {
+    "question": "Is gradient boosting better than neural networks?",
+    "answer": "Based on the passages provided, there is no information that directly compares gradient boosting to neural networks, so we cannot say whether one is better than the other. The passages describe how gradient boosting works, its hyperparameters, and its behavior in terms of bias and variance, but they do not mention neural networks or any comparative performance metrics. Therefore, no conclusion can be drawn from these passages alone.",
+    "retrieved_context": [
+      {
+        "chunk_id": "ebfbccf3e14bf05f66ca0042",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": 0.18160193650952616,
+        "retrieval_method": "reranked",
+        "text": "happens in gradient boosting. However, instead of getting the gradient directly, we use its\nproxy in the form of residuals: they show us how the model has to be adjusted so that the\nerror (the residual) is reduced.\nThe three principal hyperparameters to tune in gradient boosting are the number of trees,\nthe learning rate, and the depth of trees \u2014 all three a\ufb00ect model accuracy. The depth of\ntrees also a\ufb00ects the speed of training and prediction: the shorter, the faster.\nIt can be shown that training on residuals optimizes the overall model f for the mean squared\nerror criterion. You can see the di\ufb00erence with bagging here: boosting reduces the bias (or\nunder\ufb01tting) instead of the variance. As such, boosting can over\ufb01t. However, by tuning the\ndepth and the number of trees, over\ufb01tting can be largely avoided.\nGradient boosting for classi\ufb01cation is similar, but the steps are slightly di\ufb00erent. Let\u2019s",
+        "dense_rank": 7,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.10536005347967148,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "20f3534618141b67a5953e96",
+        "source": "machine-learning.pdf",
+        "page": 125,
+        "collection_name": "machine-learning",
+        "score": 0.25294542427046285,
+        "retrieval_method": "reranked",
+        "text": "uses gradient boosting to train the ranking function h(x). Then the binary model f (xi, xk)\nthat predicts whether the document xi should have a higher rank than the document xk (for\nthe same search query) is given by a sigmoid with a hyperparameter \u03b1,\nf (xi, xk)\ndef\n= 1 1 + exp((h(xi) \u2212h(xk))\u03b1.\nAgain, as with many models that predict probability, the cost function is cross-entropy\ncomputed using the model f. In our gradient boosting, we combine multiple regression trees\nto build the function h by trying to minimize the cost. Remember that in gradient boosting\nwe add a tree to the model to reduce the error that the current model makes on the training\ndata. For the classi\ufb01cation problem, we computed the derivative of the cost function to\nreplace real labels of training examples with these derivatives. LambdaMART works similarly,\nwith one exception. It replaces the real gradient with a combination of the gradient and",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.09147576242685318,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "c11b465d8b9d3ebfc8beb9d9",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": 0.3093171713285717,
+        "retrieval_method": "reranked",
+        "text": "Gradient boosting for classi\ufb01cation is similar, but the steps are slightly di\ufb00erent. Let\u2019s\nconsider the binary case. Assume we have M regression decision trees. Similarly to logistic\nregression, the prediction of the ensemble of decision trees is modeled using the sigmoid\nfunction:\nPr(y = 1|x,f )\ndef\n= 1 1 + e\u2212f (x) ,\nwhere f (x)\ndef\n= \u2211M m=1 fm(x) and fm is a regression tree.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 11",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.08650191873311996,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "8e70223f79bac9e777d11073",
+        "source": "machine-learning.pdf",
+        "page": 41,
+        "collection_name": "machine-learning",
+        "score": 0.17070588035139878,
+        "retrieval_method": "reranked",
+        "text": "of the training data. SGD itself has various \u201cupgrades\u201d. Adagrad is a version of SGD that\nscales \u03b1 for each parameter according to the history of gradients. As a result, \u03b1 is reduced\nfor very large gradients and vice-versa. Momentum is a method that helps accelerate SGD\nby orienting the gradient descent in the relevant direction and reducing oscillations. In neural\nnetwork training, variants of SGD such as RMSprop and Adam, are very frequently used.\nNotice that gradient descent and its variants are not machine learning algorithms. They are\nsolvers of minimization problems in which the function to minimize has a gradient (in most\npoints of its domain).\n4.3 How Machine Learning Engineers Work\nUnless you are a research scientist or work for a huge corporation with a large R&D budget,\nyou usually don\u2019t implement machine learning algorithms yourself. You don\u2019t implement\ngradient descent or some other solver either. You use libraries, most of which are open",
+        "dense_rank": 10,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.07384655624628067,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "1c0b73fe2d08d752f09d488c",
+        "source": "machine-learning.pdf",
+        "page": 84,
+        "collection_name": "machine-learning",
+        "score": 0.17640986624146915,
+        "retrieval_method": "reranked",
+        "text": "some undesirable (but unavoidable) artifacts: noise, outliers and over- or underrepresented\nexamples. By creating multiple random samples with replacement of our training set, we\nreduce the e\ufb00ect of these artifacts.\n7.5.3 Gradient Boosting\nAnother e\ufb00ective ensemble learning algorithm, based on the idea of boosting, is gradient\nboosting. Let\u2019s \ufb01rst look at gradient boosting for regression. To build a strong regressor,\nwe start with a constant model f = f0 (just like we did in ID3):\nf = f0(x)\ndef\n= 1 N\nN\u2211\ni=1\nyi.\nThen we modify labels of each example i = 1,...,N in our training set like follows:\n\u02c6yi \u2190yi \u2212f (xi), (2)\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 10",
+        "dense_rank": 9,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.050342485308647156,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'Is gradient boosting better than neural networks?'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 1/2): 'gradient boosting vs neural networks performance comparison'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'gradient boosting vs neural networks performance comparison'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "query_rewriter",
+        "description": "Rewrote query (attempt 2/2): 'gradient boosting vs neural networks performance comparison on structured tabular data'",
+        "detail": null
+      },
+      {
+        "node": "retrieve_and_rerank",
+        "description": "Retrieved+reranked 5 passages for query: 'gradient boosting vs neural networks performance comparison on structured tabular data'",
+        "detail": null
+      },
+      {
+        "node": "relevance_grader",
+        "description": "Relevance grade: NOT RELEVANT",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "generate",
+        "description": "Generated draft answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "groundedness_grader",
+        "description": "Groundedness grade: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "model_used": "openai/gpt-oss-20b",
+    "provider_used": "groq"
+  }
+}

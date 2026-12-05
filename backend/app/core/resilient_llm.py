@@ -132,12 +132,20 @@ class EmptyContentError(RuntimeError):
 
 def assert_non_empty_content(result: Any) -> None:
     content = getattr(result, "content", None)
+    tool_calls = getattr(result, "tool_calls", None)
+
+    # Empty text is valid when the model is requesting a tool call.
+    if tool_calls:
+        return
+
     if content is None:
         raise EmptyContentError("Model response has no `.content` attribute")
+
     if isinstance(content, str) and content.strip() == "":
-        raise EmptyContentError("Model returned an empty string (possible reasoning-token exhaustion)")
+        raise EmptyContentError("Model returned empty content with no tool calls")
+
     if isinstance(content, list) and len(content) == 0:
-        raise EmptyContentError("Model returned an empty content list")
+        raise EmptyContentError("Model returned an empty content list with no tool calls")
 
 
 # ---------------------------------------------------------------------------
@@ -427,7 +435,7 @@ class _GroqSDKModel:
             "temperature": self.temperature,
         }
         if self.max_tokens is not None:
-            kwargs["max_tokens"] = self.max_tokens
+            kwargs["max_completion_tokens"] = self.max_tokens
         if self.tools:
             kwargs["tools"] = self.tools
             kwargs["tool_choice"] = "auto"
@@ -437,16 +445,49 @@ class _GroqSDKModel:
         client = self._get_sync_client()
         oa_messages = _convert_messages_for_groq(messages)
         response = client.chat.completions.create(**self._call_kwargs(oa_messages))
-        choice_message = response.choices[0].message
-        return AIMessage(content=choice_message.content or "", tool_calls=_parse_groq_tool_calls(choice_message))
+        choice = response.choices[0]
+        choice_message = choice.message
+
+        return AIMessage(
+            content=choice_message.content or "",
+            tool_calls=_parse_groq_tool_calls(choice_message),
+            response_metadata={"finish_reason": choice.finish_reason},
+        )
 
     async def ainvoke(self, messages: Any, **_: Any) -> AIMessage:
         client = self._get_async_client()
         oa_messages = _convert_messages_for_groq(messages)
-        response = await client.chat.completions.create(**self._call_kwargs(oa_messages))
-        choice_message = response.choices[0].message
-        return AIMessage(content=choice_message.content or "", tool_calls=_parse_groq_tool_calls(choice_message))
 
+        response = await client.chat.completions.create(
+            **self._call_kwargs(oa_messages)
+        )
+
+        choice = response.choices[0]
+        choice_message = choice.message
+        usage = response.usage
+
+        logger.warning(
+            "GROQ RESPONSE DIAGNOSTIC | model=%s | max_tokens=%s | "
+            "finish_reason=%s | completion_tokens=%s | reasoning_tokens=%s | "
+            "content_length=%s | tool_calls=%s",
+            self.model,
+            self.max_tokens,
+            choice.finish_reason,
+            usage.completion_tokens if usage else None,
+            getattr(
+                getattr(usage, "completion_tokens_details", None),
+                "reasoning_tokens",
+                None,
+            ) if usage else None,
+            len(choice_message.content or ""),
+            len(choice_message.tool_calls or []),
+        )
+
+        return AIMessage(
+            content=choice_message.content or "",
+            tool_calls=_parse_groq_tool_calls(choice_message),
+            response_metadata={"finish_reason": choice.finish_reason},
+        )
 
 @dataclass
 class ModelCandidate:
@@ -602,7 +643,15 @@ class ResilientChatRouter:
                         logger.warning("Non-rate-limit error on %s/%s: %s", candidate.provider, candidate.model_name, exc)
                         COOLDOWNS.trip(candidate.provider, candidate.model_name, self.settings.HARD_FAILURE_COOLDOWN_SECONDS, str(exc)[:300])
                         break
-        raise AllProvidersExhaustedError(f"All providers exhausted for role={self.role}: {last_exc}")
+        if last_exc is None:
+            raise AllProvidersExhaustedError(
+                f"No providers available for role={self.role}. "
+                "All configured models are currently in cooldown."
+            )
+
+        raise AllProvidersExhaustedError(
+            f"All providers exhausted for role={self.role}: {last_exc}"
+        )
 
     async def ainvoke(self, messages: Any, **kwargs) -> Any:
         system_prompt, user_prompt = _canonicalize_messages(messages)
@@ -717,6 +766,26 @@ def _extract_json_block(text: str) -> str:
     match = re.search(r"\{.*\}", text, re.DOTALL)
     return match.group(0) if match else text
 
+def _judge_failure_cooldown_seconds(
+    exc: Exception,
+    settings: Any,
+) -> Optional[int]:
+    """Choose cooldown based on the actual judge failure type."""
+    if is_rate_limit_error(exc):
+        if classify_429(str(exc)) == "quota_exhausted":
+            return settings.QUOTA_EXHAUSTED_COOLDOWN_SECONDS
+        return settings.RATE_LIMIT_COOLDOWN_SECONDS
+
+    # Invalid, truncated, or schema-incompatible JSON is not proof
+    # that the provider itself is unavailable.
+    if isinstance(exc, ValueError):
+        return None
+
+    if isinstance(exc, EmptyContentError):
+        return settings.RATE_LIMIT_COOLDOWN_SECONDS
+
+    return settings.HARD_FAILURE_COOLDOWN_SECONDS
+
 
 class ResilientDeepEvalJudge(DeepEvalBaseLLM):
     """
@@ -781,6 +850,14 @@ class ResilientDeepEvalJudge(DeepEvalBaseLLM):
             try:
                 raw = llm.invoke(prompt)
                 text = getattr(raw, "content", str(raw))
+                finish_reason = (
+                    getattr(raw, "response_metadata", {}) or {}
+                ).get("finish_reason")
+
+                if finish_reason == "length":
+                    raise ValueError(
+                        "Judge response was truncated by the provider output limit"
+                    )
                 if not text or not text.strip():
                     raise EmptyContentError("empty judge fallback content")
                 parsed = json.loads(_extract_json_block(text))
@@ -789,10 +866,26 @@ class ResilientDeepEvalJudge(DeepEvalBaseLLM):
                 if cache is not None and cache_key is not None:
                     cache.set(cache_key, result.model_dump_json(), candidate.provider, candidate.model_name)
                 return result
-            except Exception as exc2:  # noqa: BLE001
-                last_exc = exc2
-                COOLDOWNS.trip(candidate.provider, candidate.model_name,
-                                get_settings().HARD_FAILURE_COOLDOWN_SECONDS, str(exc2)[:200])
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                settings = get_settings()
+                cooldown = _judge_failure_cooldown_seconds(exc, settings)
+
+                if cooldown is not None:
+                    COOLDOWNS.trip(
+                        candidate.provider,
+                        candidate.model_name,
+                        cooldown,
+                        str(exc)[:300],
+                    )
+
+                logger.warning(
+                    "Judge structured-output attempt failed; moving to next model: "
+                    "%s/%s: %s",
+                    candidate.provider,
+                    candidate.model_name,
+                    exc,
+                )
                 continue
         raise AllProvidersExhaustedError(f"Judge generation failed on all providers: {last_exc}")
 
@@ -848,8 +941,23 @@ class ResilientDeepEvalJudge(DeepEvalBaseLLM):
                 return result
             except Exception as exc2:  # noqa: BLE001
                 last_exc = exc2
-                COOLDOWNS.trip(candidate.provider, candidate.model_name,
-                                get_settings().HARD_FAILURE_COOLDOWN_SECONDS, str(exc2)[:200])
+                settings = get_settings()
+                cooldown = _judge_failure_cooldown_seconds(exc2, settings)
+
+                if cooldown is not None:
+                    COOLDOWNS.trip(
+                        candidate.provider,
+                        candidate.model_name,
+                        cooldown,
+                        str(exc2)[:200],
+                    )
+
+                logger.warning(
+                    "Judge response failed; moving to next model: %s/%s: %s",
+                    candidate.provider,
+                    candidate.model_name,
+                    exc2,
+                )
                 continue
         raise AllProvidersExhaustedError(f"Judge generation failed on all providers: {last_exc}")
 

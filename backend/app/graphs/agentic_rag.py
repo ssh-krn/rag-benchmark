@@ -83,8 +83,8 @@ async def node_tools(state: AgenticRagState) -> AgenticRagState:
     tool_calls = getattr(last_msg, "tool_calls", []) or []
     tool_node = ToolNode(TOOLS)
     result = await tool_node.ainvoke({"messages": state["messages"]})
-    new_messages = result["messages"]
-    state["messages"] = new_messages
+    new_messages = result.get("messages", [])
+    state["messages"].extend(new_messages)
     state["tool_call_count"] += len(tool_calls)
 
     rerank_top_k = state.get("prompt_top_k") or 4

@@ -1,0 +1,16 @@
+to start a new eval run -
+python scripts/offline_run_eval.py --batch-size 1
+
+to restart a particular eval run -
+python scripts/offline_run_eval.py --batch-size 1 --resume-run-id 20261130-160255-b5f44808
+
+run_id = 20261130-160255-b5f44808 #in my case
+
+to remote ghost runs - ( replace '20261130-160255-b5f44808' with your-run_id)
+python3 -c "
+import json
+for line in open('eval_runs/20261130-160255-b5f44808/results.jsonl'):
+    row = json.loads(line)
+    if row.get('error') is None and row.get('metrics'):
+        if all(m.get('error') for m in row['metrics']):
+            print('HIDDEN FAILURE:', row['golden_id'], row['mode'], '-', row['metrics'][0]['error'][:80])"

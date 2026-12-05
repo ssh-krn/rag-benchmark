@@ -176,14 +176,26 @@ def _render_markdown(summary: Dict[str, Any]) -> str:
         "",
         "## Per-strategy results",
         "",
-        "| Strategy | Count | Faithfulness | Answer Rel. | Ctx. Precision | Ctx. Recall | Overall | Avg Latency (ms) | p95 Latency (ms) | Avg Retries |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Strategy | Count | Failed | Faithfulness | Answer Rel. | Ctx. Precision | Ctx. Recall | Overall | Avg Latency (ms) | p95 Latency (ms) | Avg Retries |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
+    fully_failed_modes = []
     for mode, s in sorted(summary["strategies"].items(), key=lambda kv: kv[1]["overall_score"] or 0, reverse=True):
+        failed_marker = f"**{s['failed_count']}**" if s["failed_count"] == s["count"] and s["count"] > 0 else s["failed_count"]
+        if s["failed_count"] == s["count"] and s["count"] > 0:
+            fully_failed_modes.append(mode)
         lines.append(
-            f"| {mode} | {s['count']} | {s['faithfulness']} | {s['answer_relevancy']} | "
+            f"| {mode} | {s['count']} | {failed_marker} | {s['faithfulness']} | {s['answer_relevancy']} | "
             f"{s['contextual_precision']} | {s['contextual_recall']} | {s['overall_score']} | "
             f"{s['avg_latency_ms']} | {s['p95_latency_ms']} | {s['avg_retries']} |"
+        )
+
+    if fully_failed_modes:
+        lines.insert(
+            lines.index("## Per-strategy results") + 1,
+            f"\n> ⚠️ **{', '.join(fully_failed_modes)}** had 100% of cases fail (every attempt errored before "
+            f"producing a score) — the blank metric columns above mean total failure, not a score of zero. "
+            f"Check `./eval_runs/{summary['run_id']}/results.jsonl` for each case's `error` field.\n",
         )
 
     lines += ["", "## Sample question comparisons", ""]

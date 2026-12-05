@@ -1,6 +1,6 @@
 {
-  "run_id": "20261130-144440-d5db27f0",
-  "generated_at": "2026-11-30T09:35:26.429992+00:00",
+  "run_id": "20261130-160255-b5f44808",
+  "generated_at": "2026-12-05T10:25:15.056054+00:00",
   "corpus": {
     "name": "The Hundred-Page Machine Learning Book",
     "collection_name": "machine-learning",
@@ -14,33 +14,113 @@
   "strategies": {
     "traditional_rag": {
       "mode": "traditional_rag",
-      "count": 15,
-      "failed_count": 2,
-      "faithfulness": 0.9846,
-      "answer_relevancy": 0.9861,
-      "contextual_precision": 0.6671,
-      "contextual_recall": 0.6389,
-      "overall_score": 0.8192,
-      "avg_latency_ms": 79673.07,
-      "p95_latency_ms": 122613.02,
+      "count": 5,
+      "failed_count": 0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "contextual_precision": 0.9233,
+      "contextual_recall": 0.9333,
+      "overall_score": 0.9642,
+      "avg_latency_ms": 23009.582,
+      "p95_latency_ms": 60828.1,
       "avg_retrieval_hits": 5,
       "avg_retries": 0,
       "category_breakdown": {
         "single_hop_factual": {
           "count": 5,
-          "avg_score": 0.9683
+          "avg_score": 0.9642
+        }
+      }
+    },
+    "hybrid_rag": {
+      "mode": "hybrid_rag",
+      "count": 9,
+      "failed_count": 0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9254,
+      "contextual_precision": 0.8302,
+      "contextual_recall": 0.8333,
+      "overall_score": 0.8972,
+      "avg_latency_ms": 87659.1389,
+      "p95_latency_ms": 127333.61,
+      "avg_retrieval_hits": 4,
+      "avg_retries": 0,
+      "category_breakdown": {
+        "single_hop_factual": {
+          "count": 5,
+          "avg_score": 0.9769
         },
         "keyword_formula_exact": {
           "count": 4,
-          "avg_score": 0.8212
+          "avg_score": 0.7976
+        }
+      }
+    },
+    "corrective_rag": {
+      "mode": "corrective_rag",
+      "count": 16,
+      "failed_count": 9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9,
+      "contextual_precision": 0.381,
+      "contextual_recall": 0.4286,
+      "overall_score": 0.6774,
+      "avg_latency_ms": 75458.4614,
+      "p95_latency_ms": 142928.85,
+      "avg_retrieval_hits": 5,
+      "avg_retries": 0,
+      "category_breakdown": {
+        "keyword_formula_exact": {
+          "count": 4,
+          "avg_score": 0.8104
         },
         "out_of_scope_ambiguous": {
           "count": 3,
-          "avg_score": 0.5833
+          "avg_score": 0.5
+        }
+      }
+    },
+    "agentic_rag": {
+      "mode": "agentic_rag",
+      "count": 39,
+      "failed_count": 33,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.4,
+      "contextual_precision": 0.5092,
+      "contextual_recall": 0.4667,
+      "overall_score": 0.594,
+      "avg_latency_ms": 193816.43,
+      "p95_latency_ms": 314920.95,
+      "avg_retrieval_hits": 9,
+      "avg_retries": 1.1667,
+      "category_breakdown": {
+        "out_of_scope_ambiguous": {
+          "count": 3,
+          "avg_score": 0.375
         },
         "multi_hop_conceptual": {
-          "count": 1,
-          "avg_score": 0.8
+          "count": 3,
+          "avg_score": 0.74
+        }
+      }
+    },
+    "lightrag": {
+      "mode": "lightrag",
+      "count": 15,
+      "failed_count": 12,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8983,
+      "contextual_precision": 0.2461,
+      "contextual_recall": 0.3333,
+      "overall_score": 0.6194,
+      "avg_latency_ms": 146693.0033,
+      "p95_latency_ms": 172365.9,
+      "avg_retrieval_hits": 30,
+      "avg_retries": 0,
+      "category_breakdown": {
+        "multi_hop_conceptual": {
+          "count": 3,
+          "avg_score": 0.6194
         }
       }
     }
@@ -53,7 +133,12 @@
         "traditional_rag": {
           "overall_score": 1.0,
           "faithfulness": 1.0,
-          "latency_ms": 34403.1
+          "latency_ms": 60828.1
+        },
+        "hybrid_rag": {
+          "overall_score": 0.9514,
+          "faithfulness": 1.0,
+          "latency_ms": 46161.31
         }
       },
       "key_takeaway": "'traditional_rag' scored highest overall (1.0)"
@@ -65,10 +150,15 @@
         "traditional_rag": {
           "overall_score": 0.9667,
           "faithfulness": 1.0,
-          "latency_ms": 121337.53
+          "latency_ms": 6070.89
+        },
+        "hybrid_rag": {
+          "overall_score": 1.0,
+          "faithfulness": 1.0,
+          "latency_ms": 73521.86
         }
       },
-      "key_takeaway": "'traditional_rag' scored highest overall (0.9667)"
+      "key_takeaway": "'hybrid_rag' scored highest overall (1.0)"
     },
     {
       "golden_id": "mini_003",
@@ -77,10 +167,15 @@
         "traditional_rag": {
           "overall_score": 0.9167,
           "faithfulness": 1.0,
-          "latency_ms": 126118.43
+          "latency_ms": 6094.15
+        },
+        "hybrid_rag": {
+          "overall_score": 1.0,
+          "faithfulness": 1.0,
+          "latency_ms": 94744.78
         }
       },
-      "key_takeaway": "'traditional_rag' scored highest overall (0.9167)"
+      "key_takeaway": "'hybrid_rag' scored highest overall (1.0)"
     },
     {
       "golden_id": "mini_004",
@@ -89,10 +184,15 @@
         "traditional_rag": {
           "overall_score": 0.9583,
           "faithfulness": 1.0,
-          "latency_ms": 93487.56
+          "latency_ms": 6075.19
+        },
+        "hybrid_rag": {
+          "overall_score": 0.975,
+          "faithfulness": 1.0,
+          "latency_ms": 78784.1
         }
       },
-      "key_takeaway": "'traditional_rag' scored highest overall (0.9583)"
+      "key_takeaway": "'hybrid_rag' scored highest overall (0.975)"
     }
   ]
 }

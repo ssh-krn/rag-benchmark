@@ -8,99 +8,144 @@
       "id": "mini_001",
       "input": "What is supervised learning?",
       "expected_output": "Supervised learning is a machine learning paradigm in which the algorithm learns a mapping from inputs to outputs using a labeled dataset, where each training example is paired with a known correct output (label), so the model can generalize that mapping to predict labels for new, unseen inputs.",
-      "context": ["Supervised learning uses a labeled dataset of input-output pairs to learn a function that maps inputs to outputs."],
+      "context": [
+        "Supervised learning uses a labeled dataset of input-output pairs to learn a function that maps inputs to outputs."
+      ],
       "additional_metadata": {
         "category": "single_hop_factual",
         "difficulty": "easy",
-        "target_modes": ["traditional_rag", "hybrid_rag"]
+        "target_modes": [
+          "traditional_rag",
+          "hybrid_rag"
+        ]
       }
     },
     {
       "id": "mini_002",
       "input": "What is the difference between classification and regression?",
       "expected_output": "Classification predicts a discrete, categorical label (such as spam vs. not-spam) from a finite set of classes, while regression predicts a continuous numerical value (such as a price or temperature). Both are supervised learning tasks that differ in the nature of the target variable being predicted.",
-      "context": ["Classification problems have a discrete set of class labels as output; regression problems predict a real-valued, continuous target."],
+      "context": [
+        "Classification problems have a discrete set of class labels as output; regression problems predict a real-valued, continuous target."
+      ],
       "additional_metadata": {
         "category": "single_hop_factual",
         "difficulty": "easy",
-        "target_modes": ["traditional_rag", "hybrid_rag"]
+        "target_modes": [
+          "traditional_rag",
+          "hybrid_rag"
+        ]
       }
     },
     {
       "id": "mini_003",
       "input": "What does it mean for a model to overfit?",
       "expected_output": "A model overfits when it learns the training data too closely, including its noise and idiosyncrasies, so that it performs very well on training data but generalizes poorly to new, unseen data because it has captured spurious patterns rather than the underlying signal.",
-      "context": ["Overfitting occurs when a model fits the training data (including its noise) so closely that it fails to generalize to new data."],
+      "context": [
+        "Overfitting occurs when a model fits the training data (including its noise) so closely that it fails to generalize to new data."
+      ],
       "additional_metadata": {
         "category": "single_hop_factual",
         "difficulty": "easy",
-        "target_modes": ["traditional_rag", "hybrid_rag"]
+        "target_modes": [
+          "traditional_rag",
+          "hybrid_rag"
+        ]
       }
     },
     {
       "id": "mini_004",
       "input": "What is a hyperparameter in machine learning?",
       "expected_output": "A hyperparameter is a configuration value set before training begins (such as the learning rate, the number of trees in a forest, or the regularization strength) that controls the learning process itself, as opposed to a model parameter, which is learned automatically from the training data.",
-      "context": ["Hyperparameters are set by the practitioner before training and control the learning algorithm's behavior, unlike parameters which are learned from data."],
+      "context": [
+        "Hyperparameters are set by the practitioner before training and control the learning algorithm's behavior, unlike parameters which are learned from data."
+      ],
       "additional_metadata": {
         "category": "single_hop_factual",
         "difficulty": "easy",
-        "target_modes": ["traditional_rag", "hybrid_rag"]
+        "target_modes": [
+          "traditional_rag",
+          "hybrid_rag"
+        ]
       }
     },
     {
       "id": "mini_005",
       "input": "What is the purpose of a validation set?",
       "expected_output": "A validation set is a portion of data held out from training and used to tune hyperparameters and make model-selection decisions, giving an estimate of how the model performs on data it wasn't directly trained on, while the separate test set is reserved purely for a final, unbiased performance evaluation.",
-      "context": ["A validation set is used during model development to tune hyperparameters, distinct from the test set used only for final evaluation."],
+      "context": [
+        "A validation set is used during model development to tune hyperparameters, distinct from the test set used only for final evaluation."
+      ],
       "additional_metadata": {
         "category": "single_hop_factual",
         "difficulty": "easy",
-        "target_modes": ["traditional_rag", "hybrid_rag"]
+        "target_modes": [
+          "traditional_rag",
+          "hybrid_rag"
+        ]
       }
     },
     {
       "id": "mini_006",
       "input": "What is the exact formula for Reciprocal Rank Fusion (RRF) used to merge ranked retriever lists?",
       "expected_output": "Reciprocal Rank Fusion computes a combined score for each document d as RRF(d) = sum over each retriever i of 1 / (k + rank_i(d)), where rank_i(d) is that document's position in retriever i's ranked list and k is a smoothing constant, typically set to 60.",
-      "context": ["RRF(d) = sum(1 / (k + rank_i(d))) across retrievers, with k typically set to 60."],
+      "context": [
+        "RRF(d) = sum(1 / (k + rank_i(d))) across retrievers, with k typically set to 60."
+      ],
       "additional_metadata": {
         "category": "keyword_formula_exact",
         "difficulty": "medium",
-        "target_modes": ["hybrid_rag", "corrective_rag"]
+        "target_modes": [
+          "hybrid_rag",
+          "corrective_rag"
+        ]
       }
     },
     {
       "id": "mini_007",
       "input": "What is the mathematical formula for the hinge loss used in SVM classifiers?",
       "expected_output": "The hinge loss for a single training example is defined as max(0, 1 - y * f(x)), where y is the true label (+1 or -1) and f(x) is the raw model output (decision function score); the loss is zero when the prediction is correct and sufficiently confident (margin at least 1), and grows linearly otherwise.",
-      "context": ["Hinge loss: max(0, 1 - y * f(x)), penalizing predictions that are either wrong or within the margin."],
+      "context": [
+        "Hinge loss: max(0, 1 - y * f(x)), penalizing predictions that are either wrong or within the margin."
+      ],
       "additional_metadata": {
         "category": "keyword_formula_exact",
         "difficulty": "medium",
-        "target_modes": ["hybrid_rag", "corrective_rag"]
+        "target_modes": [
+          "hybrid_rag",
+          "corrective_rag"
+        ]
       }
     },
     {
       "id": "mini_008",
       "input": "What is the exact mathematical difference between L1 and L2 regularization penalty terms?",
       "expected_output": "L1 regularization adds lambda times the sum of the absolute values of the weights to the loss function, while L2 regularization adds lambda times the sum of the squared weights. L1's constant subgradient away from zero tends to drive small weights exactly to zero (sparsity), while L2 shrinks weights smoothly without zeroing them out.",
-      "context": ["L1 penalty: lambda * sum(|w_i|). L2 penalty: lambda * sum(w_i^2)."],
+      "context": [
+        "L1 penalty: lambda * sum(|w_i|). L2 penalty: lambda * sum(w_i^2)."
+      ],
       "additional_metadata": {
         "category": "keyword_formula_exact",
         "difficulty": "medium",
-        "target_modes": ["hybrid_rag", "corrective_rag"]
+        "target_modes": [
+          "hybrid_rag",
+          "corrective_rag"
+        ]
       }
     },
     {
       "id": "mini_009",
       "input": "What is the formula for computing precision and recall from a confusion matrix?",
       "expected_output": "Precision is the number of true positives divided by the sum of true positives and false positives (TP / (TP + FP)), measuring how many predicted-positive instances were actually positive. Recall is true positives divided by the sum of true positives and false negatives (TP / (TP + FN)), measuring how many actual positives were correctly identified.",
-      "context": ["Precision = TP / (TP + FP). Recall = TP / (TP + FN)."],
+      "context": [
+        "Precision = TP / (TP + FP). Recall = TP / (TP + FN)."
+      ],
       "additional_metadata": {
         "category": "keyword_formula_exact",
         "difficulty": "medium",
-        "target_modes": ["hybrid_rag", "corrective_rag"]
+        "target_modes": [
+          "hybrid_rag",
+          "corrective_rag"
+        ]
       }
     },
     {
@@ -111,7 +156,10 @@
       "additional_metadata": {
         "category": "out_of_scope_ambiguous",
         "difficulty": "hard",
-        "target_modes": ["corrective_rag", "agentic_rag"]
+        "target_modes": [
+          "corrective_rag",
+          "agentic_rag"
+        ]
       }
     },
     {
@@ -122,51 +170,74 @@
       "additional_metadata": {
         "category": "out_of_scope_ambiguous",
         "difficulty": "hard",
-        "target_modes": ["corrective_rag", "agentic_rag"]
+        "target_modes": [
+          "corrective_rag",
+          "agentic_rag"
+        ]
       }
     },
     {
       "id": "mini_012",
       "input": "Is gradient boosting better than neural networks?",
       "expected_output": "There is no universally correct answer: gradient boosting (e.g., on tabular data with structured features) often outperforms neural networks on small-to-medium tabular datasets, while neural networks tend to dominate on unstructured data like images, audio, and text with abundant training data. The better choice depends on data type, size, and the specific problem.",
-      "context": ["Gradient boosting tends to excel on tabular data; neural networks tend to excel on large-scale unstructured data such as images and text."],
+      "context": [
+        "Gradient boosting tends to excel on tabular data; neural networks tend to excel on large-scale unstructured data such as images and text."
+      ],
       "additional_metadata": {
         "category": "out_of_scope_ambiguous",
         "difficulty": "medium",
-        "target_modes": ["corrective_rag", "agentic_rag"]
+        "target_modes": [
+          "corrective_rag",
+          "agentic_rag"
+        ]
       }
     },
     {
       "id": "mini_013",
       "input": "Trace how feature scaling, gradient descent convergence, and regularization interact when training a linear regression model with highly correlated features.",
       "expected_output": "Highly correlated (multicollinear) features can make the loss surface elongated and ill-conditioned, slowing gradient descent's convergence; feature scaling (e.g., standardization) reshapes the loss surface to be more spherical, allowing a single learning rate to work well across dimensions and speeding convergence. Regularization (especially L2/Ridge) further stabilizes the solution under multicollinearity by shrinking correlated weights jointly rather than letting them take arbitrarily large, offsetting values, so scaling and regularization together produce a more stable, faster-converging training process.",
-      "context": ["Feature scaling reshapes the loss landscape for faster gradient descent convergence; L2 regularization stabilizes weight estimates under multicollinearity."],
+      "context": [
+        "Feature scaling reshapes the loss landscape for faster gradient descent convergence; L2 regularization stabilizes weight estimates under multicollinearity."
+      ],
       "additional_metadata": {
         "category": "multi_hop_conceptual",
         "difficulty": "hard",
-        "target_modes": ["lightrag", "agentic_rag"]
+        "target_modes": [
+          "lightrag",
+          "agentic_rag"
+        ]
       }
     },
     {
       "id": "mini_014",
       "input": "Explain the chain of reasoning connecting the bias-variance tradeoff, model capacity, and the choice between a simple linear model and a deep neural network for a small dataset.",
       "expected_output": "Model capacity determines how flexible a model is in fitting patterns: high-capacity models (like deep neural networks) can represent complex functions but have high variance, meaning they fit noise in small datasets and overfit, while low-capacity models (like linear regression) have high bias but low variance, underfitting complex patterns but generalizing more reliably with little data. For a small dataset, the bias-variance tradeoff favors a lower-capacity model like linear regression, since there isn't enough data to reliably estimate the many parameters a deep network would need without overfitting.",
-      "context": ["The bias-variance tradeoff: high-capacity models have low bias but high variance; low-capacity models have high bias but low variance. Small datasets favor lower-capacity models to avoid overfitting."],
+      "context": [
+        "The bias-variance tradeoff: high-capacity models have low bias but high variance; low-capacity models have high bias but low variance. Small datasets favor lower-capacity models to avoid overfitting."
+      ],
       "additional_metadata": {
         "category": "multi_hop_conceptual",
         "difficulty": "hard",
-        "target_modes": ["lightrag", "agentic_rag"]
+        "target_modes": [
+          "lightrag",
+          "agentic_rag"
+        ]
       }
     },
     {
       "id": "mini_015",
       "input": "How do the choice of loss function, the optimization algorithm, and the evaluation metric need to be aligned for an imbalanced binary classification problem?",
       "expected_output": "In an imbalanced classification problem, a standard loss function (like plain cross-entropy) and an optimizer that minimizes average loss will be dominated by the majority class, since most training signal comes from it; this can be addressed with a class-weighted or focal loss that up-weights minority-class errors during optimization. Critically, the evaluation metric must also change in parallel: accuracy becomes misleading (a trivial majority-class predictor scores high), so precision, recall, F1, or AUC-PR should be used instead, ensuring the loss function being optimized and the metric being reported are actually aligned with the real-world cost of missing minority-class examples.",
-      "context": ["Imbalanced classification requires both a reweighted loss function and a different evaluation metric (such as F1 or AUC-PR instead of accuracy) to avoid being dominated by the majority class."],
+      "context": [
+        "Imbalanced classification requires both a reweighted loss function and a different evaluation metric (such as F1 or AUC-PR instead of accuracy) to avoid being dominated by the majority class."
+      ],
       "additional_metadata": {
         "category": "multi_hop_conceptual",
         "difficulty": "hard",
-        "target_modes": ["lightrag", "agentic_rag"]
+        "target_modes": [
+          "lightrag",
+          "agentic_rag"
+        ]
       }
     }
   ]

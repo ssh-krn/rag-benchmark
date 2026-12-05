@@ -1,0 +1,902 @@
+{
+  "0dad7cc1c0e1432a4626d233ed1a562317dce59e806a9bf869414f4d7c9c0294": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions and the output aligns perfectly with the retrieval context. Great job!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the answer fully addresses the question about supervised learning and contains no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because all nodes (1-5) are relevant and there are no irrelevant nodes to rank lower. Each node\u2019s reason\u2014\"The document states that supervised learning uses a collection of pairs (input, output) and that the data is a labeled dataset, directly matching the definition in the expected output.\" (node 1), \"It explicitly defines supervised learning as a dataset of labeled examples {(xi, yi)} and describes each xi as a feature vector, which is core to the expected definition.\" (node 2), \"The text explains that a supervised learning algorithm uses the dataset to produce a model that takes a feature vector as input and outputs a label, aligning with the expected explanation.\" (node 3), \"It mentions that supervised learning involves labeled examples as inputs and a model that outputs a target for an unlabeled example, providing the same mapping concept described in the expected output.\" (node 4), and \"The passage discusses labeled examples, a model that outputs a label or probability, and the goal of learning from such data, all of which are key components of the expected definition.\" (node 5) all match the query, so the precision is perfect.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because sentence 1 of the expected output is fully supported by node 1 and node 3 in the retrieval context, which together provide the definition and explanation of supervised learning.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "e24c4b418696a993420199c9086f5c447c82d321c57c55d040a2fef55fa63857": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements, perfectly addressing the input.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8055555555555555,
+      "reason": "The score is 0.81 because the second node is irrelevant, discussing 'Learning to Rank' as a specific application rather than providing the general definition of supervised learning, while the first, third, and fourth nodes are relevant and correctly ranked to provide the core definition and dataset structure.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, specifically node 1 and node 3 in retrieval context, which confirm the definition of supervised learning using labeled input-output pairs.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "c31cd31c07728b98a950a57bdc6c71e81a864a0725de5465b9d5e90a8727a114": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements, perfectly addressing the input query.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8666666666666667,
+      "reason": "The score is 0.87 because the first two retrieval nodes are highly relevant, explicitly defining classification as 'automatically assigning a label' and regression as 'predicting a real-valued label'. However, the third and fourth nodes are irrelevant, as they discuss 'general definition of machine learning' and 'code examples' without providing the specific conceptual distinctions needed. Although the fifth node is relevant, stating the label is 'either one of a finite set of classes or a real number', its lower ranking behind the irrelevant nodes prevents a perfect score.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because every sentence in the expected output is fully supported by the nodes in retrieval context. Specifically, the distinction between classification and regression is grounded in node 1 and node 2, while their nature as supervised tasks is confirmed by node 3. Great job capturing all the key details!",
+      "success": true,
+      "error": null
+    }
+  ],
+  "752e3df9e9ab920a81975ca57980d3b6fa711f994a3f2ab86241dfe24857a541": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements, perfectly addressing the input query.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the top two retrieval nodes are highly relevant, explicitly defining regression as predicting a 'real-valued label' and classification as assigning a label from a 'finite set of classes', which perfectly addresses the input. The subsequent nodes, which discuss specific algorithms like 'Logistic Regression' and 'Gradient boosting', are correctly ranked lower as they do not provide the general conceptual definitions required.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because every sentence in the expected output is fully supported by the nodes in retrieval context. Specifically, node 2 in retrieval context validates the definition of classification and its examples, while node 1 in retrieval context confirms the nature of regression and its examples, ensuring complete coverage of the target variable differences.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "0087f1fa6ef6f134fddc8c257ff4c714e5666d2cf0fde3fa74edf5926427e8e9": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the top two retrieval nodes are highly relevant, explicitly defining overfitting as predicting well on training data but poorly on holdout sets and explaining it as a 'problem of high variance.' These relevant nodes are correctly ranked above the irrelevant nodes, which discuss underfitting, solutions, or unrelated topics like 'one-class classification,' ensuring a perfect precision ranking.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.6666666666666666,
+      "reason": "The score is 0.67 because nodes 1 and 2 in retrieval context support the claims about strong training performance and poor generalization (sentences 1-2), but the specific explanation regarding 'spurious patterns' and 'noise' (sentence 3) is not explicitly found in the context.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "9bfcb895d9979fa5f1a62d9036e35809332d7aa02b97976b0173155782ab2931": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the top two retrieval nodes are highly relevant, directly explaining that overfitting involves 'high variance' and that the model 'performs poorly on the test data' while predicting training data well. The subsequent irrelevant nodes, which focus on 'underfitting' and 'solutions to the problem of over\ufb01tting', are correctly ranked lower, resulting in a perfect precision score.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, specifically node 2 in retrieval context, which confirms the definition of overfitting regarding performance on training versus holdout data.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "2ef973ed3abf467c21b63ea16b6a16da81551d6200814e1993fcbfda40cf7ba6": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response contains no irrelevant statements and directly addresses the input with a clear and accurate explanation.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8333333333333333,
+      "reason": "The score is 0.83 because the first node is highly relevant, explicitly defining a hyperparameter as 'a property of a learning algorithm... [that] influences the way the algorithm works' and noting that 'Those values aren\u2019t learned by the algorithm itself from data.' However, the second node is irrelevant as it focuses on tuning techniques like grid search rather than the fundamental definition. The third node is relevant, providing the necessary contrast by defining 'Parameters' as 'variables that define the model learned by the learning algorithm.' The fourth and fifth nodes are irrelevant, discussing specific examples like '\u03b3' and cross-validation mechanics without providing the general definition.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by node 1 in retrieval context, which confirms that hyperparameters are set before running the algorithm and are not learned from data.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "e307f120088bb8a1c017f5fe0adb193f1d4e85e98ba266fce1a1703607cca028": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.9,
+      "reason": "The score is 0.90 because the response contains a statement about ID3 and specific hyperparameters ('\u03b5' and 'd') that is factually inaccurate and irrelevant to the general definition of a hyperparameter, slightly detracting from the overall precision.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the first node in the retrieval contexts is highly relevant, explicitly defining a hyperparameter as 'a property of a learning algorithm... [that] influences the way the algorithm works' and noting that 'Those values aren\u2019t learned by the algorithm itself from data.' This directly addresses the input query, while the subsequent nodes are irrelevant as they only provide examples or discuss specific tuning without the core definition.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by node 1 in retrieval context, which confirms that hyperparameters are set before running the algorithm and are not learned from data.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "c9d7c667dd22920ea6d7147c08a0c231964548e8b07523f329380f497bc4b61b": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.9166666666666666,
+      "reason": "The score is 0.92 because the top two retrieval nodes are highly relevant, explicitly stating that the validation set is used to 'choose the learning algorithm' and 'find the best values of hyperparameters', and defining it as a 'holdout set'. However, the score is not higher because the third node is irrelevant, as its 'primary focus is on transfer learning' rather than the core definition, and the fifth node is also irrelevant, focusing on 'cross-validation procedure' rather than the standard purpose of a dedicated validation set.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because every aspect of the expected output is fully supported by the nodes in retrieval context. Specifically, node 1 and node 2 confirm the validation set's role in hyperparameter tuning and its exclusion from training, while node 1 also validates the test set's purpose for final evaluation. It's a perfect match!",
+      "success": true,
+      "error": null
+    }
+  ],
+  "bf79d182427be925261ee0986eaee229e453d396bf9ee9dc97de9b7c3e84f077": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8333333333333333,
+      "reason": "The score is 0.83 because the most directly relevant node, which explicitly states the validation set is used to 'choose the learning algorithm' and 'find the best values of hyperparameters', is ranked third. It is preceded by an irrelevant node that focuses on 'cross-validation' rather than the direct purpose of a standard validation set, and another irrelevant node discussing 'Cross-Validation' as an alternative when a validation set is absent. The presence of these irrelevant nodes before the primary relevant node prevents a perfect score, though the high relevance of the first and third nodes keeps the score relatively high.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because every sentence in the expected output is fully supported by the nodes in retrieval context. Specifically, node 1 confirms the holdout nature of the sets, while node 3 explicitly details the use of the validation set for hyperparameter tuning and model selection, as well as the test set for final evaluation, perfectly aligning with the generated text.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "65e7052d50820d666895f41f28fb18bd04c248e2b52927354684cbb504fa92b1": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.42857142857142855,
+      "reason": "The score is 0.43 because the output includes significant irrelevant content discussing unrelated metrics (Precision, MAP), LambdaMART, listwise rank learning, and sorting algorithms, which dilutes the focus on the specific RRF formula requested.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because none of the retrieval nodes are relevant to the input. The first node discusses 'precision, average precision (AveP), and MAP metrics', the second covers 'rank learning algorithms like LambdaMART', the third describes 'sorting algorithms and pairwise comparisons', and the fourth details the 'LambdaMART algorithm'. Since all nodes are irrelevant and fail to provide the RRF formula, the contextual precision is zero.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because the expected output describes Reciprocal Rank Fusion (RRF) and its formula, but the nodes in retrieval context only discuss precision, average precision, MAP, and LambdaMART, failing to provide any supporting information for the specific RRF details mentioned in sentence 1.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "2d15a6bc8ad79b3442db9d1421ef98f16be0bfd6d6b6f8974679c6331cbca799": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.3,
+      "reason": "The score is 0.30 because the output is heavily diluted with irrelevant information regarding Euclidean distance, k-NN, Precision, and LambdaMART, which are unrelated to the specific request for the Reciprocal Rank Fusion formula. While it likely contains the correct formula (preventing a lower score), the extensive inclusion of unrelated concepts significantly reduces its relevancy.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because none of the retrieval nodes are relevant to the input. The first node discusses 'RBF kernels and k-Nearest Neighbors', the second covers 'precision, average precision, and MAP metrics', the third explains 'cross-validation methodology', the fourth mentions 'hyperparameters and distance metrics', and the fifth discusses 'pairwise ranking approaches and LambdaMART'. Since all nodes are irrelevant, the precision is zero.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because the expected output describes the Reciprocal Rank Fusion formula, but none of the nodes in retrieval context mention this specific method or formula, instead covering unrelated topics like RBF kernels and LambdaMART.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "cd0ebe2b5e33f0efab0d093c5054b1523a07afefa7eab0c925e3c0812a28e955": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response directly and accurately addresses the input without any irrelevant statements. Great job providing a precise answer!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the first node in the retrieval contexts is highly relevant, explicitly providing the formula 'max (0, 1 \u2212yi(wxi \u2212b))' and explaining its behavior, which directly answers the input. This perfect ranking ensures the most useful information is prioritized above the subsequent irrelevant nodes.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context. Node 1 in retrieval context explicitly provides the hinge loss formula and confirms that the loss is zero when constraints are satisfied, while also noting that the value is proportional to the distance from the decision boundary for incorrect predictions, which aligns perfectly with the linear growth description.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "2db13b0db18d5909ad390562f2746bb0fa656b990bfb2917b90021e4b053e48f": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response directly and accurately addresses the input without any irrelevant statements. Great job providing a precise answer!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the first node in the retrieval contexts is highly relevant, as it \"explicitly defines the hinge loss function as 'max (0, 1 \u2212yi(wxi \u2212b))'\", directly answering the input query. This perfect ranking ensures the most useful information is prioritized above the subsequent irrelevant nodes.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by node 1 in retrieval context, which explicitly defines the hinge loss function and its behavior.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "fb869ad57320345b4bf08ced5717808df0a252701d2bf6ef4b9e2211d84a82cc": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements and directly addresses the input.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8333333333333333,
+      "reason": "The score is 0.83 because the first and third nodes in the retrieval contexts are highly relevant, providing the specific mathematical definitions for L2 ('\u2016w\u20162 def = \u2211(w(j))2') and L1 ('|w| def = \u2211|w(j)|') respectively. However, the second node is irrelevant as it 'does not provide the specific mathematical formulas' and the fourth node is also irrelevant because it 'does not contain the specific mathematical definitions'. The presence of these irrelevant nodes at ranks 2 and 4 prevents a perfect score, despite the top-ranked node being correct.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.5,
+      "reason": "The score is 0.50 because while node 1 and node 3 in retrieval context support the mathematical definitions of L1 and L2 penalties in sentence 1, the specific mechanistic explanation regarding subgradients and smooth shrinking in sentence 2 is not explicitly found in the provided nodes.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "4e324def4a8f84cd2cd086c99456b8289b5ddc2062e7287eee1ee3b5e95b2b2c": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response directly and completely answered the question about the exact mathematical difference between L1 and L2 regularization penalty terms, with no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8333333333333333,
+      "reason": "The score is 0.83 because the first node (rank\u202f1) correctly describes the L2 penalty (\"C\u2016w\u20162\") and the third node (rank\u202f3) gives the exact L1 formulation (\"C|w| \u2026 \u2211_{j=1}^D |w(j)|\"), but an irrelevant node at rank\u202f2 (\"only mentions \u2026 without providing the actual penalty expressions\") is placed before a relevant node, preventing a perfect ranking. The remaining irrelevant nodes (ranks\u202f4\u20115) appear after the relevant ones, so the ordering is mostly good but not flawless.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because node\u202f1 in the retrieval context defines L2 as the sum of squared weights and notes its smooth shrinking behavior, while node\u202f3 defines L1 as the sum of absolute values and its tendency to drive weights to zero, directly covering both sentences of the expected output.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "6645973d25035305400041c00ccfbafc8c29f474bb3102e7e2e27bcb0aa532cb": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response directly answered the question with the correct precision and recall formulas and contained no irrelevant content.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the first three nodes (ranks 1\u20113) are clearly relevant \u2013 the first node even defines the formulas (\"Precision is the ratio... precision = TP / (TP + FP)\" and \"Recall is the ratio... recall = TP / (TP + FN)\"), the second notes precision/recall as key metrics, and the third shows a confusion matrix with TP, FP, FN values \u2013 while the only irrelevant node appears at rank 4 (its reason says it only discusses accuracy and not precision or recall). All relevant nodes are ranked higher than the irrelevant one, yielding perfect contextual precision.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because both sentences in the expected output (sentence 1 and sentence 2) are directly supported by node 1 in the retrieval context, and there are no unsupportive reasons.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "be6f95b3974cf5ffe7abde499bbbb1e9d7f0f1d30c712ae01cc5db58e2f1c375": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response directly and accurately addresses the input without any irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8333333333333333,
+      "reason": "The score is 0.83 because the first retrieval node is highly relevant, explicitly providing the formulas for precision and recall, while the third node is also relevant by defining the necessary confusion matrix components. However, the score is not higher because the second node, which only lists metrics without formulas, and the fourth node, which provides the formula for accuracy instead of precision or recall, are ranked higher than the third relevant node. Additionally, the fifth node, discussing multiclass matrices without the specific formulas, is also irrelevant.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context. Specifically, node 1 in retrieval context provides the exact definitions and formulas for both precision and recall, perfectly aligning with the content of the expected output.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "e7fc86c6a19c2c6411d51f4dacf7cd545cba1486ea292492be19699fed38c24c": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the answer directly provides the exact closing price of NVIDIA stock on the publication date, with no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because every node in the retrieval contexts is irrelevant to the query. Node 1 states, \"The document contains epoch loss logs and the book title, e.g., 'epoch: 400 loss: 33.79131790081576' and 'Andriy Burkov The Hundred-Page Machine Learning Book - Draft 7', but it does not mention NVIDIA stock prices or any financial data.\" Node 2 says, \"This document lists author names and the book title, such as 'Sverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, \u2026' and 'Andriy Burkov The Hundred-Page Machine Learning Book - Draft 6', with no reference to stock prices or publication dates.\" Node 3 notes, \"The text discusses acknowledgements and book promotion, e.g., 'The book stops here. Don\u2019t forget to occasionally visit the book\u2019s companion wiki\u2026', and contains no information about NVIDIA share prices or dates.\" Node 4 adds, \"This conclusion section talks about the book\u2019s length and content, e.g., '11 Conclusion \u2026' and does not provide any stock price or financial data.\" Node 5 mentions, \"The document discusses inventory management and learning financial trading strategies, e.g., 'inventory and supply chain management, optimization of complex electric power systems (power grids), and learning financial trading strategies.', but it does not contain NVIDIA stock price information.\" Since none of these nodes contain the requested information, no relevant nodes are ranked above irrelevant ones, resulting in a contextual precision of 0.00.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because sentence 1 of the expected output cannot be supported by any node in the retrieval context; for example, node 5 mentions financial trading strategies but does not provide stock price data, publication dates, or NVIDIA share price information.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "a296f8cc2b13509949b448c8a4cf667b241f9d546482474a10635e23d8104546": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the response is fully relevant and contains no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because no retrieval contexts were provided, meaning there are no nodes to evaluate for relevance or ranking.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because the retrieval context contains no nodes, making it impossible to attribute any part of the expected output to the provided material.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "b6b570ea10fa73fbea8e40be057bbbc93fc3b06a763a52365d2a10fe6d080689": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements, fully addressing the input with complete relevance.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because all retrieved nodes are irrelevant to the input. The first node discusses the target audience and usage, the second is the title page, the third covers acknowledgements, the fourth discusses word embeddings with examples like 'yellow' and 'unicorn' but lacks the specific 'elephant' reference, and the fifth is the conclusion. Since no relevant nodes were retrieved, the precision is zero.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because sentence 1 of the expected output cannot be supported by any node in the retrieval context; none of the nodes mention 'elephant' or provide the required example.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "b78ecf7b4f85c28d5abe8576135b2aa6d2635ee2be8adc76a091787555249623": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions and the output aligns perfectly with the retrieval context. Great job!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.0,
+      "reason": "The score is 0.00 because the response only states a limitation in generating an answer and does not provide the requested sentence from chapter 7, making it entirely irrelevant to the question.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because every node in the retrieval contexts is irrelevant to the query. For example, node 1 states, \"The context discusses one\u2011hot vectors and word embeddings but does not mention 'elephant' or chapter 7.\" Node 2 says, \"This excerpt contains only formatting and title information: 'TH E H U N D R ED -P A G E' and does not reference an elephant or a specific sentence from chapter 7.\" Similar irrelevant statements appear in nodes 3 through 12, none of which mention an elephant or chapter 7. Since no relevant node appears above any irrelevant node, the contextual precision remains at zero.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because none of the retrieved nodes contain the requested 'elephant' example, as shown by node 1 lacking any mention of it.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "52cf0abbae6ac9edac25af58e3d58d44da38105de964e0c4cc6031657f47dd29": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions and the output aligns perfectly with the retrieval context. Great job!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the answer directly addresses the comparison between gradient boosting and neural networks, providing relevant information without any irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because every node in the retrieval contexts is irrelevant to the question. Node 1 states, \"The first document explains gradient\u2011boosting hyperparameters and bias\u2011variance trade\u2011offs, but it does not mention neural networks or any comparison between the two algorithms.\" Node 2 says, \"The second document discusses gradient\u2011boosting for ranking (LambdaMART) and does not address neural networks or the relative performance of the two methods.\" Node 3 notes, \"The third document focuses on gradient\u2011boosting classification with sigmoid outputs and again provides no comparison to neural networks.\" Node 4 adds, \"The fourth document describes SGD variants (Adagrad, RMSprop, Adam) used in neural\u2011network training, but it does not compare neural networks to gradient boosting or discuss data\u2011type considerations.\" Finally, Node 5 states, \"The fifth document outlines the basic gradient\u2011boosting regression algorithm, without any mention of neural networks or a comparative analysis.\" Since none of these nodes contain relevant information, the contextual precision remains at zero.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because none of the nodes in the retrieval context mention gradient boosting outperforming neural networks on tabular data or neural networks dominating on unstructured data, nor do they discuss the choice depending on data type, size, or problem specifics, making the expected sentence unsupported.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "7a3c3ec4c3c1eab4d9f031f84eb45ca94ff53d8f39ab54c9063eb9afed535656": [
+    {
+      "metric_name": "FaithfulnessMetric",
+      "score": null,
+      "reason": null,
+      "success": null,
+      "error": "Judge generation failed on all providers: Expecting ',' delimiter: line 40 column 6 (char 1475)"
+    },
+    {
+      "metric_name": "AnswerRelevancyMetric",
+      "score": null,
+      "reason": null,
+      "success": null,
+      "error": "Judge generation failed on all providers: None"
+    },
+    {
+      "metric_name": "ContextualPrecisionMetric",
+      "score": null,
+      "reason": null,
+      "success": null,
+      "error": "Judge generation failed on all providers: None"
+    },
+    {
+      "metric_name": "ContextualRecallMetric",
+      "score": null,
+      "reason": null,
+      "success": null,
+      "error": "Judge generation failed on all providers: None"
+    }
+  ],
+  "c85c119fda1bf4640d2d8167341eabbf6d357e67e49aac95bc142a7036ef9500": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.8888888888888888,
+      "reason": "The score is 0.89 because the answer largely addresses the interactions between feature scaling, gradient descent convergence, and regularization, but it also includes unrelated definitions, bibliographic references, and meta\u2011statements that slightly reduce overall relevance.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.0,
+      "reason": "The score is 0.00 because every node in the retrieval contexts is irrelevant, as shown by their reasons. For example, node 1 states \"The document 'Sequence to Sequence problems' does not mention feature scaling, gradient descent, regularization, or multicollinearity.\" Node 2 says \"The document 'A machine learning algorithm' is too generic and does not discuss the specific concepts needed for the expected output.\" Node 3 notes \"The document 'process used for supervised learning' does not address scaling, convergence, or regularization.\" Similar irrelevance is highlighted in each subsequent node, leaving no relevant nodes to rank higher, which results in a contextual precision of 0.00.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because none of the nodes in retrieval context discuss multicollinearity, loss surface, scaling, or regularization, so the expected output cannot be supported.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "a587896655ef79bdcf8ef8023990c28eb0ef81742e267bee9b422d56297258b7": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions and the output aligns perfectly with the retrieval context. Great job!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.0,
+      "reason": "The score is 0.00 because the output contains a statement about a limitation in generating an answer, which is irrelevant to explaining how feature scaling, gradient descent convergence, and regularization interact when training a linear regression model with highly correlated features.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8073412698412697,
+      "reason": "The score is 0.81 because the top\u2011ranked nodes include two irrelevant ones (node 3: \"The text only shows how to use scikit\u2011learn's LinearRegression and does not mention scaling, multicollinearity, or gradient descent convergence.\" and node 5: \"Like the third document, it only describes using scikit\u2011learn and offers no discussion of scaling or multicollinearity.\") that appear before several relevant nodes. These irrelevant nodes lower the precision, but most relevant nodes still occupy the highest ranks, keeping the score relatively high.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because all sentences in the expected output are fully supported by the retrieval context. Specifically, nodes 7 and 8 in retrieval context validate the claims about feature scaling improving convergence speed and stability, while nodes 9 and 10 in retrieval context confirm how L2 regularization handles multicollinearity by shrinking correlated weights jointly. Great job capturing all the key details!",
+      "success": true,
+      "error": null
+    }
+  ],
+  "331338d1aa14538af9a0a927681c40c8a30704cf07ec49b91c1ce8b6b07463a8": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions and the output aligns perfectly with the retrieval context. Great job!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.9375,
+      "reason": "The score is 0.94 because the answer largely addresses the requested chain of reasoning between bias-variance tradeoff, model capacity, and the choice of a simple linear model versus a deep neural network for a small dataset, but it includes an irrelevant mention of specific mitigation techniques (cross-entropy, \u03c1m) that are not part of the requested explanation, preventing a perfect score.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.5,
+      "reason": "The score is 0.50 because the only relevant node (node 2) is ranked second, while node 1 is ranked first but its reason \u2013 \"The phrase 'A machine learning algorithm' is too generic and does not provide specific information about bias, variance, or model capacity.\" \u2013 indicates it is irrelevant. Thus, one relevant node is not at the top of the list, preventing a higher precision, but the presence of the single relevant node at rank 2 keeps the score at 0.50.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.0,
+      "reason": "The score is 0.00 because none of the nodes in the retrieval context mention model capacity, bias\u2011variance tradeoff, or related concepts, so there is no support for the single sentence in the expected output.",
+      "success": false,
+      "error": null
+    }
+  ],
+  "1af946eebf4fe6455de37ab71c29f5b9c050034a7a5d763a592bcfdfb14dda5d": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the answer fully addresses the question, clearly explaining the chain of reasoning between bias-variance tradeoff, model capacity, and the choice between a simple linear model and a deep neural network for a small dataset, with no irrelevant statements.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.8845566050111503,
+      "reason": "The score is 0.88 because the irrelevant node at rank 3 \u2013 \"The text focuses on transfer learning and hyperparameter tuning for neural networks, which does not address the bias\u2011variance tradeoff or model capacity for a small dataset.\" \u2013 is correctly placed below most relevant nodes, yet a few relevant nodes appear after it, preventing a perfect score. This ranking reflects that the majority of relevant content is prioritized, but the presence of a single irrelevant node among the top results slightly lowers the contextual precision.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because every sentence in the expected output is fully supported by node 1 in the retrieval context, which discusses the bias\u2011variance tradeoff, high variance, high bias, linear regression, and overfitting for small datasets.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "cec57bfeb91fb86cb8e5a3a39d16b95c7984f20ff6c09212d8c5a059dd1df2a5": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions and the output aligns perfectly with the retrieval context. Great job!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.868421052631579,
+      "reason": "The score is 0.87 because the response introduces irrelevant details about ranking algorithms (LambdaMART) and metrics (AveP) that do not apply to the specific context of binary classification, along with unclear notation, which detracts from the directness of the answer.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.23824786324786326,
+      "reason": "The score is 0.24 because the relevant nodes (rank 4: \"True Positive Rate\", rank 8: \"Function used in the cost function to compute the loss\", rank 13: \"The process of reducing the average loss value\", rank 18: \"A method to help accelerate SGD\") are interspersed among many irrelevant nodes. For example, node 1\u2019s reason \"does not discuss loss functions, optimizers, or evaluation metrics\" and node 2\u2019s reason \"is unrelated to the alignment of loss, optimizer, and metric for imbalanced classification\" are ranked higher than the relevant nodes, lowering precision. The presence of these irrelevant nodes before the relevant ones keeps the contextual precision at its current level.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 1.0,
+      "reason": "The score is 1.00 because every sentence in the expected output is directly supported by nodes 1, 13, 14, and 21 in the retrieval context, covering loss functions, optimization, and statistical methods.",
+      "success": true,
+      "error": null
+    }
+  ],
+  "336934c532774ee2897fbbfc40474c6f7d6bdca680f3f086c36bbb7cfe3bc344": [
+    {
+      "metric_name": "Faithfulness",
+      "score": 1.0,
+      "reason": "The score is 1.00 because the actual output is perfectly faithful to the retrieval context, with no contradictions detected. Great job maintaining complete accuracy!",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Answer Relevancy",
+      "score": 0.0,
+      "reason": "The score is 0.00 because the output is a system error message that fails to address the technical question regarding loss functions, optimization, and evaluation metrics for imbalanced binary classification.",
+      "success": false,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Precision",
+      "score": 0.85425357470812,
+      "reason": "The score is 0.85 because the only irrelevant node is ranked second, discussing 'one versus rest' strategy for multiclass problems, which is not relevant to the specific alignment of loss, optimization, and metrics for binary imbalanced classification. All other nodes are relevant and ranked higher or lower appropriately, but the presence of this irrelevant node at a high rank prevents a perfect score.",
+      "success": true,
+      "error": null
+    },
+    {
+      "metric_name": "Contextual Recall",
+      "score": 0.3333333333333333,
+      "reason": "The score is 0.33 because while nodes in retrieval context (specifically node 1 and node 3) support the general concepts of majority class dominance and the use of precision/recall metrics, the specific solutions and critiques in the expected output\u2014such as focal loss, the misleading nature of accuracy for trivial predictors, AUC-PR, and the alignment of loss with real-world costs\u2014are not found in the provided context.",
+      "success": false,
+      "error": null
+    }
+  ]
+}

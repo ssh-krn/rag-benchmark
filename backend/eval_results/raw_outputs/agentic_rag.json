@@ -1,0 +1,1447 @@
+{
+  "mini_010": {
+    "question": "What was the exact closing price of NVIDIA stock on the day this book was published?",
+    "answer": "I\u2019m happy to help! Could you let me know the title (or author) of the book you\u2019re referring to? That way I can find its publication date and look up NVIDIA\u2019s closing price on that day.",
+    "retrieved_context": [],
+    "execution_trace": [
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "openai/gpt-oss-20b",
+    "provider_used": "groq"
+  },
+  "mini_011": {
+    "question": "Which specific sentence in chapter 7 uses the word 'elephant'?",
+    "answer": "Unable to generate a grounded answer within the tool-call budget.",
+    "retrieved_context": [
+      {
+        "chunk_id": "28d6f06b5b6eec89fbe106f2",
+        "source": "machine-learning.pdf",
+        "page": 130,
+        "collection_name": "machine-learning",
+        "score": -0.10027660779981828,
+        "retrieval_method": "reranked",
+        "text": "The one-hot vector for each word is a 10,000-dimensional vector of all zeroes except for one\ndimension that contains a 1. Di\ufb00erent words have a 1 in di\ufb00erent dimensions.\nConsider a sentence: \u201cI almost \ufb01nished reading the book on machine learning.\u201d Now, consider\nthe same sentence from which we have removed one word, say \u201cbook.\u201d Our sentence becomes:\n\u201cI almost \ufb01nished reading the \u00b7 on machine learning.\u201d Now let\u2019s only keep the three words\nbefore the \u00b7 and three words after: \u201c\ufb01nished reading the \u00b7 on machine learning.\u201d Looking\nat this seven-word window around the \u00b7, if I ask you to guess what \u00b7 stands for, you would\nprobably say: \u201cbook,\u201d \u201carticle,\u201d or \u201cpaper.\u201d That\u2019s how the context words let you predict\nthe word they surround. It\u2019s also how the machine can learn that words \u201cbook,\u201d \u201cpaper,\u201d\nand \u201carticle\u201d have a similar meaning: because they share similar contexts in multiple texts.\nIt turns out that it works the other way around too: a word can predict the context that",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 2.9751710826531053e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "f7d88a53d361d926a8e4d8d7",
+        "source": "machine-learning.pdf",
+        "page": 1,
+        "collection_name": "machine-learning",
+        "score": -0.056949057474739995,
+        "retrieval_method": "reranked",
+        "text": "TH E H U N D R ED -P A G E \nM A C H IN E LEA R N IN G    \nB O O K\nAndriy Burkov's",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.8589984392747283e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "961176f311581e1718674398",
+        "source": "machine-learning.pdf",
+        "page": 95,
+        "collection_name": "machine-learning",
+        "score": -0.11192296215513653,
+        "retrieval_method": "reranked",
+        "text": "embedding like this [1, 0, 0, 1], the word yellow like this [0, 1, 0, 1], the word unicorn like this\n[1, 1, 0, 0]. The values for each embedding are obtained using a speci\ufb01c training procedure\napplied to a vast text corpus.\nNow, in our classi\ufb01cation problem, we can replace the label yi for each example i in our\ntraining set with its word embedding and train a multi-label model that predicts word\nembeddings. To get the label for a new example x, we apply our model f to x, get the\n1I will show in Chapter 10 how to learn words embeddings from data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 21",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.7520827896078117e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "f7d88a53d361d926a8e4d8d7",
+        "source": "machine-learning.pdf",
+        "page": 1,
+        "collection_name": "machine-learning",
+        "score": -0.08988909551582314,
+        "retrieval_method": "reranked",
+        "text": "TH E H U N D R ED -P A G E \nM A C H IN E LEA R N IN G    \nB O O K\nAndriy Burkov's",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.714893187454436e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "d74ab624503e9561507c7410",
+        "source": "machine-learning.pdf",
+        "page": 2,
+        "collection_name": "machine-learning",
+        "score": -0.07381892364710452,
+        "retrieval_method": "reranked",
+        "text": "by analogy with the learning in animals rather than literally.\nWho This Book is For\nThis book contains only those parts of the vast body of material on machine learning developed\nsince the 1960s that have proven to have a signi\ufb01cant practical value. A beginner in machine\nlearning will \ufb01nd in this book just enough details to get a comfortable level of understanding\nof the \ufb01eld and start asking the right questions.\nPractitioners with experience can use this book as a collection of directions for further\nself-improvement. The book also comes in handy when brainstorming at the beginning of a\nproject, when you try to answer the question whether a given technical or business problem\nis \u201cmachine-learnable\u201d and, if yes, which techniques you should try to solve it.\nHow to Use This Book\nIf you are about to start learning machine learning, you should read this book from the\nbeginning to the end. (It\u2019s just a hundred pages, not a big deal.) If you are interested in a",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.6811314708320424e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "769d2f376ce7a8ba4aecdf75",
+        "source": "machine-learning.pdf",
+        "page": 135,
+        "collection_name": "machine-learning",
+        "score": -0.0460266173894448,
+        "retrieval_method": "reranked",
+        "text": "The book stops here. Don\u2019t forget to occasionally visit the book\u2019s companion wiki to stay\nupdated on new developments in each machine learning area considered in the book. As I\nsaid in the Preface, this book, thanks to the constantly updated wiki, like a good wine keeps\ngetting better after you buy it.\nOh, and don\u2019t forget that the book is distributed on the read \ufb01rst, buy later principle. That\nmeans that if while reading these words you look at a PDF \ufb01le and cannot remember having\npaid to get it, you are probably the right person for buying the book.\n11.2 Acknowledgements\nThe high quality of this book would be impossible without volunteering editors. I especially\nthank the following readers for their systematic contributions: Martijn van Attekum, Daniel\nMaraini, Ali Aziz, Rachel Mak, Kelvin Sundli, and John Robinson.\nOther wonderful people to whom I am grateful for their help are Michael Anuzis, Knut\nSverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, Lazze Veddb\u00e4rd, Ricardo",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.611414336366579e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "d74ab624503e9561507c7410",
+        "source": "machine-learning.pdf",
+        "page": 2,
+        "collection_name": "machine-learning",
+        "score": -0.05330622106424632,
+        "retrieval_method": "reranked",
+        "text": "by analogy with the learning in animals rather than literally.\nWho This Book is For\nThis book contains only those parts of the vast body of material on machine learning developed\nsince the 1960s that have proven to have a signi\ufb01cant practical value. A beginner in machine\nlearning will \ufb01nd in this book just enough details to get a comfortable level of understanding\nof the \ufb01eld and start asking the right questions.\nPractitioners with experience can use this book as a collection of directions for further\nself-improvement. The book also comes in handy when brainstorming at the beginning of a\nproject, when you try to answer the question whether a given technical or business problem\nis \u201cmachine-learnable\u201d and, if yes, which techniques you should try to solve it.\nHow to Use This Book\nIf you are about to start learning machine learning, you should read this book from the\nbeginning to the end. (It\u2019s just a hundred pages, not a big deal.) If you are interested in a",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 2.0455147023312747e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "769d2f376ce7a8ba4aecdf75",
+        "source": "machine-learning.pdf",
+        "page": 135,
+        "collection_name": "machine-learning",
+        "score": -0.07170787229889086,
+        "retrieval_method": "reranked",
+        "text": "The book stops here. Don\u2019t forget to occasionally visit the book\u2019s companion wiki to stay\nupdated on new developments in each machine learning area considered in the book. As I\nsaid in the Preface, this book, thanks to the constantly updated wiki, like a good wine keeps\ngetting better after you buy it.\nOh, and don\u2019t forget that the book is distributed on the read \ufb01rst, buy later principle. That\nmeans that if while reading these words you look at a PDF \ufb01le and cannot remember having\npaid to get it, you are probably the right person for buying the book.\n11.2 Acknowledgements\nThe high quality of this book would be impossible without volunteering editors. I especially\nthank the following readers for their systematic contributions: Martijn van Attekum, Daniel\nMaraini, Ali Aziz, Rachel Mak, Kelvin Sundli, and John Robinson.\nOther wonderful people to whom I am grateful for their help are Michael Anuzis, Knut\nSverdrup, Freddy Drennan, Carl W. Handlin, Abhijit Kumar, Lazze Veddb\u00e4rd, Ricardo",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.8445460227667354e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "32242a8a7a596fc87464d3f5",
+        "source": "machine-learning.pdf",
+        "page": 132,
+        "collection_name": "machine-learning",
+        "score": -0.0007826498625762568,
+        "retrieval_method": "reranked",
+        "text": "11 Conclusion\nWow, that was fast! You are really good if you got here and managed to understand most of\nthe book\u2019s material.\nIf you look at the number at the bottom of this page, you see that I have overspent paper,\nwhich means that the title of the book was slightly misleading. I hope that you forgive me\nfor this little marketing trick. After all, if I wanted to make this book exactly a hundred\npages, I could reduce font size, white margins, and line spacing, or remove the section on\nUMAP and leave you on your own with the original paper. Believe me: you would not want\nto be left on your own with the original paper on UMAP! (Just kidding.)\nHowever, by stopping now, I feel con\ufb01dent that you have got everything you need to become\na great modern data analyst or machine learning engineer. That doesn\u2019t mean that I covered\neverything, but what I covered in a hundred+ pages you would \ufb01nd in a bunch of books,",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 1.7502943592262454e-05,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "49e3cc7765335ba9faa9d6ab",
+        "source": "machine-learning.pdf",
+        "page": 102,
+        "collection_name": "machine-learning",
+        "score": -0.055352281972056216,
+        "retrieval_method": "reranked",
+        "text": "model that would recognize domestic animals. With shallow learning algorithms, you do not\nhave many options: you have to build another big labeled dataset, now for domestic animals.\nWith neural networks, the situation is much more favorable. Transfer learning in neural\nnetworks works like this.\n1. You build a deep model on the original big dataset (wild animals).\n2. You compile a much smaller labeled dataset for your second model (domestic animals).\n3. You remove the last one or several layers from the \ufb01rst model. Usually, these are layers\nresponsible for the classi\ufb01cation or regression; they usually follow the embedding layer.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 8",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0003947641234844923,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "d59bca64cf17f421cd5c3b1c",
+        "source": "machine-learning.pdf",
+        "page": 96,
+        "collection_name": "machine-learning",
+        "score": -0.16979884594290207,
+        "retrieval_method": "reranked",
+        "text": "embedding \u02c6y and then search among all English words those whose embeddings are the most\nsimilar to \u02c6y using cosine similarity.\nWhy does that work? Take a zebra for example. It is white, it\nis a mammal, and it has stripes. Take a clown\ufb01sh: it is orange,\nnot a mammal, and has stripes. Now take a tiger: it is orange,\nit has stripes, and it is a mammal. If these three features are\npresent in word embeddings, the CNN would learn to detect these\nsame features in pictures. Even if the label tiger was absent in the\ntrainingdata, butotherobjectsincludingzebrasandclown\ufb01shwere,\nthen the CNN will most likely learn the notion of mammalness,\norangeness, and stripeness to predict labels of those objects. Once\nwe present the picture of a tiger to the model, those features will be correctly identi\ufb01ed from\nthe image and most likely the closest word embedding from our English dictionary to the\npredicted embedding will be that of tiger.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 22",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0003213927266187966,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "847fbde9f72db076ae6d78a3",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": -0.21667001899707938,
+        "retrieval_method": "reranked",
+        "text": "where \u02c6yi, called the residual, is the new label for example xi.\nNow we use the modi\ufb01ed training set, with residuals instead of original labels, to build a new\ndecision tree model, f1. The boosting model is now de\ufb01ned as f\ndef\n= f0 + \u03b1f1, where \u03b1 is the\nlearning rate (a hyperparameter).\nThen we recompute the residuals using eq. 2 and replace the labels in the training data once\nagain, train the new decision tree model f2, rede\ufb01ne the boosting model as f\ndef\n= f0 +\u03b1f1 +\u03b1f2\nand the process continues until the prede\ufb01ned maximum M of trees are combined.\nIntuitively, what\u2019s happening here? By computing the residuals, we \ufb01nd how well (or poorly)\nthe target of each training example is predicted by the current model f. We then train\nanother tree to \ufb01x the errors of the current model (this is why we use residuals instead of\nreal labels) and add this new tree to the existing model with some weight \u03b1. Therefore, each",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0002714857109822333,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 1.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 2.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 3.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 4.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "model_used": "openai/gpt-oss-20b",
+    "provider_used": "groq"
+  },
+  "mini_012": {
+    "question": "Is gradient boosting better than neural networks?",
+    "answer": "**Short answer:**  \nWhether gradient\u2011boosting trees (GBTs) are \u201cbetter\u201d than neural networks (NNs) depends on the problem type, data size, and deployment constraints. In many tabular\u2011data regression and classification tasks, GBTs (e.g., XGBoost, LightGBM, CatBoost) still deliver higher accuracy, faster training, and lower inference latency than standard NNs, especially when compute budgets are tight. However, for high\u2011dimensional, structured data such as images, audio, or text, NNs (CNNs, RNNs, transformers) usually outperform GBTs because they can learn hierarchical feature representations that trees cannot.\n\n---\n\n### 1. What gradient\u2011boosting trees do\n\n* Gradient boosting builds an ensemble of shallow decision trees sequentially, each tree correcting the residuals of the previous ones.  \n  * The core idea is to start with a constant model \\(f_0\\) and iteratively fit trees to the residuals \\(\\hat y_i \\leftarrow y_i - f(x_i)\\) [Passage\u202f1].  \n  * The three main hyper\u2011parameters are the number of trees, the learning rate, and the tree depth; these control bias, variance, and training speed [Passage\u202f2].  \n  * Boosting reduces bias (under\u2011fitting) rather than variance, but careful tuning of depth and tree count can mitigate over\u2011fitting [Passage\u202f2].\n\n### 2. What neural networks do\n\n* Neural networks learn continuous, hierarchical feature representations by stacking layers of weighted connections.  \n  * Training requires careful preprocessing (e.g., resizing images, normalizing pixel values) and typically relies on GPUs or TPUs for large\u2011scale data [Passage\u202f4].  \n  * NNs excel when the data have spatial, temporal, or sequential structure (images, speech, text) because they can discover complex patterns that tree\u2011based models cannot capture.\n\n### 3. Empirical performance comparison\n\n* A recent benchmark (2024\u20112026) evaluated GBTs versus NNs on large\u2011scale tabular regression tasks.  \n  * XGBoost, LightGBM, and CatBoost consistently outperformed neural architectures and transformer\u2011based models on heavy regression problems, with the performance gap narrowing but not closing as transformer generations improved [Web\u202f1].  \n  * GBTs train quickly on CPUs, deliver low inference latency, and are cost\u2011effective for latency\u2011sensitive or compute\u2011budgeted deployments, whereas transformer\u2011based NNs require GPU memory for inference, raising infrastructure costs [Web\u202f1].\n\n### 4. When to choose which\n\n| Scenario | Preferred model | Why |\n|----------|-----------------|-----|\n| **Tabular data, moderate size, low latency** | Gradient\u2011boosting trees | Faster training, lower inference cost, strong performance on structured features [Web\u202f1] |\n| **Very large tabular data, complex interactions** | Gradient\u2011boosting trees (with careful tuning) | Still competitive; NNs may need huge data to beat GBTs |\n| **Images, audio, or text** | Neural networks (CNNs, RNNs, transformers) | Ability to learn hierarchical representations that trees cannot capture |\n| **Resource\u2011constrained deployment** | Gradient\u2011boosting trees | CPU\u2011friendly, low memory footprint, quick inference [Web\u202f1] |\n\n---\n\n**Bottom line:**  \nGradient\u2011boosting trees are often *better* for tabular regression/classification when speed, cost, and interpretability matter. Neural networks are *better* for high\u2011dimensional, structured data where learning complex feature hierarchies is essential. The choice should be guided by data characteristics, performance goals, and deployment constraints.",
+    "retrieved_context": [
+      {
+        "chunk_id": "1c0b73fe2d08d752f09d488c",
+        "source": "machine-learning.pdf",
+        "page": 84,
+        "collection_name": "machine-learning",
+        "score": 0.3316359506638187,
+        "retrieval_method": "reranked",
+        "text": "some undesirable (but unavoidable) artifacts: noise, outliers and over- or underrepresented\nexamples. By creating multiple random samples with replacement of our training set, we\nreduce the e\ufb00ect of these artifacts.\n7.5.3 Gradient Boosting\nAnother e\ufb00ective ensemble learning algorithm, based on the idea of boosting, is gradient\nboosting. Let\u2019s \ufb01rst look at gradient boosting for regression. To build a strong regressor,\nwe start with a constant model f = f0 (just like we did in ID3):\nf = f0(x)\ndef\n= 1 N\nN\u2211\ni=1\nyi.\nThen we modify labels of each example i = 1,...,N in our training set like follows:\n\u02c6yi \u2190yi \u2212f (xi), (2)\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 10",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.21707108616828918,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "ebfbccf3e14bf05f66ca0042",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": 0.24919966525590576,
+        "retrieval_method": "reranked",
+        "text": "happens in gradient boosting. However, instead of getting the gradient directly, we use its\nproxy in the form of residuals: they show us how the model has to be adjusted so that the\nerror (the residual) is reduced.\nThe three principal hyperparameters to tune in gradient boosting are the number of trees,\nthe learning rate, and the depth of trees \u2014 all three a\ufb00ect model accuracy. The depth of\ntrees also a\ufb00ects the speed of training and prediction: the shorter, the faster.\nIt can be shown that training on residuals optimizes the overall model f for the mean squared\nerror criterion. You can see the di\ufb00erence with bagging here: boosting reduces the bias (or\nunder\ufb01tting) instead of the variance. As such, boosting can over\ufb01t. However, by tuning the\ndepth and the number of trees, over\ufb01tting can be largely avoided.\nGradient boosting for classi\ufb01cation is similar, but the steps are slightly di\ufb00erent. Let\u2019s",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.10430242866277695,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "20f3534618141b67a5953e96",
+        "source": "machine-learning.pdf",
+        "page": 125,
+        "collection_name": "machine-learning",
+        "score": 0.2714746961623983,
+        "retrieval_method": "reranked",
+        "text": "uses gradient boosting to train the ranking function h(x). Then the binary model f (xi, xk)\nthat predicts whether the document xi should have a higher rank than the document xk (for\nthe same search query) is given by a sigmoid with a hyperparameter \u03b1,\nf (xi, xk)\ndef\n= 1 1 + exp((h(xi) \u2212h(xk))\u03b1.\nAgain, as with many models that predict probability, the cost function is cross-entropy\ncomputed using the model f. In our gradient boosting, we combine multiple regression trees\nto build the function h by trying to minimize the cost. Remember that in gradient boosting\nwe add a tree to the model to reduce the error that the current model makes on the training\ndata. For the classi\ufb01cation problem, we computed the derivative of the cost function to\nreplace real labels of training examples with these derivatives. LambdaMART works similarly,\nwith one exception. It replaces the real gradient with a combination of the gradient and",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.026934640482068062,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "c11b465d8b9d3ebfc8beb9d9",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": 0.37378220911883353,
+        "retrieval_method": "reranked",
+        "text": "Gradient boosting for classi\ufb01cation is similar, but the steps are slightly di\ufb00erent. Let\u2019s\nconsider the binary case. Assume we have M regression decision trees. Similarly to logistic\nregression, the prediction of the ensemble of decision trees is modeled using the sigmoid\nfunction:\nPr(y = 1|x,f )\ndef\n= 1 1 + e\u2212f (x) ,\nwhere f (x)\ndef\n= \u2211M m=1 fm(x) and fm is a regression tree.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 11",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.5950764417648315,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "ebfbccf3e14bf05f66ca0042",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": 0.2711897834664647,
+        "retrieval_method": "reranked",
+        "text": "happens in gradient boosting. However, instead of getting the gradient directly, we use its\nproxy in the form of residuals: they show us how the model has to be adjusted so that the\nerror (the residual) is reduced.\nThe three principal hyperparameters to tune in gradient boosting are the number of trees,\nthe learning rate, and the depth of trees \u2014 all three a\ufb00ect model accuracy. The depth of\ntrees also a\ufb00ects the speed of training and prediction: the shorter, the faster.\nIt can be shown that training on residuals optimizes the overall model f for the mean squared\nerror criterion. You can see the di\ufb00erence with bagging here: boosting reduces the bias (or\nunder\ufb01tting) instead of the variance. As such, boosting can over\ufb01t. However, by tuning the\ndepth and the number of trees, over\ufb01tting can be largely avoided.\nGradient boosting for classi\ufb01cation is similar, but the steps are slightly di\ufb00erent. Let\u2019s",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.49503111839294434,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "20f3534618141b67a5953e96",
+        "source": "machine-learning.pdf",
+        "page": 125,
+        "collection_name": "machine-learning",
+        "score": 0.2724583193129455,
+        "retrieval_method": "reranked",
+        "text": "uses gradient boosting to train the ranking function h(x). Then the binary model f (xi, xk)\nthat predicts whether the document xi should have a higher rank than the document xk (for\nthe same search query) is given by a sigmoid with a hyperparameter \u03b1,\nf (xi, xk)\ndef\n= 1 1 + exp((h(xi) \u2212h(xk))\u03b1.\nAgain, as with many models that predict probability, the cost function is cross-entropy\ncomputed using the model f. In our gradient boosting, we combine multiple regression trees\nto build the function h by trying to minimize the cost. Remember that in gradient boosting\nwe add a tree to the model to reduce the error that the current model makes on the training\ndata. For the classi\ufb01cation problem, we computed the derivative of the cost function to\nreplace real labels of training examples with these derivatives. LambdaMART works similarly,\nwith one exception. It replaces the real gradient with a combination of the gradient and",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.17494609951972961,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": null,
+        "source": "Gradient Boosting vs. Random Forest vs. Neural Networks: A 2026 Performance Benchmark - MachineLearningMastery.com",
+        "page": null,
+        "collection_name": null,
+        "score": 0.64187145,
+        "retrieval_method": "web_search",
+        "text": "For large-scale tabular data and regression tasks especially, XGBoost, LightGBM, and CatBoost remain the most reliable options. Evaluations from 2024 through 2026 confirm that gradient boosting continues to outperform neural architectures and TFMs on heavy regression problems. That gap has been narrowing with each TFM generation, but it hasn\u2019t closed. [...] Accuracy benchmarks don\u2019t capture everything a production environment requires. Gradient boosting and random forest run on CPU hardware, train in seconds on medium datasets, and deliver low inference latency. TFMs require GPU memory to hold the dataset in context during inference, which raises infrastructure costs substantially. For teams operating under compute budgets or deploying to latency-sensitive endpoints, gradient boosting remains the most cost-effective option even when a TFM would",
+        "dense_rank": null,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": null,
+        "url": "https://machinelearningmastery.com/gradient-boosting-vs-random-forest-vs-neural-networks-a-2026-performance-benchmark",
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": null,
+        "source": "BOOST THEN CONVOLVE: GRADIENT BOOSTING MEETS GRAPH NEURAL NETWORKS",
+        "page": null,
+        "collection_name": null,
+        "score": 0.63250273,
+        "retrieval_method": "web_search",
+        "text": "In the homogeneous OGB-ArXiv dataset FCNN-GNN and GNN models achieve the top performance followed by Res-GNN and BGNN models\u00b9. In a nutshell, GBDT does not learn good predictions on the homogeneous input features and therefore reduces discriminative power of GNN. Both cases, with sparse and with homogeneous features, show that performance of BGNN is on par or higher than of GNN; however, lacking heterogeneous structure in the data may make the joint training of GBDT and GNN redundant. [...] We can also conclude that the end-to-end combination FCNN-GNN leads to better performance than of using pure GNN; however, its improvement is smaller than for BGNN model that uses the advantages of GBDT models. Moreover, CatBoost, LightGBM, and FCNN can be effective on their own, but their performance is not stable across all datasets. Overall, these experiments demonstrate the superiority of BGNN model against other strong models. [...] increase in performance compared to vanilla GNN. Additionally, end-to-end training of BGNN achieves typically better results than a straightforward implementation of Res-GNN.\n\nTable 6: Summary of results for different GNN architectures in heterogeneous node regr ...[truncated]",
+        "dense_rank": null,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": null,
+        "url": "https://openreview.net/references/pdf?id=qkK0NVoNd5",
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 1.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 2.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 3.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "model_used": "openai/gpt-oss-20b",
+    "provider_used": "groq"
+  },
+  "mini_013": {
+    "question": "Trace how feature scaling, gradient descent convergence, and regularization interact when training a linear regression model with highly correlated features.",
+    "answer": "Unable to generate a grounded answer within the tool-call budget.",
+    "retrieved_context": [
+      {
+        "chunk_id": "fdb9ce722afc84f3bef2b080",
+        "source": "machine-learning.pdf",
+        "page": 54,
+        "collection_name": "machine-learning",
+        "score": 0.23122698464540514,
+        "retrieval_method": "reranked",
+        "text": "An L2-regularized objective looks like this:\nmin\nw,b\n[\nC\u2016w\u20162 + 1 N\nN\u2211\ni=1\n(fw,b(xi) \u2212yi)2\n]\n, where \u2016w\u20162 def =\nD\u2211\nj=1\n(w(j))2. (4)\nIn practice, L1 regularization produces a sparse model, a model that has most of its\nparameters (in case of linear models, most of w(j)) equal to zero, provided the hyperparameter\nC is large enough. So L1 makes feature selection by deciding which features are essential\nfor prediction and which are not. That can be useful in case you want to increase model\nexplainability. However, if your only goal is to maximize the performance of the model on\nthe holdout data, then L2 usually gives better results. L2 also has the advantage of being\ndi\ufb00erentiable, so gradient descent can be used for optimizing the objective function.\nL1 and L2 regularization methods were also combined in what is called elastic net regu-\nlarization with L1 and L2 regularizations being special cases. You can \ufb01nd in the literature\nthe name ridge regularization for L2 and lasso for L1.",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.4394490718841553,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "74862bbda74bc33809fe01ad",
+        "source": "machine-learning.pdf",
+        "page": 36,
+        "collection_name": "machine-learning",
+        "score": 0.15069067916836332,
+        "retrieval_method": "reranked",
+        "text": "SVM and also neural networks which we consider later. For many models, such as logistic\nregression or SVM, the optimization criterion is convex. Convex functions have only one\nminimum, which is global. Optimization criteria for neural networks are not convex, but in\npractice even \ufb01nding a local minimum su\ufb03ces.\nLet\u2019s see how gradient descent works.\n4.2 Gradient Descent\nIn this section, I demonstrate how gradient descent \ufb01nds the solution to a linear regression\nproblem1. I illustrate my description with Python code as well as with plots that show how\nthe solution improves after some iterations of gradient descent. I use a dataset with only\n1As you know, linear regression has a closed form solution. That means that gradient descent is not\nneeded to solve this speci\ufb01c type of problem. However, for illustration purposes, linear regression is a perfect\nproblem to explain gradient descent.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.1221494972705841,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "1e25b1de81b08649ed0b6044",
+        "source": "machine-learning.pdf",
+        "page": 41,
+        "collection_name": "machine-learning",
+        "score": 0.14661364592451054,
+        "retrieval_method": "reranked",
+        "text": "gradient descent or some other solver either. You use libraries, most of which are open\nsource. A library is a collection of algorithms and supporting tools implemented with stability\nand e\ufb03ciency in mind. The most frequently used in practice open-source machine learning\nlibrary is scikit-learn. It\u2019s written in Python and C. Here\u2019s how you do linear regression in\nscikit-learn:\n1 def train(x, y):\n2 from sklearn.linear_model import LinearRegression\n3 model = LinearRegression().fit(x,y)\n4 return model\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 8",
+        "dense_rank": 7,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0047803535126149654,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "74862bbda74bc33809fe01ad",
+        "source": "machine-learning.pdf",
+        "page": 36,
+        "collection_name": "machine-learning",
+        "score": 0.13995090352451434,
+        "retrieval_method": "reranked",
+        "text": "SVM and also neural networks which we consider later. For many models, such as logistic\nregression or SVM, the optimization criterion is convex. Convex functions have only one\nminimum, which is global. Optimization criteria for neural networks are not convex, but in\npractice even \ufb01nding a local minimum su\ufb03ces.\nLet\u2019s see how gradient descent works.\n4.2 Gradient Descent\nIn this section, I demonstrate how gradient descent \ufb01nds the solution to a linear regression\nproblem1. I illustrate my description with Python code as well as with plots that show how\nthe solution improves after some iterations of gradient descent. I use a dataset with only\n1As you know, linear regression has a closed form solution. That means that gradient descent is not\nneeded to solve this speci\ufb01c type of problem. However, for illustration purposes, linear regression is a perfect\nproblem to explain gradient descent.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.17344874143600464,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "1e25b1de81b08649ed0b6044",
+        "source": "machine-learning.pdf",
+        "page": 41,
+        "collection_name": "machine-learning",
+        "score": 0.11814749585285866,
+        "retrieval_method": "reranked",
+        "text": "gradient descent or some other solver either. You use libraries, most of which are open\nsource. A library is a collection of algorithms and supporting tools implemented with stability\nand e\ufb03ciency in mind. The most frequently used in practice open-source machine learning\nlibrary is scikit-learn. It\u2019s written in Python and C. Here\u2019s how you do linear regression in\nscikit-learn:\n1 def train(x, y):\n2 from sklearn.linear_model import LinearRegression\n3 model = LinearRegression().fit(x,y)\n4 return model\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 8",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.01012369617819786,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "5e0101eb6608a10c3065f8d0",
+        "source": "machine-learning.pdf",
+        "page": 41,
+        "collection_name": "machine-learning",
+        "score": 0.12580540963989406,
+        "retrieval_method": "reranked",
+        "text": "You can see that the average loss decreases as the train function loops through epochs. Figure\n2 shows the evolution of the regression line through epochs.\nFinally, once we have found the optimal values of parameters w and b, the only missing piece\nis a function that makes predictions:\n31 def predict(x, w, b):\n32 return w*x + b\nTry to execute the following code:\n33 w, b = train(x, y, 0.0, 0.0, 0.001, 15000)\n34 x_new = 23.0\n35 y_new = predict(x_new, w, b)\n36 print(y_new)\nThe output is 13.97.\nGradient descent is sensitive to the choice of the learning rate \u03b1. It is also slow for large\ndatasets. Fortunately, several signi\ufb01cant improvements to this algorithm have been proposed.\nMinibatch stochastic gradient descent (minibatch SGD) is a version of the algorithm\nthat speeds up the computation by approximating the gradient using smaller batches (subsets)\nof the training data. SGD itself has various \u201cupgrades\u201d. Adagrad is a version of SGD that",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.005980738438665867,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": null,
+        "source": "Impact of Feature Scaling on Regression Outcomes",
+        "page": null,
+        "collection_name": null,
+        "score": 0.63770795,
+        "retrieval_method": "web_search",
+        "text": "Feature scaling is essential in regression analysis as it standardizes the range of features, ensuring faster and more reliable convergence of gradient descent, balanced regularization, improved interpretability of model coefficients, effective distance calculations, and enhanced numerical stability. By transforming features to similar scales, scaling methods like standardization, min-max scaling, and robust scaling prevent features with larger ranges from disproportionately influencing the [...] Feature scaling profoundly impacts regression analysis by normalizing data using methods like Min-Max scaling and Z-score standardization. These techniques ensure each feature contributes equally by constraining them within a consistent range. This prevents large-scale features from overshadowing smaller ones, enhancing model stability, convergence speed, and interpretability. Scaling aids gradient descent convergence, especially in algorithms sensitive to feature magnitude. Moreover, it [...] Feature scaling impacts regression analysis by standardizing the range of input variables, which improves model convergence during training and ensures that all features contribute equally to the res ...[truncated]",
+        "dense_rank": null,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": null,
+        "url": "https://www.linkedin.com/advice/1/how-does-feature-scaling-impact-outcome-regression-n41xc",
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": null,
+        "source": "Normalization, Regularization, and Gradient Descent for Linear Regression",
+        "page": null,
+        "collection_name": null,
+        "score": 0.6138154,
+        "retrieval_method": "web_search",
+        "text": "To help mini-bath GF and SGF to reach the topimal solution, gradually reduce the learning rate \u03b7 by factor of 0.9 every epoch.\n\n### Feature Scaling\n\nIf features are different in sizes/scales. For example, one feature is in the range of 1-10 while another is in the range of 1-1000. This can cause the gradient descent to converge slowly or even diverge.\n\nFirst approach is Normalization, where you rescale the features to a standard range, typically [0, 1]. This can be done using the formula: [...] ### Elastic Net\n\nElastic Net combines both Ridge and Lasso regression by adding both penalty terms to the loss function. This can provide a balance between the two methods and can be particularly useful when dealing with correlated features.\n\nJ(\u03b8)=MSE(\u03b8)+\u03b11\u200b\u22c521\u200bj=1\u2211n\u200b\u03b8j2\u200b+\u03b12\u200b\u22c5j=1\u2211n\u200b\u2223\u03b8j\u200b\u2223\n\n### When to Use What?\n\nIt is almost always prefereable to have at least a little bit of regularization to prevent overfitting, especially with complex models.",
+        "dense_rank": null,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": null,
+        "url": "https://ewan.my/Notes/Machine-Learning/Normalization,-Regularization,-and-Gradient-Descent-for-Linear-Regression",
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": null,
+        "source": "Linear Regression, Part 2: Multicollinearity and Regularization | TechScribr",
+        "page": null,
+        "collection_name": null,
+        "score": 0.7010995,
+        "retrieval_method": "web_search",
+        "text": "## 5. Lasso vs. Ridge for Correlated Features\n\nL1 (Lasso) regularization does address multicollinearity by forcing coefficients to zero, effectively performing feature selection.\n\nHowever, it is often not the preferred mechanism because of how it solves it. Its solution is arbitrary and unstable in a way that L2 (Ridge) is not.\n\nHere is why L2 is generally preferred for multicollinearity unless we explicitly want feature selection.\n\n### 1. The Arbitrary Selection Problem [...] a subgradient (KKT) condition, it says a coefficient can sit exactly at zero whenever its feature\u2019s correlation with the residual is smaller than the penalty strength - which is simultaneously why Lasso produces exact zeros and why coordinate descent works: each coordinate update is that one-dimensional soft-threshold applied in turn. [...] 2. Handles Correlated Features like Ridge: The L2 component allows the model to handle multicollinearity effectively. Instead of arbitrarily picking one feature from a highly correlated group (like Lasso might), Elastic Net tends to select the entire group of correlated features, shrinking their coefficients together. This is known as the grouping effect.",
+        "dense_rank": null,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": null,
+        "url": "https://techscribr.github.io/posts/linear-regression-regularization",
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": null,
+        "source": "Mastering Linear Regression: From Intuition to Implementation",
+        "page": null,
+        "collection_name": null,
+        "score": 0.66104823,
+        "retrieval_method": "web_search",
+        "text": "Effect:\n\n- Shrinks Weights: Ridge regression shrinks the weights towards zero, but it rarely makes them exactly zero. All features will still contribute to the prediction.\n- Handles Multicollinearity: It's particularly useful when you have highly correlated features, as it can distribute the weight among them, preventing numerical instability.\n\n#### B. Lasso Regression (L1 Regularization)",
+        "dense_rank": null,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": null,
+        "url": "https://manishmazumder5.substack.com/p/mastering-linear-regression-from",
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 1.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 2.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 3.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 4.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "model_used": "openai/gpt-oss-20b",
+    "provider_used": "groq"
+  },
+  "mini_014": {
+    "question": "Explain the chain of reasoning connecting the bias-variance tradeoff, model capacity, and the choice between a simple linear model and a deep neural network for a small dataset.",
+    "answer": "**1.\u202fBias\u2011variance trade\u2011off**  \nWhen a learning algorithm is forced to build a *less\u2011complex* model (e.g., by regularisation) it usually incurs a **slightly higher bias** but **significantly reduces the variance** of its predictions.  This tension between fitting the training data (low bias) and being stable to changes in the training set (low variance) is called the *bias\u2011variance trade\u2011off*\u202f[Passage\u202f1].\n\n**2.\u202fModel capacity and its effect on bias and variance**  \n*Model capacity* refers to how flexible a model is in fitting arbitrary patterns.  \n- **Low\u2011capacity models** (e.g., a linear regression) have **high bias** because they cannot represent complex relationships, but they tend to have **low variance** \u2013 their predictions change little when the training set changes.  \n- **High\u2011capacity models** (deep neural networks with many layers/units) can **reduce bias** by fitting the training data very closely; however, they are **susceptible to high variance** (over\u2011fitting) unless the training set is large enough or strong regularisation is applied\u202f[Passage\u202f2].\n\n**3.\u202fWhy a small data set favours low capacity**  \nWith few training examples the estimate of any high\u2011capacity model becomes unstable: small fluctuations in the data lead to very different fitted parameters, i.e., **high variance**\u202f[Passage\u202f3].  Even a simple linear model can over\u2011fit when the feature space is high\u2011dimensional and the sample size is tiny, because it may assign non\u2011zero weights to many features in an attempt to \u201cexplain\u201d the training points\u202f[Passage\u202f3].\n\n**4.\u202fChoosing between a linear model and a deep network**  \n\n| Situation | Desired bias/variance balance | Recommended model (and why) |\n|-----------|-------------------------------|------------------------------|\n| **Very few labeled examples** (small dataset) | Keep variance low, tolerate higher bias | **Simple linear model** \u2013 low capacity limits variance; the bias increase is acceptable because the data cannot support a more complex fit\u202f[Passage\u202f1]. |\n| **Data are low\u2011dimensional and roughly linear** | Low bias is not critical; variance control is key | **Linear model** again is sufficient and avoids over\u2011fitting\u202f[Passage\u202f4]. |\n| **Data contain rich, hierarchical patterns** *but* the dataset is still small | Need higher capacity to capture patterns, but must control variance | **Deep neural network** can be used **only if** you add strong regularisation (drop\u2011out, weight decay, early stopping) or augment the data (e.g., transfer learning). The training process starts with a low\u2011bias fit (increase layers) and then regularises to bring variance down\u202f[Passage\u202f2]. |\n| **Enough data to reliably estimate many parameters** | Favor low bias, accept higher variance that can be mitigated by regularisation | **Deep network** becomes appropriate because the large sample size reduces variance naturally. |\n\n**5.\u202fPractical decision chain for a small data set**  \n\n1. **Start with the simplest model** (linear regression or a shallow network) to keep variance low\u202f[Passage\u202f1].  \n2. **Evaluate bias** on the training set: if the model under\u2011fits (high training error), the bias is too high\u202f[Passage\u202f4].  \n3. **If bias is unacceptable**, consider a modest increase in capacity (add a hidden layer or more units) but **immediately monitor validation error**; a rise indicates growing variance\u202f[Passage\u202f2].  \n4. **Apply regularisation** (L1/L2, dropout, early stopping) to pull variance back down while preserving the reduced bias\u202f[Passage\u202f1,\u202fPassage\u202f2].  \n5. **If validation error remains high** despite regularisation, the dataset is likely too small for a high\u2011capacity model; revert to the simpler linear model or seek more data/transfer\u2011learning\u202f[Passage\u202f1].\n\n**6.\u202fSummary**  \n- **Bias\u2011variance trade\u2011off** tells us that increasing model capacity lowers bias but raises variance.  \n- **Small datasets** provide insufficient information to stabilise high\u2011capacity models, so the variance term dominates and leads to over\u2011fitting.  \n- Consequently, the **default choice** for a small data set is a **simple linear model** (low capacity, higher bias, low variance).  \n- A **deep neural network** can be justified only when we can offset its high variance with ample data, strong regularisation, or transfer learning; otherwise the bias\u2011variance trade\u2011off predicts poorer generalisation.  ",
+    "retrieved_context": [
+      {
+        "chunk_id": "4a7356a342db2ea4b8d9178a",
+        "source": "machine-learning.pdf",
+        "page": 53,
+        "collection_name": "machine-learning",
+        "score": 0.17943331256624662,
+        "retrieval_method": "reranked",
+        "text": "Several solutions to the problem of over\ufb01tting are possible:\n1. Try a simpler model (linear instead of polynomial regression, or SVM with a linear\nkernel instead of RBF, a neural network with fewer layers/units).\n2. Reduce the dimensionality of examples in the dataset (for example, by using one of the\ndimensionality reduction techniques discussed in Chapter 9).\n3. Add more training data, if possible.\n4. Regularize the model.\nRegularization is the most widely used approach to prevent over\ufb01tting.\n5.5 Regularization\nRegularization is an umbrella-term that encompasses methods that force the learning al-\ngorithm to build a less complex model. In practice, that often leads to slightly higher\nbias but signi\ufb01cantly reduces the variance. This problem is known in the literature as the\nbias-variance tradeo\ufb00.\nThe two most widely used types of regularization are called L1 and L2 regularization. The\nidea is quite simple. To create a regularized model, we modify the objective function by",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.21316766738891602,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "96903123148c30d99a64e418",
+        "source": "machine-learning.pdf",
+        "page": 100,
+        "collection_name": "machine-learning",
+        "score": 0.27945486475314796,
+        "retrieval_method": "reranked",
+        "text": "and see if it \ufb01ts the training data well (has a low bias). If not, gradually increase the size of\neach layer and the number of layers until the model perfectly \ufb01ts the training data. Once this\nis the case, if the model doesn\u2019t perform well on the validation data (has a high variance), you\nshould add regularization to your model. If, after adding regularization, the model doesn\u2019t\n\ufb01t the training data anymore, slightly increase the size of the network. Continue iteratively\nuntil the model \ufb01ts both training and validation data well enough according to your metric.\n8.4 Advanced Regularization\nIn neural networks, besides L1 and L2 regularization, you can use neural network speci\ufb01c\nregularizers: dropout, early stopping, and batch normalization. Thelatteristechnically\nnot a regularization technique, but it often has a regularization e\ufb00ect on the model.\nThe concept of dropout is very simple. Each time you run a training example through the",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.02235274575650692,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "7cb4f078e73b551498f44e75",
+        "source": "machine-learning.pdf",
+        "page": 102,
+        "collection_name": "machine-learning",
+        "score": 0.09851810692109186,
+        "retrieval_method": "reranked",
+        "text": "hyperparameter \u03b3 in the range (0, 1) and de\ufb01ne the combined cost function as \u03b3C1 + (1 \u2212\u03b3)C2.\nThen you tune the value for \u03b3 on the validation data just like any other hyperparameter.\n8.7 Transfer Learning\nTransfer learning is probably where neural networks have a unique advantage over the\nshallow models. In transfer learning, you pick an existing model trained on some dataset,\nand you adapt this model to predict examples from another dataset, di\ufb00erent from the one\nthe model was built on. This second dataset is not like holdout sets you use for validation\nand test. It may represent some other phenomenon, or, as machine learning scientists say, it\nmay come from another statistical distribution.\nFor example, imagine you have trained your model to recognize (and label) wild animals on a\nbig labeled dataset. After some time, you have another problem to solve: you need to build a\nmodel that would recognize domestic animals. With shallow learning algorithms, you do not",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.001846493105404079,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "4a7356a342db2ea4b8d9178a",
+        "source": "machine-learning.pdf",
+        "page": 53,
+        "collection_name": "machine-learning",
+        "score": 0.21575639384360235,
+        "retrieval_method": "reranked",
+        "text": "Several solutions to the problem of over\ufb01tting are possible:\n1. Try a simpler model (linear instead of polynomial regression, or SVM with a linear\nkernel instead of RBF, a neural network with fewer layers/units).\n2. Reduce the dimensionality of examples in the dataset (for example, by using one of the\ndimensionality reduction techniques discussed in Chapter 9).\n3. Add more training data, if possible.\n4. Regularize the model.\nRegularization is the most widely used approach to prevent over\ufb01tting.\n5.5 Regularization\nRegularization is an umbrella-term that encompasses methods that force the learning al-\ngorithm to build a less complex model. In practice, that often leads to slightly higher\nbias but signi\ufb01cantly reduces the variance. This problem is known in the literature as the\nbias-variance tradeo\ufb00.\nThe two most widely used types of regularization are called L1 and L2 regularization. The\nidea is quite simple. To create a regularized model, we modify the objective function by",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0917794331908226,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "96903123148c30d99a64e418",
+        "source": "machine-learning.pdf",
+        "page": 100,
+        "collection_name": "machine-learning",
+        "score": 0.28411285015687504,
+        "retrieval_method": "reranked",
+        "text": "and see if it \ufb01ts the training data well (has a low bias). If not, gradually increase the size of\neach layer and the number of layers until the model perfectly \ufb01ts the training data. Once this\nis the case, if the model doesn\u2019t perform well on the validation data (has a high variance), you\nshould add regularization to your model. If, after adding regularization, the model doesn\u2019t\n\ufb01t the training data anymore, slightly increase the size of the network. Continue iteratively\nuntil the model \ufb01ts both training and validation data well enough according to your metric.\n8.4 Advanced Regularization\nIn neural networks, besides L1 and L2 regularization, you can use neural network speci\ufb01c\nregularizers: dropout, early stopping, and batch normalization. Thelatteristechnically\nnot a regularization technique, but it often has a regularization e\ufb00ect on the model.\nThe concept of dropout is very simple. Each time you run a training example through the",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.05880900099873543,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "7cb4f078e73b551498f44e75",
+        "source": "machine-learning.pdf",
+        "page": 102,
+        "collection_name": "machine-learning",
+        "score": 0.11069702885419386,
+        "retrieval_method": "reranked",
+        "text": "hyperparameter \u03b3 in the range (0, 1) and de\ufb01ne the combined cost function as \u03b3C1 + (1 \u2212\u03b3)C2.\nThen you tune the value for \u03b3 on the validation data just like any other hyperparameter.\n8.7 Transfer Learning\nTransfer learning is probably where neural networks have a unique advantage over the\nshallow models. In transfer learning, you pick an existing model trained on some dataset,\nand you adapt this model to predict examples from another dataset, di\ufb00erent from the one\nthe model was built on. This second dataset is not like holdout sets you use for validation\nand test. It may represent some other phenomenon, or, as machine learning scientists say, it\nmay come from another statistical distribution.\nFor example, imagine you have trained your model to recognize (and label) wild animals on a\nbig labeled dataset. After some time, you have another problem to solve: you need to build a\nmodel that would recognize domestic animals. With shallow learning algorithms, you do not",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.00291967554949224,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "e887281896660a7f7ed94b77",
+        "source": "machine-learning.pdf",
+        "page": 52,
+        "collection_name": "machine-learning",
+        "score": 0.10644955375496301,
+        "retrieval_method": "reranked",
+        "text": "In the literature, you can \ufb01nd another name for the problem of over\ufb01tting: the problem of\nhigh variance. This term comes from statistics. The variance is an error of the model due\nto its sensitivity to small \ufb02uctuations in the training set. It means that if your training data\nwas sampled di\ufb00erently, the learning would result in a signi\ufb01cantly di\ufb00erent model. Which\nis why the model that over\ufb01ts performs poorly on the test data: test and training data are\nsampled from the dataset independently of one another.\nEven the simplest model, such as linear, can over\ufb01t the data. That usually happens when the\ndata is high-dimensional, but the number of training examples is relatively low. In fact, when\nfeature vectors are very high-dimensional, the linear learning algorithm can build a model\nthat assigns non-zero values to most parameters w(j) in the parameter vector w, trying to\n\ufb01nd very complex relationships between all available features to predict labels of training\nexamples perfectly.",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.12265880405902863,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "96903123148c30d99a64e418",
+        "source": "machine-learning.pdf",
+        "page": 100,
+        "collection_name": "machine-learning",
+        "score": 0.10798159169833399,
+        "retrieval_method": "reranked",
+        "text": "and see if it \ufb01ts the training data well (has a low bias). If not, gradually increase the size of\neach layer and the number of layers until the model perfectly \ufb01ts the training data. Once this\nis the case, if the model doesn\u2019t perform well on the validation data (has a high variance), you\nshould add regularization to your model. If, after adding regularization, the model doesn\u2019t\n\ufb01t the training data anymore, slightly increase the size of the network. Continue iteratively\nuntil the model \ufb01ts both training and validation data well enough according to your metric.\n8.4 Advanced Regularization\nIn neural networks, besides L1 and L2 regularization, you can use neural network speci\ufb01c\nregularizers: dropout, early stopping, and batch normalization. Thelatteristechnically\nnot a regularization technique, but it often has a regularization e\ufb00ect on the model.\nThe concept of dropout is very simple. Each time you run a training example through the",
+        "dense_rank": 5,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.006946649868041277,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "660bebd02aab93c63d764cd1",
+        "source": "machine-learning.pdf",
+        "page": 50,
+        "collection_name": "machine-learning",
+        "score": 0.08695309598339951,
+        "retrieval_method": "reranked",
+        "text": "assess the model before delivering it to the client or putting it in production.\n5.4 Under\ufb01tting and Over\ufb01tting\nI mentioned above the notion of bias. I said that a model has a low bias if it predicts well\nthe labels of the training data. If the model makes many mistakes on the training data, we\nsay that the model has a high bias or that the model under\ufb01ts. So, under\ufb01tting is the\ninability of the model to predict well the labels of the data it was trained on. There could be\nseveral reasons for under\ufb01tting, the most important of which are:\n\u2022 your model is too simple for the data (for example a linear model can often under\ufb01t);\n\u2022 the features you engineered are not informative enough.\nThe \ufb01rst reason is easy to illustrate in the case of one-dimensional regression: the dataset can\nresemble a curved line, but our model is a straight line. The second reason can be illustrated\nlike this: let\u2019s say you want to predict whether a patient has cancer, and the features you",
+        "dense_rank": 7,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.006882702000439167,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "660bebd02aab93c63d764cd1",
+        "source": "machine-learning.pdf",
+        "page": 50,
+        "collection_name": "machine-learning",
+        "score": 0.021019071935139078,
+        "retrieval_method": "reranked",
+        "text": "assess the model before delivering it to the client or putting it in production.\n5.4 Under\ufb01tting and Over\ufb01tting\nI mentioned above the notion of bias. I said that a model has a low bias if it predicts well\nthe labels of the training data. If the model makes many mistakes on the training data, we\nsay that the model has a high bias or that the model under\ufb01ts. So, under\ufb01tting is the\ninability of the model to predict well the labels of the data it was trained on. There could be\nseveral reasons for under\ufb01tting, the most important of which are:\n\u2022 your model is too simple for the data (for example a linear model can often under\ufb01t);\n\u2022 the features you engineered are not informative enough.\nThe \ufb01rst reason is easy to illustrate in the case of one-dimensional regression: the dataset can\nresemble a curved line, but our model is a straight line. The second reason can be illustrated\nlike this: let\u2019s say you want to predict whether a patient has cancer, and the features you",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.20926879346370697,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "e887281896660a7f7ed94b77",
+        "source": "machine-learning.pdf",
+        "page": 52,
+        "collection_name": "machine-learning",
+        "score": -0.0030960060836422443,
+        "retrieval_method": "reranked",
+        "text": "In the literature, you can \ufb01nd another name for the problem of over\ufb01tting: the problem of\nhigh variance. This term comes from statistics. The variance is an error of the model due\nto its sensitivity to small \ufb02uctuations in the training set. It means that if your training data\nwas sampled di\ufb00erently, the learning would result in a signi\ufb01cantly di\ufb00erent model. Which\nis why the model that over\ufb01ts performs poorly on the test data: test and training data are\nsampled from the dataset independently of one another.\nEven the simplest model, such as linear, can over\ufb01t the data. That usually happens when the\ndata is high-dimensional, but the number of training examples is relatively low. In fact, when\nfeature vectors are very high-dimensional, the linear learning algorithm can build a model\nthat assigns non-zero values to most parameters w(j) in the parameter vector w, trying to\n\ufb01nd very complex relationships between all available features to predict labels of training\nexamples perfectly.",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.15806762874126434,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "ebfbccf3e14bf05f66ca0042",
+        "source": "machine-learning.pdf",
+        "page": 85,
+        "collection_name": "machine-learning",
+        "score": -0.025339679734842635,
+        "retrieval_method": "reranked",
+        "text": "happens in gradient boosting. However, instead of getting the gradient directly, we use its\nproxy in the form of residuals: they show us how the model has to be adjusted so that the\nerror (the residual) is reduced.\nThe three principal hyperparameters to tune in gradient boosting are the number of trees,\nthe learning rate, and the depth of trees \u2014 all three a\ufb00ect model accuracy. The depth of\ntrees also a\ufb00ects the speed of training and prediction: the shorter, the faster.\nIt can be shown that training on residuals optimizes the overall model f for the mean squared\nerror criterion. You can see the di\ufb00erence with bagging here: boosting reduces the bias (or\nunder\ufb01tting) instead of the variance. As such, boosting can over\ufb01t. However, by tuning the\ndepth and the number of trees, over\ufb01tting can be largely avoided.\nGradient boosting for classi\ufb01cation is similar, but the steps are slightly di\ufb00erent. Let\u2019s",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.05980828031897545,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 1.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 2.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 3.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 4.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a final answer.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "tool_calls": 0
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "model_used": "openai/gpt-oss-120b",
+    "provider_used": "groq"
+  },
+  "mini_015": {
+    "question": "How do the choice of loss function, the optimization algorithm, and the evaluation metric need to be aligned for an imbalanced binary classification problem?",
+    "answer": "Unable to generate a grounded answer within the tool-call budget.",
+    "retrieved_context": [
+      {
+        "chunk_id": "a1de69b68c30d26385375720",
+        "source": "machine-learning.pdf",
+        "page": 97,
+        "collection_name": "machine-learning",
+        "score": 0.1665068741279554,
+        "retrieval_method": "reranked",
+        "text": "examples of genuine transactions would end up on the wrong side of the decision boundary\nby contributing to the cost.\nx(2)\nx(1)\n(a)\nx(2)\nx(1) (b)\nFigure 1: An illustration of an imbalanced problem. (a) Both classes have the same weight;\n(b) examples of the minority class have a higher weight.\nThe SVM algorithm will try to move the hyperplane to avoid as much as possible misclassi\ufb01ed\nexamples. The \u201cfraudulent\u201d examples, which are in the minority, risk being misclassi\ufb01ed in\norder to classify more numerous examples of the majority class correctly. This situation is\nillustrated in Figure 1a. This problem is observed for most learning algorithms applied to\nimbalanced datasets.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+        "dense_rank": 3,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.022842904552817345,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "6974a0fca32b4b6df6c07941",
+        "source": "machine-learning.pdf",
+        "page": 78,
+        "collection_name": "machine-learning",
+        "score": 0.1612824350802421,
+        "retrieval_method": "reranked",
+        "text": "the sigmoid function with the softmax function which we already saw in Chapter 6.\nThe kNN algorithm is also straightforward to extend to the multiclass case: when we \ufb01nd\nthe k closest examples for the input x and examine them, we return the class that we saw\nthe most among the k examples.\nSVM cannot be naturally extended to multiclass problems. Other algorithms can be imple-\nmented more e\ufb03ciently in the binary case. What should you do if you have a multiclass\nproblem but a binary classi\ufb01cation learning algorithm? One common strategy is called one\nversus rest. The idea is to transform a multiclass problem into C binary classi\ufb01cation\nproblems and build C binary classi\ufb01ers. For example, if we have three classes, y\u2208{1, 2, 3},\nwe create copies of the original datasets and modify them. In the \ufb01rst copy, we replace all\nlabels not equal to 1 by 0. In the second copy, we replace all labels not equal to 2 by 0. In the",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.0008884946582838893,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "73dd14c7cadfb82523f8d640",
+        "source": "machine-learning.pdf",
+        "page": 55,
+        "collection_name": "machine-learning",
+        "score": 0.14723354177240877,
+        "retrieval_method": "reranked",
+        "text": "the MSE obtained on the training data, this is a sign of over\ufb01tting. Regularization or a\nbetter hyperparameter tuning could solve the problem. The meaning of \u201csubstantially higher\u201d\ndepends on the problem at hand and has to be decided by the data analyst jointly with the\ndecision maker/product owner who ordered the model.\nFor classi\ufb01cation, things are a little bit more complicated. The most widely used metrics and\ntools to assess the classi\ufb01cation model are:\n\u2022 confusion matrix,\n\u2022 accuracy,\n\u2022 cost-sensitive accuracy,\n\u2022 precision/recall, and\n\u2022 area under the ROC curve.\nTo simplify the illustration, I use a binary classi\ufb01cation problem. Where necessary, I show\nhow to extend the approach to the multiclass case.\n5.6.1 Confusion Matrix\nThe confusion matrix is a table that summarizes how successful the classi\ufb01cation model\nis at predicting examples belonging to various classes. One axis of the confusion matrix",
+        "dense_rank": 7,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.00042731399298645556,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "977a4a6b168d23da2d30c188",
+        "source": "machine-learning.pdf",
+        "page": 23,
+        "collection_name": "machine-learning",
+        "score": 0.20573909947692715,
+        "retrieval_method": "reranked",
+        "text": "function. It\u2019s a measure of penalty for misclassi\ufb01cation of example i. This particular choice\nof the loss function is called squared error loss. All model-based learning algorithms have\na loss function and what we do to \ufb01nd the best model is we try to minimize the objective\nknown as the cost function. In linear regression, the cost function is given by the average\nloss, also called the empirical risk. The average loss, or empirical risk, for a model, is the\naverage of all penalties obtained by applying the model to the training data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 4",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.46438679099082947,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "f0cad3ee8c4d5c94a744c602",
+        "source": "machine-learning.pdf",
+        "page": 82,
+        "collection_name": "machine-learning",
+        "score": 0.3411925378294214,
+        "retrieval_method": "reranked",
+        "text": "binary cross-entropy cost function. The output layer of the neural network, in this case,\nhas one unit per label. Each unit of the output layer has the sigmoid activation function.\nAccordingly, each label l is binary (yi,l \u2208{0, 1}), where l = 1,...,L and i = 1,...,N. The\nbinary cross-entropy of predicting the probability \u02c6yi,l that example xi has label l is de\ufb01ned\nas,\n\u2212(yi,l ln(\u02c6yi,l) + (1 \u2212yi,l) ln(1 \u2212 \u02c6yi,l)).\nThe minimization criterion is simply the average of all binary cross-entropy terms across all\ntraining examples and all labels of those examples.\nIn cases where the number of possible values each label can take is small, one can convert\nmultilabel into a multiclass problem using a di\ufb00erent approach. Imagine the following problem.\nWe want to label images and labels can be of two types. The \ufb01rst type of label can have\ntwo possible values: {photo,painting}; the label of the second type can have three possible",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.011357157491147518,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "a1de69b68c30d26385375720",
+        "source": "machine-learning.pdf",
+        "page": 97,
+        "collection_name": "machine-learning",
+        "score": 0.134123174487216,
+        "retrieval_method": "reranked",
+        "text": "examples of genuine transactions would end up on the wrong side of the decision boundary\nby contributing to the cost.\nx(2)\nx(1)\n(a)\nx(2)\nx(1) (b)\nFigure 1: An illustration of an imbalanced problem. (a) Both classes have the same weight;\n(b) examples of the minority class have a higher weight.\nThe SVM algorithm will try to move the hyperplane to avoid as much as possible misclassi\ufb01ed\nexamples. The \u201cfraudulent\u201d examples, which are in the minority, risk being misclassi\ufb01ed in\norder to classify more numerous examples of the majority class correctly. This situation is\nillustrated in Figure 1a. This problem is observed for most learning algorithms applied to\nimbalanced datasets.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+        "dense_rank": 8,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.006449299864470959,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "b715c46d7931dcfe90623541",
+        "source": "machine-learning.pdf",
+        "page": 58,
+        "collection_name": "machine-learning",
+        "score": 0.3614820307025657,
+        "retrieval_method": "reranked",
+        "text": "Figure 3: The area under the ROC curve (shown on gray).\n5.6.4 Cost-Sensitive Accuracy\nFor dealing with the situation in which di\ufb00erent classes have di\ufb00erent importance, a useful\nmetric is cost-sensitive accuracy. To compute a cost-sensitive accuracy, you \ufb01rst assign a\ncost (a positive number) to both types of mistakes: FP and FN. You then compute the counts\nTP, TN, FP, FN as usual and multiply the counts for FP and FN by the corresponding cost\nbefore calculating the accuracy using eq. 5.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 17",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.82030189037323,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "73dd14c7cadfb82523f8d640",
+        "source": "machine-learning.pdf",
+        "page": 55,
+        "collection_name": "machine-learning",
+        "score": 0.21588553178743974,
+        "retrieval_method": "reranked",
+        "text": "the MSE obtained on the training data, this is a sign of over\ufb01tting. Regularization or a\nbetter hyperparameter tuning could solve the problem. The meaning of \u201csubstantially higher\u201d\ndepends on the problem at hand and has to be decided by the data analyst jointly with the\ndecision maker/product owner who ordered the model.\nFor classi\ufb01cation, things are a little bit more complicated. The most widely used metrics and\ntools to assess the classi\ufb01cation model are:\n\u2022 confusion matrix,\n\u2022 accuracy,\n\u2022 cost-sensitive accuracy,\n\u2022 precision/recall, and\n\u2022 area under the ROC curve.\nTo simplify the illustration, I use a binary classi\ufb01cation problem. Where necessary, I show\nhow to extend the approach to the multiclass case.\n5.6.1 Confusion Matrix\nThe confusion matrix is a table that summarizes how successful the classi\ufb01cation model\nis at predicting examples belonging to various classes. One axis of the confusion matrix",
+        "dense_rank": 6,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.18096359074115753,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "a1de69b68c30d26385375720",
+        "source": "machine-learning.pdf",
+        "page": 97,
+        "collection_name": "machine-learning",
+        "score": 0.33208291799227674,
+        "retrieval_method": "reranked",
+        "text": "examples of genuine transactions would end up on the wrong side of the decision boundary\nby contributing to the cost.\nx(2)\nx(1)\n(a)\nx(2)\nx(1) (b)\nFigure 1: An illustration of an imbalanced problem. (a) Both classes have the same weight;\n(b) examples of the minority class have a higher weight.\nThe SVM algorithm will try to move the hyperplane to avoid as much as possible misclassi\ufb01ed\nexamples. The \u201cfraudulent\u201d examples, which are in the minority, risk being misclassi\ufb01ed in\norder to classify more numerous examples of the majority class correctly. This situation is\nillustrated in Figure 1a. This problem is observed for most learning algorithms applied to\nimbalanced datasets.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.1441735178232193,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "977a4a6b168d23da2d30c188",
+        "source": "machine-learning.pdf",
+        "page": 23,
+        "collection_name": "machine-learning",
+        "score": 0.14571844686213908,
+        "retrieval_method": "reranked",
+        "text": "function. It\u2019s a measure of penalty for misclassi\ufb01cation of example i. This particular choice\nof the loss function is called squared error loss. All model-based learning algorithms have\na loss function and what we do to \ufb01nd the best model is we try to minimize the objective\nknown as the cost function. In linear regression, the cost function is given by the average\nloss, also called the empirical risk. The average loss, or empirical risk, for a model, is the\naverage of all penalties obtained by applying the model to the training data.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 4",
+        "dense_rank": 2,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.048650722950696945,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "3060509b63ccf3477b86e7f7",
+        "source": "machine-learning.pdf",
+        "page": 128,
+        "collection_name": "machine-learning",
+        "score": 0.07795229930911007,
+        "retrieval_method": "reranked",
+        "text": "wi,j for each interaction, which would add an enormous1 quantity of new parameters to the\nmodel, we factorize wi,j into vivj by adding only Dk\u226aD(D\u2212 1) parameters to the model2.\nDepending on the problem, the loss function could be squared error loss (for regression) or\nhinge loss. For classi\ufb01cation with y\u2208{\u22121, +1}, with hinge loss or logistic loss the prediction\nis made as y = sign(f (x)). The logistic loss is de\ufb01ned as,\nloss(f (x),y) = 1 ln 2 ln(1 + e\u2212yf (x)).\nGradient descent can be used to optimize the average loss. In the example in Figure 1, the\nlabels are in {1, 2, 3, 4, 5}, so it\u2019s a multiclass problem. We can use one versus rest strategy\nto convert this multiclass problem into \ufb01ve binary classi\ufb01cation problems.\n1To be more precise we would add D(D \u2212 1) parameters wi,j .\n2The notation \u226a means \u201cmuch less than.\u201d\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 9",
+        "dense_rank": 4,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.045880358666181564,
+        "url": null,
+        "entities": null,
+        "relations": null
+      },
+      {
+        "chunk_id": "a1de69b68c30d26385375720",
+        "source": "machine-learning.pdf",
+        "page": 97,
+        "collection_name": "machine-learning",
+        "score": 0.152705045646093,
+        "retrieval_method": "reranked",
+        "text": "examples of genuine transactions would end up on the wrong side of the decision boundary\nby contributing to the cost.\nx(2)\nx(1)\n(a)\nx(2)\nx(1) (b)\nFigure 1: An illustration of an imbalanced problem. (a) Both classes have the same weight;\n(b) examples of the minority class have a higher weight.\nThe SVM algorithm will try to move the hyperplane to avoid as much as possible misclassi\ufb01ed\nexamples. The \u201cfraudulent\u201d examples, which are in the minority, risk being misclassi\ufb01ed in\norder to classify more numerous examples of the majority class correctly. This situation is\nillustrated in Figure 1a. This problem is observed for most learning algorithms applied to\nimbalanced datasets.\nAndriy Burkov The Hundred-Page Machine Learning Book - Draft 3",
+        "dense_rank": 1,
+        "bm25_rank": null,
+        "rrf_score": null,
+        "rerank_score": 0.004764915909618139,
+        "url": null,
+        "entities": null,
+        "relations": null
+      }
+    ],
+    "execution_trace": [
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 1.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 2.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 3.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "tool_node",
+        "description": "Executed 1 tool call(s). Total tool calls so far: 4.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: HALLUCINATED",
+        "detail": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      },
+      {
+        "node": "pop_and_retry",
+        "description": "Popped rejected AIMessage draft and appended corrective retry prompt.",
+        "detail": null
+      },
+      {
+        "node": "agent_reasoner",
+        "description": "Agent step produced a tool call.",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b",
+          "tool_calls": 1
+        }
+      },
+      {
+        "node": "groundedness_audit",
+        "description": "Audit verdict: GROUNDED",
+        "detail": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b"
+        }
+      }
+    ],
+    "model_used": "qwen/qwen3.8-27b",
+    "provider_used": "groq"
+  }
+}
