@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --color-canvas: #09090b;
-  --color-panel: #111114;
-  --color-card: #18181b;
-  --color-card-hover: #1e1e22;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
+  /* Warm paper surfaces — one restrained neutral ramp, hairline borders. */
+  --color-canvas: #f7f7f4;
+  --color-panel: #ffffff;
+  --color-card: #ffffff;
+  --color-card-hover: #f1f1ed;
+  --color-border: rgba(24, 24, 27, 0.09);
+  --color-border-strong: rgba(24, 24, 27, 0.18);
 
-  --color-ink: #e4e4e7;
-  --color-ink-dim: #a1a1aa;
-  --color-ink-faint: #71717a;
+  --color-ink: #1b1c1a;
+  --color-ink-dim: #565750;
+  --color-ink-faint: #8f8f87;
 
-  --color-signal: #5eead4;
-  --color-signal-dim: #2dd4bf;
-  --color-amber: #fbbf24;
-  --color-emerald: #34d399;
-  --color-coral: #fb7163;
-  --color-violet: #a78bfa;
+  /* Single accent (deep teal, AA-readable on white) + quiet semantic tones. */
+  --color-signal: #0f766e;
+  --color-signal-dim: #0d9488;
+  --color-amber: #b45309;
+  --color-emerald: #047857;
+  --color-coral: #be3b2f;
+  --color-violet: #6d5ba8;
 }
 
 * {
@@ -37,29 +40,33 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(94, 234, 212, 0.25);
+  background: rgba(13, 148, 136, 0.18);
 }
 
-/* Scrollbars — thin, unobtrusive, consistent with the obsidian telemetry aesthetic */
+/* Scrollbars — thin and unobtrusive */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-color: rgba(24, 24, 27, 0.18) transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(24, 24, 27, 0.16);
   border-radius: 999px;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(24, 24, 27, 0.28);
 }
 
 .tabular {
@@ -68,9 +75,8 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Visible keyboard focus everywhere, respecting the "quality floor" from the design skill */
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--color-signal-dim);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -85,44 +91,114 @@ body {
   }
 }
 
-/* KaTeX block equations should scroll horizontally rather than overflow the message bubble */
+/* KaTeX block equations scroll horizontally instead of overflowing */
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
 
-/* Markdown prose inside chat bubbles */
+/* Markdown prose inside answer surfaces */
+.msg-prose {
+  overflow-wrap: break-word;
+}
 .msg-prose p {
-  margin: 0 0 0.75em 0;
+  margin: 0 0 0.8em 0;
 }
 .msg-prose p:last-child {
   margin-bottom: 0;
 }
+.msg-prose h1,
+.msg-prose h2,
+.msg-prose h3,
+.msg-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 1.1em 0 0.45em 0;
+  line-height: 1.3;
+}
+.msg-prose h1 { font-size: 1.18em; }
+.msg-prose h2 { font-size: 1.1em; }
+.msg-prose h3 { font-size: 1.02em; }
+.msg-prose h4 { font-size: 0.95em; }
+.msg-prose > :first-child { margin-top: 0; }
+.msg-prose strong { font-weight: 600; color: var(--color-ink); }
 .msg-prose code {
-  background: rgba(255, 255, 255, 0.06);
-  padding: 0.1em 0.35em;
+  background: rgba(24, 24, 27, 0.06);
+  padding: 0.12em 0.35em;
   border-radius: 4px;
   font-size: 0.85em;
+  font-family: var(--font-mono);
 }
 .msg-prose pre {
-  background: #0c0c0e;
-  border: 1px solid var(--color-border);
+  /* Code stays on a quiet dark slate in both themes — standard for dev tools. */
+  background: #17191c;
+  color: #e7e7e2;
+  border: 1px solid rgba(24, 24, 27, 0.12);
   border-radius: 8px;
-  padding: 0.75em;
+  padding: 0.8em 1em;
   overflow-x: auto;
+  margin: 0 0 0.9em 0;
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 .msg-prose pre code {
   background: none;
   padding: 0;
+  color: inherit;
 }
 .msg-prose ul,
 .msg-prose ol {
-  padding-left: 1.4em;
-  margin: 0 0 0.75em 0;
+  padding-left: 1.45em;
+  margin: 0 0 0.8em 0;
+}
+.msg-prose ul { list-style: disc; }
+.msg-prose ol { list-style: decimal; }
+.msg-prose li { margin: 0.2em 0; }
+.msg-prose li::marker { color: var(--color-ink-faint); }
+.msg-prose blockquote {
+  border-left: 2px solid var(--color-border-strong);
+  color: var(--color-ink-dim);
+  margin: 0 0 0.8em 0;
+  padding-left: 0.9em;
+}
+.msg-prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.1em 0;
 }
 .msg-prose a {
   color: var(--color-signal);
   text-decoration: underline;
   text-underline-offset: 2px;
+  text-decoration-color: rgba(15, 118, 110, 0.4);
 }
+.msg-prose a:hover { text-decoration-color: currentColor; }
+.msg-prose img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* Tables get their own scroll wrapper (see ChatPanel `table` component) */
+.msg-prose .table-scroll {
+  overflow-x: auto;
+  margin: 0 0 0.9em 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.msg-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+}
+.msg-prose th,
+.msg-prose td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.45em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.msg-prose thead th {
+  background: rgba(24, 24, 27, 0.03);
+  font-weight: 600;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+.msg-prose tbody tr:last-child td { border-bottom: none; }

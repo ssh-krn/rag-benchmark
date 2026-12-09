@@ -1,43 +1,54 @@
 // src/components/ExecutionTraceBar.tsx
 import type { ExecutionStep, GradeRecord, ToolCallRecord } from "@/types/rag";
-import { ChevronRight, ShieldAlert, ShieldCheck, Wrench } from "lucide-react";
+import { ChevronDown, ShieldAlert, ShieldCheck, Wrench } from "lucide-react";
 import { useState } from "react";
 
 function NodeStepper({ steps }: { steps: ExecutionStep[] }) {
   if (steps.length === 0) return null;
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <ol className="space-y-0" aria-label="Execution trace">
       {steps.map((step, i) => (
-        <div key={`${step.node}-${i}`} className="flex items-center gap-1.5">
-          <div
-            title={step.description}
-            className="flex cursor-help items-center gap-1.5 rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2.5 py-1 text-[11px] text-[color:var(--color-ink-dim)]"
-          >
-            <span className="text-ink">{step.node}</span>
-            {step.durationMs != null && <span className="tabular text-ink-faint">{step.durationMs}ms</span>}
+        <li key={`${step.node}-${i}`} className="relative flex gap-2.5 pb-2 last:pb-0">
+          {/* timeline rail */}
+          {i < steps.length - 1 && (
+            <span aria-hidden className="absolute left-[3px] top-3.5 h-full w-px bg-border" />
+          )}
+          <span aria-hidden className="relative z-[1] mt-1.5 h-[7px] w-[7px] shrink-0 rounded-full border border-border-strong bg-panel" />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="font-mono text-[11.5px] font-medium text-ink">{step.node}</span>
+              {step.durationMs != null && step.durationMs > 0 && (
+                <span className="tabular text-[10.5px] text-ink-faint">{step.durationMs}ms</span>
+              )}
+            </div>
+            <p className="mt-0.5 text-[11.5px] leading-snug text-ink-dim">{step.description}</p>
           </div>
-          {i < steps.length - 1 && <ChevronRight size={12} className="text-ink-faint" />}
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
 function ToolCallPill({ call }: { call: ToolCallRecord }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel)] text-xs">
-      <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left">
-        <Wrench size={12} className="text-[color:var(--color-signal)]" />
-        <span className="font-mono">{call.tool}</span>
-        <span className="ml-auto tabular text-ink-faint">
+    <div className="rounded-lg border border-border bg-panel text-xs">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-ink-dim transition hover:text-ink"
+      >
+        <Wrench size={12} className="shrink-0 text-signal" aria-hidden />
+        <span className="font-mono text-ink">{call.tool}</span>
+        <span className="ml-auto tabular text-[11px] text-ink-faint">
           {call.result_chunks != null ? `${call.result_chunks} chunks` : ""}
           {call.result_chars != null ? ` · ${call.result_chars} chars` : ""}
         </span>
+        <ChevronDown size={13} aria-hidden className={`shrink-0 text-ink-faint transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="border-t border-[color:var(--color-border)] px-2.5 py-2 font-mono text-[11px] text-[color:var(--color-ink-dim)]">
-          <pre className="whitespace-pre-wrap">{JSON.stringify(call.args, null, 2)}</pre>
+        <div className="border-t border-border px-2.5 py-2 font-mono text-[11px] text-ink-dim">
+          <pre className="whitespace-pre-wrap break-words">{JSON.stringify(call.args, null, 2)}</pre>
         </div>
       )}
     </div>
@@ -50,14 +61,15 @@ function GradeBadge({ grade }: { grade: GradeRecord }) {
   // "not relevant", "grounded", "hallucinated", or "unknown".
   const positive = grade.verdict === "relevant" || grade.verdict === "grounded";
   const Icon = positive ? ShieldCheck : ShieldAlert;
-  const color = positive ? "text-[color:var(--color-emerald)] border-[color:var(--color-emerald)]/30 bg-[color:var(--color-emerald)]/[0.08]"
-    : "text-[color:var(--color-coral)] border-[color:var(--color-coral)]/30 bg-[color:var(--color-coral)]/[0.08]";
+  const color = positive
+    ? "text-emerald border-emerald/25 bg-emerald/[0.06]"
+    : "text-coral border-coral/25 bg-coral/[0.06]";
   return (
-    <div title={grade.reasoning} className={`flex cursor-help items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] ${color}`}>
-      <Icon size={12} />
-      <span className="capitalize">{grade.grader}</span>
+    <div title={grade.reasoning} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] ${color}`}>
+      <Icon size={12} aria-hidden />
+      <span className="font-medium capitalize">{grade.grader}</span>
       <span className="font-mono">{grade.verdict}</span>
-      {grade.retry_attempt > 0 && <span className="tabular text-ink-faint">retry {grade.retry_attempt}</span>}
+      {grade.retry_attempt > 0 && <span className="tabular opacity-70">retry {grade.retry_attempt}</span>}
     </div>
   );
 }
@@ -69,22 +81,40 @@ interface ExecutionTraceBarProps {
 }
 
 export function ExecutionTraceBar({ steps, toolCalls, grades }: ExecutionTraceBarProps) {
+  const [open, setOpen] = useState(true);
   if (steps.length === 0 && toolCalls.length === 0 && grades.length === 0) return null;
+
+  const summary = steps.length > 0 ? steps[steps.length - 1].node : "run";
+
   return (
-    <div className="space-y-2 rounded-lg border border-[color:var(--color-border)] bg-canvas/60 p-2.5">
-      <NodeStepper steps={steps} />
-      {toolCalls.length > 0 && (
-        <div className="grid gap-1.5 sm:grid-cols-2">
-          {toolCalls.map((c) => (
-            <ToolCallPill key={c.id} call={c} />
-          ))}
-        </div>
-      )}
-      {grades.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {grades.map((g) => (
-            <GradeBadge key={g.id} grade={g} />
-          ))}
+    <div className="rounded-xl border border-border bg-panel/70 px-3.5 py-2.5">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 text-left"
+      >
+        <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-faint">Trace</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-ink-dim">{summary}</span>
+        {grades.length > 0 && (
+          <span className="flex shrink-0 flex-wrap items-center gap-1.5">
+            {grades.map((g) => (
+              <GradeBadge key={g.id} grade={g} />
+            ))}
+          </span>
+        )}
+        <ChevronDown size={13} aria-hidden className={`shrink-0 text-ink-faint transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <div className="mt-2.5 space-y-2.5 border-t border-border pt-2.5">
+          <NodeStepper steps={steps} />
+          {toolCalls.length > 0 && (
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {toolCalls.map((c) => (
+                <ToolCallPill key={c.id} call={c} />
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -26,12 +26,38 @@ export const RAG_MODE_LABELS: Record<RagMode, string> = {
 };
 
 export const RAG_MODE_SUBTITLES: Record<RagMode, string> = {
-  traditional_rag: "Pure Dense Vector",
-  hybrid_rag: "Dense + BM25 + RRF + FlashRank",
-  corrective_rag: "Self-Reflective Relevance & Hallucination Loop",
-  agentic_rag: "Autonomous ChromaDB + Tavily Web Tools + Audit",
-  lightrag: "Ollama Knowledge Graph Dual-Level Traversal",
+  traditional_rag: "Pure dense vector search over ChromaDB",
+  hybrid_rag: "Dense + BM25, fused with RRF, reranked with FlashRank",
+  corrective_rag: "Self-reflective relevance and groundedness loop",
+  agentic_rag: "ReAct agent over ChromaDB + Tavily web tools, with audit",
+  lightrag: "Dual-level retrieval over a pre-built knowledge graph",
 };
+
+/** The one and only LLM provider for live chat and DeepEval judging. */
+export const GROQ_PROVIDER = "groq" as const;
+
+/** Exact Groq fallback order (mirrors the backend's GROQ_MODEL_CHAIN).
+ * Every role — reasoning/synthesis, grader/fast, and the DeepEval judge —
+ * walks this chain in this order; only temperature differs by role. */
+export const GROQ_MODELS = [
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b",
+  "openai/gpt-oss-120b",
+] as const;
+
+export type GroqModel = (typeof GROQ_MODELS)[number];
+
+/** Human-facing name for anything the backend reports as provider/model.
+ * The deployment is Groq-only, so we always render the model itself and
+ * label the provider "Groq" — never surface another provider name. */
+export function formatModelLabel(model?: string | null): string {
+  if (!model) return "Groq model not reported";
+  return model;
+}
+
+export function isFallbackModel(model?: string | null): boolean {
+  return !!model && model !== GROQ_MODELS[0];
+}
 
 export type RetrievalMethod =
   | "dense"
@@ -82,8 +108,10 @@ export interface ActiveJudgeChainEntry {
 
 export interface PreflightVerification {
   groq: ProviderReport;
-  gemini: ProviderReport;
-  ollama_cloud: ProviderReport;
+  // NOTE: the /api/health payload also carries legacy provider keys that are
+  // always inert in this Groq-only deployment. They are deliberately not
+  // typed or rendered here — extra keys in the JSON are simply ignored,
+  // and the UI surfaces Groq exclusively.
   active_judge_chain: ActiveJudgeChainEntry[];
 }
 
@@ -354,11 +382,85 @@ export interface CheckpointReport {
   completed: number;
   failed: number;
   cached_hits: number;
+  /** Always null from the current backend (build_report is never passed one). */
   active_provider?: string | null;
   metrics_summary: ModeMetricsSummary[];
   started_at?: string | null;
   updated_at?: string | null;
   error?: string | null;
-  /** Optional: per-test-case results for drilldown drawers, if the backend includes them. */
+  /** Optional: per-test-case results for drilldown drawers, if a future backend revision includes them. */
   results?: TestCaseResult[] | null;
+}
+
+// ---------------------------------------------------------------------------
+// GET /api/eval/summary — pre-computed latest benchmark (EVAL_REPORT.md data)
+// Mirrors app/evals/summary_export.py's build_summary() output, which the
+// backend writes to eval_results/frontend_eval_summary.json on run completion.
+// ---------------------------------------------------------------------------
+
+export interface EvalStrategySummary {
+  mode: string;
+  count: number;
+  failed_count: number;
+  faithfulness?: number | null;
+  answer_relevancy?: number | null;
+  contextual_precision?: number | null;
+  contextual_recall?: number | null;
+  overall_score?: number | null;
+  avg_latency_ms?: number | null;
+  p95_latency_ms?: number | null;
+  avg_retrieval_hits?: number | null;
+  avg_retries?: number | null;
+  category_breakdown?: Record<string, { count: number; avg_score?: number | null }>;
+}
+
+export interface EvalSampleComparison {
+  golden_id: string;
+  question: string;
+  scores_by_mode: Record<string, { overall_score?: number | null; faithfulness?: number | null; latency_ms?: number | null }>;
+  key_takeaway?: string;
+}
+
+export interface EvalSummary {
+  run_id: string;
+  generated_at?: string;
+  corpus?: {
+    name?: string;
+    collection_name?: string;
+    graph_name?: string;
+    chunks?: number | null;
+    graph_nodes?: number | null;
+    graph_edges?: number | null;
+  };
+  dataset_size?: number;
+  judge_model?: string | null;
+  strategies: Record<string, EvalStrategySummary>;
+  sample_comparisons?: EvalSampleComparison[];
+}
+
+// ---------------------------------------------------------------------------
+// POST /api/eval/live — single-question, ≤2 modes, Faithfulness + Relevancy
+// ---------------------------------------------------------------------------
+
+export interface LiveEvalRequest {
+  question: string;
+  modes: RagMode[];
+  collection_name?: string;
+  graph_name?: string;
+}
+
+export interface LiveModeResult {
+  mode: string;
+  answer?: string | null;
+  retrieved_context_count: number;
+  metrics: MetricResult[];
+  provider_used?: string | null;
+  model_used?: string | null;
+  cache_hit?: boolean;
+  error?: string | null;
+}
+
+export interface LiveEvalResponse {
+  results: LiveModeResult[];
+  warning?: string | null;
 }

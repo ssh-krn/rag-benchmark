@@ -5,14 +5,16 @@
 // Reconciled against the backend's actual /api/chat/stream contract
 // (app/api/routes.py): frames are `trace` (one ExecutionStep), `context`
 // (a bare SourceMetadata[] array), `token` ({ text }, currently the full
-// answer in one frame), `final` (the complete ChatResponse) and `error`
-// ({ error }). See the comment block above the SSE types in types/rag.ts
-// for the full rationale. Falls back to POST /api/chat if the SSE
-// transport fails to open at all.
+// answer in one frame, emitted only after the whole pipeline finishes),
+// `final` (the complete ChatResponse) and `error` ({ error }). See the
+// comment block above the SSE types in types/rag.ts for the full rationale.
+// Falls back to POST /api/chat if the SSE transport fails or ends without
+// a `final` frame (an in-band `error` frame is deterministic — no fallback).
 
 import { useCallback, useRef, useState } from "react";
 import { API_BASE_URL, api } from "@/lib/api";
 import { streamSSE } from "@/lib/sse";
+import { GROQ_MODELS } from "@/types/rag";
 import type {
   ChatMessage,
   ChatResponse,
@@ -31,8 +33,10 @@ function uid(prefix = "msg"): string {
 }
 
 /** Trace step node names that represent a self-correction retry, used to
- * compute a client-side retry count since the backend doesn't send one. */
-const RETRY_NODE_PATTERN = /rewrite_query|pop_rejected_draft|pop_and_retry/i;
+ * compute a client-side retry count since the backend doesn't send one.
+ * Must match the backend's actual node names (corrective_rag.py /
+ * agentic_rag.py): `query_rewriter`, `pop_rejected_draft`, `pop_and_retry`. */
+const RETRY_NODE_PATTERN = /query_rewriter|rewrite_query|pop_rejected_draft|pop_and_retry/i;
 
 /** Node names that represent a relevance/groundedness grader or auditor. */
 const GRADER_NODE_PATTERNS: { match: RegExp; grader: string }[] = [
@@ -100,17 +104,34 @@ export function useRagStream() {
 
   const clear = useCallback(() => {
     abortRef.current?.abort();
+    abortRef.current = null;
     setMessages([]);
     setIsStreaming(false);
   }, []);
 
   const stop = useCallback(() => {
     abortRef.current?.abort();
+    abortRef.current = null;
     setIsStreaming(false);
+    setMessages((prev) => {
+      const idx = [...prev].reverse().findIndex((m) => m.role === "assistant" && m.isStreaming);
+      if (idx === -1) return prev;
+      const at = prev.length - 1 - idx;
+      return prev.map((m, i) =>
+        i === at
+          ? {
+              ...m,
+              isStreaming: false,
+              content: m.content ? `${m.content}\n\n_Stopped._` : "_Generation stopped._",
+              rawFrames: m.rawFrames,
+            }
+          : m,
+      );
+    });
   }, []);
 
   const applyFinalResponse = useCallback(
-    (assistantId: string, res: ChatResponse, totalLatencyMs: number) => {
+    (assistantId: string, res: ChatResponse, totalLatencyMs: number, opts?: { transportFallback?: boolean }) => {
       updateAssistant(assistantId, (m) => ({
         content: res.answer,
         isStreaming: false,
@@ -124,6 +145,10 @@ export function useRagStream() {
         subgraphEdges: res.subgraph_edges ?? undefined,
         modelUsed: res.model_used ?? undefined,
         providerUsed: res.provider_used ?? undefined,
+        // "Fallback" = the first model in the Groq chain was not the one that
+        // ultimately answered (cooldown/quota/failure), or the synchronous
+        // transport fallback had to be used.
+        fallbackOccurred: (!!res.model_used && res.model_used !== GROQ_MODELS[0]) || !!opts?.transportFallback,
         totalLatencyMs,
         ttftMs: m.ttftMs,
         retryCount: countRetries(res.execution_trace ?? []),
@@ -134,6 +159,11 @@ export function useRagStream() {
 
   const sendMessage = useCallback(
     async ({ question, mode, collectionName, graphName }: SendParams) => {
+      // Guard against concurrent sends (e.g. a starter prompt clicked while a
+      // stream is running) — they would share startRef/abortRef and corrupt
+      // each other's latency and trace state.
+      if (abortRef.current) return;
+
       const userMsg: ChatMessage = {
         id: uid("user"),
         role: "user",
@@ -165,8 +195,8 @@ export function useRagStream() {
       const controller = new AbortController();
       abortRef.current = controller;
 
-      let streamFailedHard = false;
       let gotFinalFrame = false;
+      let gotErrorFrame = false;
 
       const requestBody = {
         query: question,
@@ -186,7 +216,12 @@ export function useRagStream() {
             case "trace": {
               const step = frame.data as TraceFrame;
               updateAssistant(assistantId, (m) => {
-                const nextTrace = [...(m.executionTrace ?? []), { ...step, timestamp: step.timestamp ?? Date.now() }];
+                const prevTrace = m.executionTrace ?? [];
+                const timestamp = step.timestamp ?? frame.receivedAt;
+                const prev = prevTrace[prevTrace.length - 1];
+                const durationMs =
+                  prev?.timestamp != null && timestamp >= prev.timestamp ? timestamp - prev.timestamp : undefined;
+                const nextTrace = [...prevTrace, { ...step, timestamp, durationMs }];
                 return { executionTrace: nextTrace, grades: deriveGrades(nextTrace) };
               });
               break;
@@ -203,10 +238,16 @@ export function useRagStream() {
               }
               const text = (frame.data as TokenEvent)?.text ?? "";
               // The backend currently sends the complete answer as a single
-              // `token` frame rather than incremental deltas, so we replace
-              // rather than append to avoid duplicating it if more than one
-              // token frame is ever introduced server-side.
-              updateAssistant(assistantId, (m) => ({ content: text.length > (m.content?.length ?? 0) ? text : m.content }));
+              // `token` frame (replace), but if it ever sends true incremental
+              // deltas (append) both shapes are handled: a frame that extends
+              // what we already have replaces, anything else appends.
+              updateAssistant(assistantId, (m) => {
+                const current = m.content ?? "";
+                if (!text) return { content: current };
+                if (!current || text.startsWith(current)) return { content: text };
+                if (current.startsWith(text)) return { content: current };
+                return { content: current + text };
+              });
               break;
             }
             case "final": {
@@ -217,32 +258,41 @@ export function useRagStream() {
               break;
             }
             case "error": {
+              gotErrorFrame = true;
               const d = frame.data as ErrorEvent;
               updateAssistant(assistantId, { error: d.error, isStreaming: false });
               break;
             }
           }
         },
-        onNetworkError: () => {
-          streamFailedHard = true;
-        },
       });
 
-      // Fallback: if the SSE transport itself failed to open/parse (not an
-      // in-band `error` frame, and no `final` frame ever arrived), retry once
-      // via the synchronous /api/chat endpoint.
-      if (streamFailedHard && !gotFinalFrame) {
+      // Fallback: the stream ended (network failure, or a clean close from a
+      // truncated/proxied connection) without a `final` frame and without an
+      // in-band `error` — retry once via synchronous POST /api/chat. Aborted
+      // streams (Stop/Clear) never fall back.
+      if (!gotFinalFrame && !gotErrorFrame && !controller.signal.aborted) {
         try {
           const res = await api.chat(requestBody);
-          applyFinalResponse(assistantId, res, Math.round(performance.now() - startRef.current));
+          if (!controller.signal.aborted) {
+            applyFinalResponse(assistantId, res, Math.round(performance.now() - startRef.current), {
+              transportFallback: true,
+            });
+          }
         } catch (err) {
-          updateAssistant(assistantId, {
-            isStreaming: false,
-            error: err instanceof Error ? err.message : "Both streaming and fallback requests failed.",
-          });
+          if (!controller.signal.aborted) {
+            updateAssistant(assistantId, {
+              isStreaming: false,
+              error: err instanceof Error ? err.message : "Both streaming and fallback requests failed.",
+            });
+          }
         }
+      } else if (!gotFinalFrame && !controller.signal.aborted) {
+        // In-band error frame already marked the message; just settle flags.
+        updateAssistant(assistantId, { isStreaming: false });
       }
 
+      if (abortRef.current === controller) abortRef.current = null;
       setIsStreaming(false);
     },
     [updateAssistant, applyFinalResponse],

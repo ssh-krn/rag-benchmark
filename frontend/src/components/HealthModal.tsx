@@ -1,184 +1,227 @@
 // src/components/HealthModal.tsx
-import type { HealthResponse, ProviderReport } from "@/types/rag";
+// System health — Groq-only by design. The /api/health payload still carries
+// inert legacy provider keys for wire compatibility; they are never rendered.
+import type { HealthResponse } from "@/types/rag";
+import { GROQ_MODELS } from "@/types/rag";
 import { AnimatePresence, motion } from "framer-motion";
-import { CircleCheck, CircleX, Database, Share2, Timer, X } from "lucide-react";
+import { Database, RefreshCcw, Share2, Timer, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 interface HealthModalProps {
   open: boolean;
   onClose: () => void;
   health: HealthResponse | null;
+  error?: string | null;
+  loading?: boolean;
   onRefresh: () => void;
 }
 
-function ProviderTable({ name, report }: { name: string; report: ProviderReport }) {
-  const allModels = [
-    ...report.verified_models.map((m) => ({ model: m, ok: true, reason: undefined as string | undefined })),
-    ...Object.entries(report.rejected_models).map(([m, reason]) => ({ model: m, ok: false, reason })),
-  ];
+type ModelStatus = { tone: "verified" | "failed" | "cooling" | "unchecked"; label: string; reason?: string };
 
-  return (
-    <div className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel)] p-3">
-      <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-sm font-semibold capitalize">{name.replace("_", " ")}</h4>
-        {report.reachable ? (
-          <span className="flex items-center gap-1 text-[11px] text-[color:var(--color-emerald)]">
-            <CircleCheck size={13} /> reachable
-          </span>
-        ) : (
-          <span className="flex items-center gap-1 text-[11px] text-[color:var(--color-coral)]">
-            <CircleX size={13} /> unreachable
-          </span>
-        )}
-      </div>
-      {report.error && <p className="mb-2 text-xs text-[color:var(--color-coral)]">{report.error}</p>}
-      <table className="w-full text-xs">
-        <tbody>
-          {allModels.length === 0 && (
-            <tr>
-              <td className="py-1 text-ink-faint">No models checked.</td>
-            </tr>
-          )}
-          {allModels.map((m) => (
-            <tr key={m.model} className="border-t border-[color:var(--color-border)]">
-              <td className="py-1.5 pr-2 font-mono tabular">{m.model}</td>
-              <td className="py-1.5 text-right">
-                {m.ok ? (
-                  <span className="text-[color:var(--color-emerald)]">verified</span>
-                ) : (
-                  <span title={m.reason} className="cursor-help text-[color:var(--color-coral)]">
-                    failed
-                  </span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+function modelStatus(health: HealthResponse, model: string): ModelStatus {
+  const report = health.preflight_verification?.groq;
+  const cooldown = (health.active_cooldowns ?? []).find((c) => c.provider === "groq" && c.model === model);
+  if (cooldown) {
+    return {
+      tone: "cooling",
+      label: `cooling down · ${Math.ceil(cooldown.seconds_remaining)}s`,
+      reason: cooldown.reason,
+    };
+  }
+  if (report?.verified_models?.includes(model)) return { tone: "verified", label: "verified" };
+  const rejected = report?.rejected_models?.[model];
+  if (rejected) return { tone: "failed", label: "not available", reason: rejected };
+  if (!report) return { tone: "unchecked", label: "not checked" };
+  return { tone: "failed", label: "not available", reason: report.error ?? undefined };
 }
 
-export function HealthModal({ open, onClose, health, onRefresh }: HealthModalProps) {
+const STATUS_DOT: Record<ModelStatus["tone"], string> = {
+  verified: "bg-emerald",
+  cooling: "bg-amber",
+  failed: "bg-coral",
+  unchecked: "bg-ink-faint",
+};
+const STATUS_TEXT: Record<ModelStatus["tone"], string> = {
+  verified: "text-emerald",
+  cooling: "text-amber",
+  failed: "text-coral",
+  unchecked: "text-ink-faint",
+};
+
+export function HealthModal({ open, onClose, health, error, loading, onRefresh }: HealthModalProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open, onClose]);
+
+  const groqReachable = health?.preflight_verification?.groq?.reachable ?? false;
+  const groqError = health?.preflight_verification?.groq?.error;
+
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-ink/30 p-4 pt-10 backdrop-blur-sm sm:pt-16"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <motion.div
-            className="max-h-[80vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[color:var(--color-border-strong)] bg-[color:var(--color-card)] shadow-2xl"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="health-modal-title"
+            className="max-h-[84vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-strong bg-panel shadow-[0_24px_70px_rgba(24,24,27,0.22)]"
+            initial={{ opacity: 0, y: -10, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            exit={{ opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[color:var(--color-border)] px-5 py-3.5">
-              <h2 className="text-sm font-semibold">System Health &amp; Pre-Flight Model Inspector</h2>
-              <div className="flex items-center gap-2">
-                <button onClick={onRefresh} className="rounded-md border border-[color:var(--color-border)] px-2.5 py-1 text-xs hover:bg-[color:var(--color-card-hover)]">
+            <div className="sticky top-0 flex items-center justify-between border-b border-border bg-panel px-5 py-3.5">
+              <div>
+                <h2 id="health-modal-title" className="text-sm font-semibold tracking-tight text-ink">System health</h2>
+                <p className="text-xs text-ink-faint">Groq models, vector store, and knowledge graph</p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => onRefresh()}
+                  disabled={loading}
+                  className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-ink-dim transition hover:border-border-strong hover:text-ink disabled:opacity-40"
+                >
+                  <RefreshCcw size={13} className={loading ? "animate-spin" : undefined} aria-hidden />
                   Refresh
                 </button>
-                <button onClick={onClose} className="rounded-md p-1 hover:bg-[color:var(--color-card-hover)]">
-                  <X size={16} />
+                <button ref={closeRef} onClick={onClose} aria-label="Close system health" className="rounded-lg p-1.5 text-ink-dim transition hover:bg-card-hover hover:text-ink">
+                  <X size={16} aria-hidden />
                 </button>
               </div>
             </div>
 
-            <div className="space-y-4 p-5">
+            <div className="space-y-6 p-5">
               {!health ? (
-                <p className="text-sm text-[color:var(--color-ink-dim)]">Loading health report…</p>
+                <div className="rounded-xl border border-coral/25 bg-coral/[0.04] px-4 py-3.5">
+                  <p className="text-sm font-medium text-coral">{loading ? "Loading health report…" : "Backend unreachable"}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-dim">
+                    {error ?? "Could not load /api/health. Make sure the FastAPI backend is running, then refresh."}
+                  </p>
+                  {!loading && (
+                    <button onClick={() => onRefresh()} className="mt-2.5 rounded-lg border border-border bg-panel px-3 py-1.5 text-xs font-medium text-ink transition hover:border-border-strong">
+                      Try again
+                    </button>
+                  )}
+                </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel)] p-3">
-                      <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold">
-                        <Database size={14} className="text-[color:var(--color-signal)]" /> ChromaDB
-                      </div>
-                      <p className="text-xs text-[color:var(--color-ink-dim)]">status: {health.chromadb.status}</p>
-                      <p className="text-xs text-[color:var(--color-ink-dim)]">path: {health.chromadb.path}</p>
-                      <p className="mt-1 text-xs text-ink-faint">
-                        collections: {(health.chromadb.collections ?? []).join(", ") || "none"}
-                      </p>
-                      <p className="mt-1 text-xs text-ink-faint">
-                        embeddings: all-MiniLM-L6-v2 · reranker: ms-marco-MiniLM-L-12-v2
-                      </p>
+                  {/* Groq chain */}
+                  <section aria-labelledby="health-groq-heading">
+                    <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 id="health-groq-heading" className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
+                        Groq model chain
+                      </h3>
+                      <span className={`text-xs ${groqReachable ? "text-emerald" : "text-coral"}`}>
+                        {groqReachable ? "API reachable" : "API unreachable"}
+                      </span>
                     </div>
-                    <div className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel)] p-3">
-                      <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold">
-                        <Share2 size={14} className="text-[color:var(--color-violet)]" /> LightRAG Graphs
+                    <p className="mb-3 text-xs leading-relaxed text-ink-dim">
+                      Every role walks this exact fallback order — synthesis, grading, and the DeepEval judge alike.
+                      A model in cooldown is skipped and the next one answers.
+                    </p>
+                    {groqError && <p className="mb-3 text-xs text-coral">{groqError}</p>}
+                    <ol className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+                      {GROQ_MODELS.map((model, i) => {
+                        const status = modelStatus(health, model);
+                        return (
+                          <li key={model} className="flex items-center gap-3 bg-panel px-3.5 py-2.5">
+                            <span className="tabular w-4 shrink-0 text-center text-xs text-ink-faint">{i + 1}</span>
+                            <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_DOT[status.tone]}`} />
+                            <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink" title={model}>{model}</span>
+                            <span className={`shrink-0 text-xs ${STATUS_TEXT[status.tone]}`} title={status.reason}>
+                              {status.label}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                    {(health.active_cooldowns ?? []).filter((c) => c.provider === "groq").length === 0 ? (
+                      <p className="mt-2 flex items-center gap-1.5 text-xs text-ink-faint">
+                        <Timer size={12} aria-hidden /> No models are cooling down.
+                      </p>
+                    ) : (
+                      <ul className="mt-2 space-y-1.5">
+                        {(health.active_cooldowns ?? []).filter((c) => c.provider === "groq").map((cd, i) => (
+                          <li key={`${cd.model}-${i}`} className="flex items-center justify-between gap-3 rounded-lg border border-amber/25 bg-amber/[0.05] px-3 py-1.5 text-xs">
+                            <span className="min-w-0 truncate font-mono text-ink-dim" title={cd.reason}>{cd.model}</span>
+                            <span className="tabular shrink-0 text-amber">{Math.ceil(cd.seconds_remaining)}s remaining</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+
+                  {/* Stores */}
+                  <section aria-labelledby="health-stores-heading" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <h3 id="health-stores-heading" className="sr-only">Stores</h3>
+                    <div className="rounded-xl border border-border p-3.5">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-ink">
+                        <Database size={14} className="text-signal" aria-hidden /> ChromaDB
+                        <span className={`ml-auto text-[11px] font-normal ${health.chromadb.status === "ok" ? "text-emerald" : "text-coral"}`}>
+                          {health.chromadb.status}
+                        </span>
+                      </div>
+                      <dl className="space-y-1 text-xs text-ink-dim">
+                        <div className="flex gap-2">
+                          <dt className="w-20 shrink-0 text-ink-faint">Path</dt>
+                          <dd className="min-w-0 truncate font-mono" title={health.chromadb.path}>{health.chromadb.path ?? "—"}</dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="w-20 shrink-0 text-ink-faint">Collections</dt>
+                          <dd className="truncate">{(health.chromadb.collections ?? []).join(", ") || "none"}</dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="w-20 shrink-0 text-ink-faint">Embeddings</dt>
+                          <dd>all-MiniLM-L6-v2</dd>
+                        </div>
+                        <div className="flex gap-2">
+                          <dt className="w-20 shrink-0 text-ink-faint">Reranker</dt>
+                          <dd>ms-marco-MiniLM-L-12-v2 (FlashRank)</dd>
+                        </div>
+                      </dl>
+                      {health.chromadb.error && <p className="mt-2 text-xs text-coral">{health.chromadb.error}</p>}
+                    </div>
+
+                    <div className="rounded-xl border border-border p-3.5">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-ink">
+                        <Share2 size={14} className="text-violet" aria-hidden /> LightRAG graphs
                       </div>
                       {health.lightrag_graph.available_graphs.length === 0 ? (
-                        <p className="text-xs text-ink-faint">No graphs found in {health.lightrag_graph.graph_dir}</p>
+                        <p className="text-xs leading-relaxed text-ink-faint">
+                          No graphs found in <span className="font-mono">{health.lightrag_graph.graph_dir}</span>
+                        </p>
                       ) : (
-                        <ul className="space-y-1 text-xs text-[color:var(--color-ink-dim)]">
+                        <ul className="space-y-1 text-xs text-ink-dim">
                           {health.lightrag_graph.available_graphs.map((g) => (
-                            <li key={g.name} className="tabular">
-                              {g.name} — {g.nodes ?? "?"} nodes / {g.edges ?? "?"} edges
+                            <li key={g.name} className="flex items-baseline justify-between gap-2">
+                              <span className="min-w-0 truncate font-mono" title={g.name}>{g.name}</span>
+                              <span className="tabular shrink-0 text-ink-faint">{g.nodes ?? "?"} nodes · {g.edges ?? "?"} edges</span>
                             </li>
                           ))}
                         </ul>
                       )}
                     </div>
-                  </div>
-
-                  <div>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">
-                      Live free-tier &amp; Ollama :cloud model verification
-                    </h3>
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                      <ProviderTable name="groq" report={health.preflight_verification.groq} />
-                      <ProviderTable name="gemini" report={health.preflight_verification.gemini} />
-                      <ProviderTable name="ollama_cloud" report={health.preflight_verification.ollama_cloud} />
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-faint">
-                      Active judge chain (ordered failover)
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {health.preflight_verification.active_judge_chain.length === 0 && (
-                        <span className="text-xs text-[color:var(--color-coral)]">No verified providers — chat and evals will fail.</span>
-                      )}
-                      {health.preflight_verification.active_judge_chain.map((entry, i) => (
-                        <div key={`${entry.provider}-${entry.model}-${i}`} className="flex items-center gap-2">
-                          <span className="rounded-full border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-2.5 py-1 font-mono text-[11px] tabular">
-                            {entry.provider} / {entry.model}
-                          </span>
-                          {i < health.preflight_verification.active_judge_chain.length - 1 && (
-                            <span className="text-ink-faint">→</span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-faint">
-                      <Timer size={13} /> Active 429 cooldowns / circuit breakers
-                    </h3>
-                    {health.active_cooldowns.length === 0 ? (
-                      <p className="text-xs text-[color:var(--color-ink-dim)]">No models are currently cooling down.</p>
-                    ) : (
-                      <ul className="space-y-1.5">
-                        {health.active_cooldowns.map((cd, i) => (
-                          <li
-                            key={i}
-                            className="flex items-center justify-between rounded-md border border-[color:var(--color-amber)]/30 bg-[color:var(--color-amber)]/[0.08] px-3 py-1.5 text-xs"
-                          >
-                            <span className="font-mono tabular">
-                              {cd.provider} / {cd.model}
-                            </span>
-                            <span className="tabular text-[color:var(--color-amber)]">{cd.seconds_remaining}s remaining</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
+                  </section>
                 </>
               )}
             </div>

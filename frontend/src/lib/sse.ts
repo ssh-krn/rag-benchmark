@@ -21,10 +21,12 @@ const VALID_EVENTS: SSEEventName[] = ["trace", "context", "token", "final", "err
 /**
  * Parses a raw `text/event-stream` buffer, splitting on blank-line-delimited
  * frames and tolerating partial chunks across multiple reads.
+ * Follows the SSE spec closely enough for sse-starlette: only ONE leading
+ * space after the colon is stripped from field values (trimming the whole
+ * line would corrupt JSON string payloads with meaningful outer spaces).
  */
 function parseBuffer(buffer: string): { frames: ParsedSSEFrame[]; remainder: string } {
   const frames: ParsedSSEFrame[] = [];
-  // Normalize CRLF (\r\n) from sse-starlette / FastAPI to LF (\n)
   const normalized = buffer.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   const blocks = normalized.split("\n\n");
   const remainder = blocks.pop() ?? "";
@@ -35,13 +37,15 @@ function parseBuffer(buffer: string): { frames: ParsedSSEFrame[]; remainder: str
     const dataLines: string[] = [];
 
     for (const rawLine of block.split("\n")) {
-      const line = rawLine.trim();
-      if (line.startsWith("event:")) {
-        const name = line.slice(6).trim() as SSEEventName;
+      if (rawLine.startsWith("event:")) {
+        const name = rawLine.slice(6).trim() as SSEEventName;
         if (VALID_EVENTS.includes(name)) eventName = name;
-      } else if (line.startsWith("data:")) {
-        dataLines.push(line.slice(5).trim());
+      } else if (rawLine.startsWith("data:")) {
+        let value = rawLine.slice(5);
+        if (value.startsWith(" ")) value = value.slice(1);
+        dataLines.push(value);
       }
+      // `id:` / `retry:` / comment lines (`: ...`) are ignored by design.
     }
 
     if (dataLines.length === 0) continue;
@@ -81,19 +85,24 @@ export async function streamSSE(options: SSEStreamOptions): Promise<void> {
     const decoder = new TextDecoder("utf-8");
     let buffer = "";
 
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const { frames, remainder } = parseBuffer(buffer);
-      buffer = remainder;
-      for (const frame of frames) onFrame(frame);
-    }
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const { frames, remainder } = parseBuffer(buffer);
+        buffer = remainder;
+        for (const frame of frames) onFrame(frame);
+      }
 
-    // Flush anything left in the buffer (server closed without trailing \n\n)
-    if (buffer.trim()) {
-      const { frames } = parseBuffer(buffer + "\n\n");
-      for (const frame of frames) onFrame(frame);
+      // Flush anything left in the buffer (server closed without trailing \n\n)
+      buffer += decoder.decode();
+      if (buffer.trim()) {
+        const { frames } = parseBuffer(buffer + "\n\n");
+        for (const frame of frames) onFrame(frame);
+      }
+    } finally {
+      reader.releaseLock();
     }
 
     onClose?.();
