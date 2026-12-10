@@ -29,3 +29,6 @@ deepeval>=1.0.0
 
 # Environment configuration
 python-dotenv>=1.0.1
+
+langchain-tavily>=0.1.0
+langchain-ollama>=0.2.0
