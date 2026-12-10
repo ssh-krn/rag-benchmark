@@ -1,3 +1,4 @@
+
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
 sse-starlette>=2.1.0
@@ -5,38 +6,26 @@ pydantic>=2.8.0
 pydantic-settings>=2.4.0
 httpx>=0.27.0
 
-# IMPORTANT: pinned <0.3.0 — newer langgraph (1.x) changed ToolNode's
-# invocation contract and breaks the standalone `ToolNode(...).ainvoke(...)`
-# pattern used in app/graphs/agentic_rag.py with
-# "ValueError: Missing required config key ... for 'tools'." Verified by
-# direct testing: 0.2.76 works, 1.2.24 does not, for this exact usage.
+# LangGraph agentic RAG
 langgraph>=0.2.20,<0.3.0
 langchain-core>=0.3.0
 
-# The ONLY LLM provider — called directly via the official SDK
-# (app/core/resilient_llm.py), NOT through any LangChain chat-model wrapper.
+# Groq — primary LLM provider
 groq>=0.11.0
 
-# Used ONLY by scripts/offline_build_graph.py's local-only (non-cloud)
-# knowledge-graph building — unrelated to the Groq-only chat/eval architecture.
-langchain-ollama>=0.2.0
-
+# Retrieval and vector database
 langchain-chroma>=0.1.4
 langchain-huggingface>=0.1.0
-langchain-tavily>=0.1.0
-
 chromadb>=0.5.5
 rank-bm25>=0.2.2
 flashrank>=0.2.8
 sentence-transformers>=3.0.0
 
-# Offline ingestion script only (scripts/offline_ingest_chroma.py) — not
-# imported by the FastAPI app itself
-pypdf>=5.0.0
-langchain-text-splitters>=0.3.0
-
+# Graph operations
 networkx>=3.3
 
+# Evaluation
 deepeval>=1.0.0
 
+# Environment configuration
 python-dotenv>=1.0.1
